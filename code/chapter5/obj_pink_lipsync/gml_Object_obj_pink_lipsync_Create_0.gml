@@ -47,11 +47,6 @@ switch (songname)
         fend = [];
         break;
     
-    case "bird.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "THE_HOLY.ogg":
         ftime = [];
         fend = [];
@@ -175,11 +170,6 @@ switch (songname)
         break;
     
     case "bratty_confession.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
-    case "birds_ch5.ogg":
         ftime = [];
         fend = [];
         break;

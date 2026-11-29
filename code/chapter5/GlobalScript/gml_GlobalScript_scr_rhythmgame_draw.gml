@@ -6,7 +6,7 @@
         _trackname[10] = stringset("pink");
         _trackname[11] = stringset("flashback_excerpt");
         _trackname[12] = stringset("dontforget");
-        _trackname[13] = stringset("bird");
+        _trackname[13] = stringset("ignore");
         _trackname[14] = stringset("THE_HOLY");
         _trackname[15] = stringset("cybercity");
         _trackname[16] = stringset("cybercity_old");
@@ -32,7 +32,7 @@
         _trackname[36] = stringset("ch4_credits");
         _trackname[37] = stringset("catti_confession");
         _trackname[38] = stringset("bratty_confession");
-        _trackname[39] = stringset("birds_ch5");
+        _trackname[39] = stringset("ignore");
         _trackname[40] = stringset("flowery_iog_extended");
         _trackname[41] = stringset("flowery_iog");
         _trackname[42] = stringset("kikky_upgrade");

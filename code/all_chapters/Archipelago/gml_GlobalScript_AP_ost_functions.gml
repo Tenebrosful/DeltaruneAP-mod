@@ -1,9 +1,6 @@
 /// FUNCTIONS
 function AP_set_looptarget(songname, instance_song_id)
 {
-    if (!global.AP_ost_shuffle)
-        return -1;
-    
     switch (songname)
     {
         case "rhythm_3rd_sanctuary_guit.ogg":
@@ -69,9 +66,6 @@ function AP_set_looptarget(songname, instance_song_id)
 
 function AP_get_looptime(songname)
 {
-    if (!global.AP_ost_shuffle)
-        return -1;
-    
     switch (songname)
     {
         case "rhythm_3rd_sanctuary_guit.ogg":
@@ -264,13 +258,6 @@ function AP_load_song(songname)
             bpm = 78;
             break;
 
-        case "bird.ogg":
-            song_length = 16.615;
-            notetime = [];
-            noteend = [];
-            bpm = 65;
-            break;
-
         case "THE_HOLY.ogg":
             song_length = 48;
             notetime = [];
@@ -444,13 +431,6 @@ function AP_load_song(songname)
             notetime = [];
             noteend = [];
             bpm = 97;
-            break;
-
-        case "birds_ch5.ogg":
-            song_length = 37.895;
-            notetime = [];
-            noteend = [];
-            bpm = 57;
             break;
 
         case "flowery_iog_extended.ogg":

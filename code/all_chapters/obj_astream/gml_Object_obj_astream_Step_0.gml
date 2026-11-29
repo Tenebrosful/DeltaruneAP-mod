@@ -1,6 +1,5 @@
 /// IMPORT
-
-if (looptarget == -1 || looptime == -1)
+if (looptarget == -1 || looptime == -1 || loop == false || !global.AP_ost_shuffle || global.AP_custom_loop_disable)
     exit;
 
 if (global.AP_ost_shuffle)

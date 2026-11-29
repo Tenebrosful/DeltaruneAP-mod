@@ -14,4 +14,5 @@ songname = "nosong.ogg";
 origsongname = "nosong.ogg";
 looptarget = -1;
 looptime = -1;
+loop = false;
 /// END

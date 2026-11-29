@@ -9,6 +9,7 @@
         {
             looptarget = AP_set_looptarget(songname, other._xsndinstance);
             looptime = AP_get_looptime(songname);
+            loop = true;
         }
     }
 /// END
