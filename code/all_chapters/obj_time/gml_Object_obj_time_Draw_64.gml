@@ -1,5 +1,9 @@
 /// PATCH
 
+/// PREPEND
+display_set_gui_maximise(2, 2);
+/// END
+
 /// APPEND
 #if CHAPTER_1 || CHAPTER_2
 if (scr_debug())
@@ -30,15 +34,18 @@ if (scr_debug() && room != room_rhythmgame_editor)
 
     if (variable_global_exists("AP_debug_last_shuffled_ost"))
         draw_text(5, 95, "OST Shuffle: " + global.AP_debug_last_shuffled_ost + " -> " + global.AP_debug_last_shuffled_ost_result);
+
+    // draw_text(5, 105, "AP_music_playing: " + (global.AP_music_playing ? "true" : "false"));
 }
+
+display_set_gui_size(640, 480);
+var ww = camera_get_view_width(view_camera[0]);
+
+if (global.darkzone)
+    ww = ww / 2;
 
 if (!global.AP_sync)
 {
-    ww = camera_get_view_width(view_camera[0]);
-    
-    if (global.darkzone)
-        ww = ww / 2;
-    
     draw_set_font(fnt_main);
     draw_set_color(c_red);
     draw_set_halign(fa_center);
@@ -139,11 +146,6 @@ if (!global.AP_sync)
 
 if (global.interact != 0 && false)
 {
-    ww = camera_get_view_width(view_camera[0]);
-    
-    if (global.darkzone)
-        ww = ww / 2;
-    
     draw_set_font(fnt_tinynoelle);
     draw_set_color(c_white);
     draw_set_halign(fa_center);
