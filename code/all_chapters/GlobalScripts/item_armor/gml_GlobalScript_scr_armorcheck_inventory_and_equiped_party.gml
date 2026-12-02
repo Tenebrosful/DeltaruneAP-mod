@@ -1,5 +1,5 @@
 /// IMPORT
-function scr_armorcheck_inventory_and_equiped_party(arg0)
+function scr_armorcheck_inventory_and_equipped_party(arg0)
 {
     var _haveeither = 0;
     var itemcounttotal = 0;
