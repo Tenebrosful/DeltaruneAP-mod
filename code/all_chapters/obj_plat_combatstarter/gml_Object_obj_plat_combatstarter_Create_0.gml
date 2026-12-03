@@ -1,4 +1,4 @@
-/// PATCH
+/// PATCH .ignore if !CHAPTER_5 && !CHAPTER_6 && !CHAPTER_7
 
 /// AFTER
 lastmusic = "";
