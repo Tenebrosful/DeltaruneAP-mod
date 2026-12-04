@@ -1,0 +1,28 @@
+{
+  "cSpell.words": [
+    "armorcheck",
+    "armorinfo",
+    "armornametemp",
+    "fusioncount",
+    "haveeither",
+    "haveit",
+    "identicalcheck",
+    "ingredienttype",
+    "itemcheck",
+    "itemcount",
+    "itemcounttotal",
+    "iteminfo",
+    "itemnameb",
+    "keyitemcheck",
+    "keyiteminfo",
+    "msgnextloc",
+    "msgsetloc",
+    "resultdesc",
+    "resulttype",
+    "tempkeyitemname",
+    "totalwearing",
+    "weaponcheck",
+    "weaponinfo",
+    "weaponnametemp"
+  ]
+}
