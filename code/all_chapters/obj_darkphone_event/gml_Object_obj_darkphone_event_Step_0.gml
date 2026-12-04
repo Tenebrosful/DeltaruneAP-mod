@@ -14,10 +14,13 @@
     }
 /// END
 
-/// AFTER
+/// REPLACE
     if (sndplay == 1)
         snd_resume(global.currentsong[1]);
 /// CODE
+    if (sndplay >= 1)
+        snd_resume(global.currentsong[1]);
+    
     if (sndplay == 2)
         snd_resume(global.AP_music[1]);
 /// END
