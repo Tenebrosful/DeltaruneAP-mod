@@ -1,9 +1,10 @@
 /// IMPORT
 con = 0
-if (global.plot >= 70 && global.plot < 79 && global.flag[915] < 7)
+if (global.customflags[global.custom_flags_indexes.gimme_noelle])
 {
     scr_losechar();
     scr_setparty(0, 0, 1);
+    global.customflags[global.custom_flags_indexes.gimme_noelle] = 0;
 }
 
 if (global.customflags[global.custom_flags_indexes.discovered_ch2_leave_dw])
