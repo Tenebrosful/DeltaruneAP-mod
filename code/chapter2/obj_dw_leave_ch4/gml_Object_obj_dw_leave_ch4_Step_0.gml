@@ -11,6 +11,7 @@ if (con == 8)
 if (con == 9 && !d_ex())
 {
     kris_only = 1;
+    global.customflags[global.custom_flags_indexes.gimme_noelle] = 1;
     con = 10;
 }
 
