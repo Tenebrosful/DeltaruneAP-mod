@@ -136,11 +136,11 @@ function AP_load_config();
     if (global.chapter == 5)
     {
         global.flag[1391] = ini_read_real("AUDIO", "VOICE_CLIPS", 2);
-        global.flag[25] = ini_read_real("CONTROL", "FEATHER", 0);
+        global.flag[25] = ini_read_real("CONTROL", "FEATHER", false);
     }
-    global.flag[11] = ini_read_real("CONTROL", "AUTO_RUN", 0);
-    global.flag[8] = ini_read_real("VISUAL", "SIMPLIFY_VFX", 0);
-    global.flag[12] = ini_read_real("VISUAL", "DISABLE_SHAKES", 0);
+    global.flag[11] = ini_read_real("CONTROL", "AUTO_RUN", false);
+    global.flag[8] = ini_read_real("VISUAL", "SIMPLIFY_VFX", false);
+    global.flag[12] = ini_read_real("VISUAL", "DISABLE_SHAKES", false);
     ini_close();
     audio_group_set_gain(audio_sfx, global.flag[15], 0);
     audio_set_master_gain(0, global.flag[17]);

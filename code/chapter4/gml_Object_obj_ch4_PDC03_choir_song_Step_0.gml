@@ -8,16 +8,7 @@
     else
     {
         choir_song[1] = audio_play_sound(choir_song[0], 90, 1);
+        AP_set_custom_looptarget(choir_song[0], choir_song[1], true);
         alarm[2] = 960;
-
-        with (obj_astream)
-        {
-            if (_mystream == other.choir_song[0])
-            {
-                looptarget = AP_set_looptarget(songname, other.choir_song[1]);
-                looptime = AP_get_looptime(songname);
-                loop = true;
-            }
-        }
     }
 /// END

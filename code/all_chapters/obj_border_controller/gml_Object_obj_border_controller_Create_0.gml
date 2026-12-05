@@ -20,27 +20,10 @@ else
             set_border(room_border, 1);
             show_border(0.05);
         }
-        else
-        {
-            set_border(room_border);
-        }
 /// CODE
-        if (!variable_global_exists("load_stop_effect"))
-            global.load_stop_effect = 0;
-        
-        if (!variable_global_exists("shortcut_border"))
-            global.shortcut_border = 0;
-        
         if (global.tempflag[95] == 1)
         {
             global.tempflag[95] = 0;
-            
-            if (global.load_stop_effect == 1)
-            {
-                custom_effect = -1;
-                custom_effect_alpha = 0;
-                global.load_stop_effect = 0;
-            }
             
             if (overlay_alpha == 1)
                 set_border(room_border, 1);
@@ -48,10 +31,6 @@ else
                 set_border(room_border);
             
             show_border(0.05);
-        }
-        else if (global.shortcut_border == 0)
-        {
-            set_border(room_border);
         }
 /// END
 
@@ -62,30 +41,14 @@ else
                 hide_border();
             }
 /// CODE
-            if (global.shortcut_border > 0)
+            if (room_id == room_dw_couch_overworld_intro || room_id == room_dw_couch_overworld_01 || room_id == room_dw_couch_overworld_03 || room_id == room_dw_couch_overworld_04 || room_id == room_dw_couch_overworld_05 || room_id == room_dw_couch_points || room_id == room_dw_couch_overworld_intro_left)
             {
-                if (room_id == room_dw_couch_overworld_02)
-                    hide_border(0.025);
-                else
-                {
-                    if (global.shortcut_border == 2)
-                        set_border(room_border, 1);
-                    else
-                        set_border(room_border);
-                    
-                    show_border();
-                }
-                
-                global.shortcut_border = 0;
+                overlay_alpha = 1;
+                hide_border();
             }
-            else
-            {
-                if (room_id == room_dw_couch_overworld_intro || room_id == room_dw_couch_overworld_01 || room_id == room_dw_couch_overworld_02 || room_id == room_dw_couch_overworld_03 || room_id == room_dw_couch_overworld_04 || room_id == room_dw_couch_overworld_05 || room_id == room_dw_couch_points || room_id == room_dw_couch_overworld_intro_left)
-                {
-                    overlay_alpha = 1;
-                    hide_border();
-                }
-            }
+            
+            if (room_id == room_dw_couch_overworld_02)
+                hide_border(0.025);
 /// END
 #elsif CHAPTER_4
 /// REPLACE
@@ -100,16 +63,6 @@ else
                 hide_border();
             }
 /// CODE
-            if (!variable_global_exists("load_stop_effect"))
-                global.load_stop_effect = 0;
-            
-            if (global.load_stop_effect == 1)
-            {
-                custom_effect = -1;
-                custom_effect_alpha = 0;
-                global.load_stop_effect = 0;
-            }
-            
             if (saveload_border)
             {
                 if (overlay_alpha == 1)
@@ -121,7 +74,6 @@ else
             }
             else
             {
-                overlay_alpha = 1;
                 hide_border();
             }
 /// END
@@ -138,16 +90,6 @@ else
             hide_border();
         }
 /// CODE
-        if (!variable_global_exists("load_stop_effect"))
-            global.load_stop_effect = 0;
-        
-        if (global.load_stop_effect == 1)
-        {
-            custom_effect = -1;
-            custom_effect_alpha = 0;
-            global.load_stop_effect = 0;
-        }
-        
         if (saveload_border)
         {
             if (overlay_alpha == 1)
@@ -159,7 +101,6 @@ else
         }
         else
         {
-            overlay_alpha = 1;
             hide_border();
         }
 /// END

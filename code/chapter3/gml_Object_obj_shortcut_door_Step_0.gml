@@ -3,8 +3,12 @@
 /// AFTER
             global.entrance = 23;
 /// CODE
-            global.shortcut_border = 1;
-
             if (door_location == 100)
-                global.shortcut_border = 2; // additional check to instantly set the border if leaving the Couch Cliffs, but not any other location
+            {
+                with (obj_border_controller)
+                {
+                    set_border(scr_get_border(other.door_destination), 1);
+                    show_border();
+                }
+            }
 /// END

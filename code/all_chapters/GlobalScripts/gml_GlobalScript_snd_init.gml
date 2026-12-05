@@ -48,8 +48,15 @@ function snd_init(arg0, arg1 = true)
 #if CHAPTER_4
         if (i_ex(obj_dw_churchb_nongerson))
         {
-            if (variable_struct_exists(global.AP_ost_mapping_nongerson, arg0))
-                _new_song = variable_struct_get(global.AP_ost_mapping_nongerson, arg0);
+            if (global.AP_ost_shuffle_nongerson)
+            {
+                if (variable_struct_exists(global.AP_ost_mapping_nongerson, arg0))
+                    _new_song = variable_struct_get(global.AP_ost_mapping_nongerson, arg0);
+            }
+            else
+            {
+                _new_song = _old_song;
+            }
         }
         else
         {
