@@ -1,5 +1,10 @@
 /// PATCH
 
+/// REPLACE
+scr_musicer("church_wip.ogg", 0.7);
+/// CODE
+/// END
+
 /// APPEND
 
 if (scr_flag_get(850) < 3)
