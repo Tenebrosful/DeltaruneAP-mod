@@ -168,7 +168,7 @@ function scr_gamestart()
         global.mag[4] = 11;
         global.df[4] = 1;
         global.spell[2][1] = 11;
-
+        global.flag[307] = 1;
         global.retry_board = false;
     }
     
@@ -183,6 +183,7 @@ function scr_gamestart()
         global.mag[4] = 11;
         global.df[4] = 1;
         global.spell[2][1] = 11;
+        global.flag[307] = 1;
     }
 
     if (global.chapter == 5)
@@ -198,6 +199,7 @@ function scr_gamestart()
         global.spell[2][1] = 11;
         global.spell[2][2] = 13;
         global.spell[3][2] = 12;
+        global.flag[307] = 1;
     }
     
     global.spell[1][0] = 7;
