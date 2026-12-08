@@ -31,7 +31,7 @@
 /// CODE
     if (_c == "customfunc")
     {
-        if (object_index == obj_cutscene_delaycmd || object_index == obj_cutscene_messagecmd)
+        if (object_index == obj_cutscene_delaycmd)
         {
             if (command_arg1[i] != -1)
                 command_arg2[i](command_arg1[i]);
