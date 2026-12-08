@@ -14,3 +14,13 @@
         song3 = mus_loop(song2);
     }
 /// END
+
+/// BEFORE
+                        dequeue_text();
+/// CODE
+                        if (glowing_index == 4)
+                        {
+                            if (mus_get_name(song2) != "ch4_credits.ogg")
+                                scr_script_delayed(mus_volume, 180, song3, 0, 60);
+                        }
+/// END

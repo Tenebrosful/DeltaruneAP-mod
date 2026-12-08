@@ -20,19 +20,19 @@ switch (songname)
         
         if (timer == 180)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_33_0"); // And the shadows start to grow
-
+        
         if (timer == 108)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_19_0"); // light is running low
         
         if (timer == 180)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_33_0"); // And the shadows start to grow
-
+        
         if (timer == 278)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_54_0"); // And the places that you know
-
+        
         if (timer == 366)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_70_0"); // Seem like fantasy
-
+        
         if (timer >= 480 && timer <= 520)
             textalpha -= 0.025;
         
@@ -41,33 +41,30 @@ switch (songname)
             textalpha = 1;
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_89_0"); // There's a
         }
-
+        
         if (timer == 573)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_108_0"); // Light inside your soul
-
+        
         if (timer == 645)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_113_0"); // That's still shining in the cold
-
+        
         if (timer == 735)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_131_0"); // With the truth
-
+        
         if (timer == 798)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_147_0"); // The promise in our hearts
-
+        
         if (timer >= 960 && timer <= 1030)
             textalpha -= 0.02;
-
+        
         if (timer == 1033)
         {
             textalpha = 1;
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_174_0"); // Don't forget
         }
-
+        
         if (timer == 1086)
             lyric = scr_84_get_lang_string("obj_credits_slash_Step_0_gml_180_0"); // I'm with you in the dark
-
-        if (timer >= 1300)
-            textalpha -= 0.01;
         break;
     
     case "Flowerman_Arrangement.ogg":
@@ -76,39 +73,36 @@ switch (songname)
         
         if (timer == 821)
             lyric = stringset("Is waiting for the touch of his hand");
-
+        
         if (timer == 923)
             lyric = stringset("Straightening petals out without a plan");
-
+        
         if (timer == 1013)
             lyric = stringset("Like the every daily");
-
+        
         if (timer == 1080)
             lyric = stringset("Wish that bothers the Flower Man");
-
+        
         if (timer == 1181)
             lyric = stringset("Could I do something to make him laugh");
-
+        
         if (timer == 1283)
             lyric = stringset("Inside my little chamber made of glass");
-
+        
         if (timer == 1373)
             lyric = stringset("So he lived the");
-
+        
         if (timer == 1418)
             lyric = stringset("Flower Man, Flower Man");
-
+        
         if (timer == 1508)
             lyric = stringset("With his heart in the sand");
-
+        
         if (timer == 1592)
             lyric = stringset("So he stands");
-
+        
         if (timer == 1654)
             lyric = stringset("To watch the whole wide world");
-
-        if (timer == 1660)
-            textalpha = 0;
         break;
     
     case "ch3_karaoke_full.ogg":
@@ -126,19 +120,19 @@ switch (songname)
             
             if (timer == 548)
                 lyric = stringset("AND THE SUN IS SHINING BRIGHT");
-
+            
             if (timer == 626)
                 lyric = stringset("RAISE UP YOUR HAT FOR A FUNNY SIGHT");
-
+            
             if (timer == 732)
                 lyric = stringset("WHEN YOUR CAT IS SLOWLY SIGHING");
-
+            
             if (timer == 798)
                 lyric = stringset("AND ITS FUR IS LOOKING WHITE");
-
+            
             if (timer == 880)
                 lyric = stringset("MAKE SURE TO CHECK YOUR MAT FOR MITES");
-
+            
             if (timer == 1006)
                 lyric = stringset("LET'S GET YOUR FRIENDS AND FLY A KITE");
         }
@@ -165,7 +159,7 @@ switch (songname)
             if (timer == 1006)
                 lyric = stringset("LET'S KNOCK EM DEAD INTO THE NIGHT");
         }
-
+        
         if (timer == 1130)
             textalpha = 0;
         break;
@@ -307,6 +301,11 @@ if (timer >= 960 && timer <= 1030)
 
 if (timer >= 1300)
 {
+    textalpha -= 0.01;
+    
+    if (timer == 1300 && songname != "dontforget.ogg")
+        mus_volume(song1, 0, 360);
+    
     if (timer <= 1560 && creditalpha < 1)
         creditalpha += 0.01;
     
