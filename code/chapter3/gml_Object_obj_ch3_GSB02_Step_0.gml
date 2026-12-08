@@ -13,11 +13,11 @@
     
     if (global.AP_ost_shuffle)
     {
+        c_mus2("volume", 0, 0);
         c_customfunc(function()
         {
             global.AP_music[0] = snd_init("ch3_tvtime.ogg");
             global.AP_music[1] = mus_loop(global.AP_music[0]);
-            mus_volume(global.currentsong[1], 0, 0);
         });
     }
 /// END
@@ -28,9 +28,9 @@
 /// CODE
     if (global.AP_ost_shuffle)
     {
+        c_mus2("volume", 1, 30);
         c_customfunc(function()
         {
-            mus_volume(global.currentsong[1], 1, 30);
             mus_volume(global.AP_music[1], 0, 30);
         });
     }
@@ -43,8 +43,7 @@
     {
         c_customfunc(function()
         {
-            if (snd_is_playing(global.AP_music[1]))
-                mus_volume(global.AP_music[1], 0, 30);
+            mus_volume(global.AP_music[1], 0, 30);
         });
     }
 /// END
@@ -56,8 +55,7 @@
     {
         c_customfunc(function()
         {
-            if (snd_is_playing(global.AP_music[1]))
-                snd_free(global.AP_music[0]);
+            snd_free(global.AP_music[0]);
         });
     }
 /// END
@@ -72,8 +70,7 @@
     {
         c_customfunc(function()
         {
-            if (snd_is_playing(global.AP_music[1]))
-                snd_free(global.AP_music[0]);
+            snd_free(global.AP_music[0]);
         });
     }
     
