@@ -1,0 +1,28 @@
+/// PATCH
+
+/// REPLACE
+for (var i = 0; i < 36; i += 1)
+    global.submenucoord[i] = 0;
+/// CODE
+for (var i = 0; i < 45; i += 1)
+    global.submenucoord[i] = 0;
+
+done_index = array_length(global.AP_custom_looppoint_data[0]);
+looptext_true = [];
+looptext_false = [];
+preview_song[0] = -1;
+preview_song[1] = -1;
+sndplay = false;
+siner = 0;
+var tempsong;
+var length;
+
+for (i = 0; i < done_index; i++)
+{
+    tempsong = snd_init(global.AP_custom_looppoint_data[0][i], false);
+    length = audio_sound_length(tempsong);
+    snd_free(tempsong);
+    looptext_true[i] = stringset("(" + string_format(global.AP_custom_looppoint_data[1][i], string_length(floor(global.AP_custom_looppoint_data[1][i])), 2) + "/" + string_format(length, string_length(floor(length)), 2) + " seconds)");
+    looptext_false[i] = stringset("(" + string_format(length, string_length(floor(length)), 2) + "/" + string_format(length, string_length(floor(length)), 2) + " seconds)");
+}
+/// END

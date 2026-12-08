@@ -5,6 +5,91 @@ if (init == 0)
     yy = __view_get(e__VW.YView, 0);
     customxy = 0;
     
+    if (type == 3)
+    {
+        if (subtype == 1)
+            scr_recruit_info_all("total");
+        
+        if (subtype == 2)
+            scr_recruit_info_all("either");
+        
+        menuMax = 3;
+        menuWidth[0] = 1;
+        menuMinimumID[0] = 0;
+        menuMaximumID[0] = allrecruits - 1;
+        menuVEdgeBehavior[0] = 1;
+        menuHEdgeBehavior[0] = 2;
+        menuHeight[0] = min(menuMaximumID[0] + 1, 9);
+        menuPageSize[0] = menuHeight[0];
+        
+        if (menuMaximumID[0] < menuPageSize[0])
+            menuHEdgeBehavior[0] = 0;
+        
+        menuScrollAdd[0] = menuPageSize[0];
+        menuNext[0] = 1;
+        menuX[0] = xx + 50;
+        menuY[0] = yy + 90;
+        menuBoxDraw[0] = 1;
+        menuBoxDrawX1[0] = 30;
+        menuBoxDrawY1[0] = 10;
+        menuBoxDrawX2[0] = 620;
+        menuBoxDrawY2[0] = 440;
+        menuSpacingX[0] = 0;
+        menuSpacingY[0] = 35;
+        menuTextXScale[0] = 180;
+        menuTextYScale[0] = 1;
+        menuTextOffsetY[0] = 2;
+        menuDisplayCondition[0] = 1;
+        menuWidth[1] = 1;
+        menuHeight[1] = 1;
+        menuBoxDraw[1] = 1;
+        menuBoxDrawX1[1] = 30;
+        menuBoxDrawY1[1] = 10;
+        menuBoxDrawX2[1] = 610;
+        menuBoxDrawY2[1] = 450;
+        menuX[1] = xx + 50;
+        menuY[1] = yy + 400;
+        menuSpacingY[1] = 0;
+        menuMaximumID[1] = menuMaximumID[0];
+        menuVEdgeBehavior[1] = 0;
+        menuHEdgeBehavior[1] = 2;
+        
+        if (menuMaximumID[1] < 1)
+            menuHEdgeBehavior[1] = 0;
+        
+        menuPageSize[1] = 1;
+        menuScrollAdd[1] = menuPageSize[1];
+        menuDisplayCondition[1] = 1;
+        
+        for (j = 0; j <= menuMaximumID[1]; j++)
+        {
+            optionText[0][j] = recruitName[j];
+            optionText[1][j] = " ";
+            optionSelectable[0][j] = 1;
+            optionSelectable[1][j] = 0;
+            
+            if (recruitFullyRecruited[j] == 1)
+            {
+                optionCommentA[0][j] = stringsetloc("Recruited!", "obj_fusionmenu_slash_Step_0_gml_377_0");
+                optionCommentAColor[0][j] = c_lime;
+                optionCommentAXOffset[0][j] = 195;
+                optionCommentAYOffset[0][j] = 0;
+                optionCommentAWidth[0][j] = squished;
+            }
+            else
+            {
+                optionCommentAColor[0][j] = c_ltgray;
+                optionCommentAXOffset[0][j] = 200;
+                optionCommentAYOffset[0][j] = 0;
+                optionCommentAWidth[0][j] = 1;
+                optionCommentA[0][j] = string(recruitCountCurrent[j]) + " / " + string(recruitCountMax[j]);
+            }
+        }
+        
+        customxy = 1;
+        scr_custommenu_optionxy();
+    }
+    
     if (type == 4)
     {
         depth = -40000;
@@ -115,6 +200,21 @@ if (init == 0)
 }
 
 event_inherited();
+
+if (type == 3)
+{
+    if (confirm_moved == 1 && menu == 1)
+    {
+        menuCoord[1] = menuCoord[0];
+        menuScrollCurrent[1] = menuCoord[1];
+    }
+    
+    if (cancel_press == 1 && menu == 0 && i_ex(id))
+    {
+        menuCoord[0] = menuCoord[1];
+        menuScrollCurrent[0] = floor(menuCoord[0] / menuPageSize[0]) * menuPageSize[0];
+    }
+}
 
 if (type == 4)
 {
