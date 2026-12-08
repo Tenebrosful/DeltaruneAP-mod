@@ -112,7 +112,7 @@ function AP_connect(isSecure = true)
     global.AP_secure = isSecure;
     global.AP_connection_state = global.AP_ENUM_CONNECTION_STATE.TRYING_TO_CONNECT;
 
-    if (global.AP_server == "localhost")
+    if (global.AP_server != "archipelago.gg") // temp workaround. Well "temp." if this is still how it works a year from now i guess its permanent.
         global.AP_secure = false;
 
     if (global.AP_secure)
