@@ -568,15 +568,9 @@
 /// REPLACE
             msgsetloc(0, "\\E8* (Faha^1, Kris buying ME a ring...? Yeah^1, right!)/", "scr_text_slash_scr_text_gml_7158_0");
 /// CODE
-            var yourself = "Yourself";
+            apdata = AP_get_location_reward_data(112);
             
-            if (i_ex(obj_weirdEvent_addison_city_big_2))
-            {
-                with (obj_weirdEvent_addison_city_big_2)
-                    yourself = apdata.playerName;
-            }
-            
-            if (yourself == "Yourself")
+            if (apdata.playerName == "Yourself")
                 msgset(0, "\\E8* (Faha^1, Kris buying ME that...? Yeah^1, right!)/");
             else
                 msgset(0, "\\E8* (Faha^1, Kris buying THAT for someone...? Yeah^1, right!)/");
@@ -585,15 +579,9 @@
 /// REPLACE
                 msgsetloc(0, "\\EF* H..^1. huh? Kris^1, you'd..^1. buy it for me...?/", "scr_text_slash_scr_text_gml_7176_0");
 /// CODE
-                var yourself = "Yourself";
-
-                if (i_ex(obj_weirdEvent_addison_city_big_2))
-                {
-                    with (obj_weirdEvent_addison_city_big_2)
-                        yourself = apdata.playerName;
-                }
+                apdata = AP_get_location_reward_data(112);
                 
-                if (yourself == "Yourself")
+                if (apdata.playerName == "Yourself")
                     msgsetloc(0, "\\EF* H..^1. huh? Kris^1, you'd..^1. buy it for me...?/", "scr_text_slash_scr_text_gml_7176_0");
                 else
                     msgset(0, "\\EF* H..^1. huh? Kris^1, you'd..^1. buy it for them...?/");
