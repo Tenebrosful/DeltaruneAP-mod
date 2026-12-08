@@ -216,8 +216,8 @@ if (room == room_dw_castle_restaurant)
                             else
                             {
                                 snd_play(snd_item);
-                                t_itemid = 189;
-                                msgset(0, scr_itemget_anytype_text(7, "check"));
+                                AP_sendLocation(189);
+                                msgset(0, string("* (You got {0}.)/%", AP_get_location_reward_text(189)));
                                 d_make();
                                 gotitem = true;
                             }

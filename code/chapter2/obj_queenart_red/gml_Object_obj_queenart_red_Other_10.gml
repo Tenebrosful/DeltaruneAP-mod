@@ -8,5 +8,5 @@
                 t_itemid = 79;
                 var itemget = scr_itemget_anytype_text(2, "check");
                 scr_speaker("no_name");
-                msgsetloc(0, "* (You found a Check!)/", "obj_queenart_red_slash_Other_10_gml_91_0");
+                msgset(0, string("* (You found {0}!)/", AP_get_location_reward_text(t_itemid)));
 /// END
