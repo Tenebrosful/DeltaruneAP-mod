@@ -176,6 +176,9 @@ if (con == 2 && !i_ex(obj_cutscene_master))
     global.customflags[global.custom_flags_indexes.skipped_dark_sanctuary] = 1;
     global.customflags[global.custom_flags_indexes.got_jackenstein_gift] = 1;
     global.flag[850] = 6;
+    global.flag[892] = 1;
+    global.flag[886] = 1;
+    global.flag[891] = 1;
     global.plot = 190;
     AP_sendLocation([200, 205]);
     con = 99;
