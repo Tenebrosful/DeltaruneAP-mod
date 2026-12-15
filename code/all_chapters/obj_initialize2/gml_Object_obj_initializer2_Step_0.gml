@@ -1,15 +1,9 @@
 /// PATCH
 
-#if CHAPTER_2
-/// REPLACE
-    if (ossafe_file_exists("dr.ini"))
+#if !CHAPTER_1
+/// BEFORE
+    if (menu_go == 0 || menu_go == 1)
 /// CODE
-    if (ossafe_file_exists(AP_get_save_folder_prefix() + "dr.ini"))
-/// END
-#elsif !CHAPTER_1
-/// REPLACE
-    if (scr_chapter_save_file_exists(global.chapter) || ossafe_file_exists("dr.ini"))
-/// CODE
-    if (scr_chapter_save_file_exists(global.chapter) || ossafe_file_exists(AP_get_save_folder_prefix() + "dr.ini"))
+        menu_go = 2;
 /// END
 #endif
