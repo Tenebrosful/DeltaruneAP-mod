@@ -67,3 +67,25 @@ if (room == room_dw_church_darkmaze && x == 1240 && y == 800)
 }
 
 /// END
+
+/// REPLACE
+        if (extflag == "skip_intro")
+        {
+            global.msc = 1455;
+            scr_text(global.msc);
+        }
+/// CODE
+        if (extflag == "skip_intro")
+        {
+            if (global.plot < 40)
+            {
+                global.msc = 1455;
+                scr_text(global.msc);
+            }
+            else
+            {
+                global.msc = 2004;
+                scr_text(global.msc);
+            }
+        }
+/// END
