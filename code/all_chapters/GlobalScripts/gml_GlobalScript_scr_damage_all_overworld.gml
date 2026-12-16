@@ -14,7 +14,9 @@
 
 #if CHAPTER_5 
 /// BEFORE
-if (ti > 0)
+                        if (ti > 0)
+                        {
+                            with (obj_climb_susie)
 /// CODE
                         if (global.maxhp[1] < 0)
                         {
