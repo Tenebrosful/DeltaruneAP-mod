@@ -11,3 +11,15 @@
 /// CODE
                 obj_archipelago_client.AP_sendDamagelink(hpdiff)
 /// END
+
+#if CHAPTER_5 
+/// BEFORE
+if (ti > 0)
+/// CODE
+                        if (global.maxhp[1] < 0)
+                        {
+                            nowriter = true;
+                        }
+                        else // falling peaches with no kris fix
+/// END
+#endif
