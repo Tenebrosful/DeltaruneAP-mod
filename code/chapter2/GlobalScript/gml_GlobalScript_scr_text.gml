@@ -193,6 +193,8 @@
 /// END
 
 /// REPLACE
+            var itemgetstring = stringsetloc("%%", "scr_text_slash_scr_text_gml_4596_0");
+            
             if (global.choice == 0)
                 itemgetstring = scr_itemget_anytype_text(18, "item");
             
@@ -204,30 +206,19 @@
             
             if (global.choice == 2)
                 itemgetstring = scr_itemget_anytype_text(20, "item");
+            
+            snd_play(snd_equip);
+            msgsetloc(0, "* Okay^1, here you go!/", "scr_text_slash_scr_text_gml_4617_0");
+            msgnext(itemgetstring);
 /// CODE
-            if (global.choice == 0)
+            t_itemid = (108 + global.choice);
+            snd_play(snd_equip);
+            msgsetloc(0, "* Okay^1, here you go!/", "scr_text_slash_scr_text_gml_4617_0");
+            msgnextsub("(* You got ~1.)/%", AP_get_location_reward_text(t_itemid));
+            scr_msgfunc(function()
             {
-                t_itemid = 108;
-                itemgetstring = scr_itemget_anytype_text(18, "check");
-            }
-            
-            if (global.choice == 1)
-            {
-                t_itemid = 109;
-                itemgetstring = scr_itemget_anytype_text(19, "check");
-            }
-            
-            if (global.choice == 2)
-            {
-                t_itemid = 110;
-                itemgetstring = scr_itemget_anytype_text(21, "check");
-            }
-            
-            if (global.choice == 3)
-            {
-                t_itemid = 111;
-                itemgetstring = scr_itemget_anytype_text(20, "check");
-            }
+                AP_sendLocation(t_itemid);
+            });
 /// END
 
 /// REPLACE

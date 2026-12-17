@@ -108,8 +108,8 @@ var buythisstring = stringsetsubloc("* Buy this for ~1 Flowery Dollars and ~2 Pi
         var str = scr_itemget_anytype_text(flower[tryingtobuy].itemindex, flower[tryingtobuy].itemtype);
         msgset(0, str);
 /// CODE
-        var str = scr_itemget_anytype_text(t_itemid, "check");
-        msgset(0, string("* You got {0}./%", AP_get_location_reward_text(t_itemid)));
+        AP_sendLocation(t_itemid);
+        msgset(0, "* You got ~1./%", AP_get_location_reward_text(t_itemid));
 /// END
 
 /// REPLACE
