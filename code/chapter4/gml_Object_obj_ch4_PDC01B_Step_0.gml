@@ -111,7 +111,7 @@ if (skip_intro > 0)
                     scr_flag_set(780, 1);
                 }
             }
-
+            
             room_goto(room_dw_castle_area_1);
         }
     }
