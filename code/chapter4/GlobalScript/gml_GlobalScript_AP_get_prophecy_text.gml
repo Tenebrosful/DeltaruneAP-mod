@@ -23,7 +23,7 @@ function AP_get_prophecy_text()
       prophecies = ["A WORLD RUINED BY THE JESTER"]
       break;
     case "Hollow Knight":
-      prophecies = ["THE KNIGHT, CREATED TO#TAKE ITS SIBLING'S PLACE"]
+      prophecies = ["THE KNIGHT,#CREATED TOTAKE ITS SIBLING'S PLACE"]
       break;
     case "Kingdom Hearts":
       prophecies = ["THE BOY WITH THE KEY#SHALL FACE HIS DESTINY"]
