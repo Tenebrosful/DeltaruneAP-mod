@@ -3,7 +3,8 @@
 /// REPLACE
 global.debug = 0;
 /// CODE
-global.debug = file_exists("debug.enable");
+global.debug_from_file = file_exists("debug.enable");
+global.debug = global.debug_from_file;
 global.chemg_show_room = true;
 global.chemg_show_val = true;
 global.damagefont = font_add_sprite_ext(spr_numbersfontbig, "0123456789", 20, 0);
