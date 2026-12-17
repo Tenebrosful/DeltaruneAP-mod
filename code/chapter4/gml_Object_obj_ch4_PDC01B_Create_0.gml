@@ -20,6 +20,10 @@ else
 else if (global.plot >= 40 && global.plot < 105)
 {
     global.customflags[global.custom_flags_indexes.light_world_reminder] = 1;
+    can_sleep = true;
+    skip_intro = false;
+    skip_intro_con = 0;
+    blackall = -4;
 }
 else
 {
