@@ -10,3 +10,19 @@ if (global.AP_current_route == global.AP_ENUM_CHOSEN_ROUTE.SIDE_B)
 /// CODE
     can_sleep = true;
 /// END
+
+/// REPLACE
+else
+{
+    instance_destroy();
+}
+/// CODE
+else if (global.plot >= 40 && global.plot < 105)
+{
+    global.customflags[global.custom_flags_indexes.light_world_reminder] = 1;
+}
+else
+{
+    instance_destroy();
+}
+/// END

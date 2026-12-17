@@ -162,4 +162,55 @@
             msgset(0, "%%");
             break;
         
+        case 2004:
+            global.choicemsg[0] = stringsetloc("#Don't#sleep", "scr_text_slash_scr_text_gml_11397_0");
+            global.choicemsg[1] = stringsetloc("#Sleep an#incredibly#long time", "scr_text_slash_scr_text_gml_11398_0");
+            global.choicemsg[2] = stringset("");
+            global.choicemsg[3] = stringset("");
+            scr_speaker("no_name");
+            msgsetloc(0, "* (A very comfortable-looking chair.)/", "scr_text_slash_scr_text_gml_11403_0");
+            
+            if (global.maxhp[1] > 0 || global.maxhp[2] > 0 || global.maxhp[3] > 0)
+            {
+                msgnextloc("* (You could sleep through the whole day...)/", "scr_text_slash_scr_text_gml_11403_0");
+                msgnextloc("* (However^1, you might end up \\cYmissing a lot of important things\\cW.)/", "scr_text_slash_scr_text_gml_11404_0");
+            }
+            else
+            {
+                msgnextloc("\\s0* (You could sleep through the whole day...)/", "scr_text_slash_scr_text_gml_11403_0");
+                msgnextloc("\\s0* (However^1, \\cYyou'd need to be able to wrong warp to progress\\cW^3.)/", "scr_text_slash_scr_text_gml_11404_0");
+            }
+            
+            msgnext("\\C2");
+            break;
+        
+        case 2005:
+            if (global.choice == 0)
+            {
+                scr_speaker("no_name");
+                msgsetloc(0, "* (You forced your eyes open a little longer.)/%", "scr_text_slash_scr_text_gml_11413_0");
+            }
+            else
+            {
+                with (obj_ch4_PDC01B)
+                    skip_intro = 1;
+                
+                scr_speaker("susie");
+                msgsetloc(0, "\\EK* ..^1.You're going BACK to sleep?/", "scr_text_slash_scr_text_gml_11413_0");
+                msgnextloc("\\E3* You already slept through like^1, all of church^1, dude./", "scr_text_slash_scr_text_gml_11413_0");
+                scr_anyface_next("toriel", 1);
+                msgnextloc("\\E1* Oh^1, Susie^1, you do not know the half of it./", "scr_text_slash_scr_text_gml_11413_0");
+                msgnextloc("\\E4* I would be more shocked if they did stay awake all day!/", "scr_text_slash_scr_text_gml_11413_0");
+                scr_anyface_next("susie", "Q");
+                msgnextloc("\\EQ* Well^1, you probably didn't get much sleep last night^1, huh^1, Kris?/", "scr_text_slash_scr_text_gml_11413_0");
+                scr_anyface_next("toriel", 1);
+                msgnextloc("\\E1* Did they not^1? You both were fast asleep within an hour last night./", "scr_text_slash_scr_text_gml_11413_0");
+                scr_anyface_next("susie", "C");
+                msgnextloc("\\EC* Uh^1, yeah^1, we^1, uh^1, woke up a bit after you^1, uh^1, fell asleep./", "scr_text_slash_scr_text_gml_11413_0");
+                msgnextloc("\\EL* Anyways^1, it's chill^1.&* I'll go to Noelle's house in the meantime./", "scr_text_slash_scr_text_gml_11413_0");
+                msgnextloc("\\EK* Catch you when you^1, uh^1, wake up^1, I guess./%", "scr_text_slash_scr_text_gml_11413_0");
+            }
+            
+            break;
+        
 /// END
