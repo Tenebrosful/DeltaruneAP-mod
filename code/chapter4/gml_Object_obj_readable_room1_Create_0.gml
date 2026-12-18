@@ -31,7 +31,7 @@ if (room == room_dw_churchc_savepoint)
     visible = 1;
     mywall = instance_create(x, y - 120, obj_solidblocksized);
     
-    if (global.customflags[33] == 1 || global.AP_macguffin_required[global.chapter - 1] == 0)
+    if (global.customflags[33] == 1)
         image_index = 1;
     
     with (mywall)
@@ -39,7 +39,7 @@ if (room == room_dw_churchc_savepoint)
         image_xscale = 4;
         image_yscale = 6;
         
-        if (global.customflags[33] == 1 || global.AP_macguffin_required[global.chapter - 1] == 0)
+        if (global.customflags[33] == 1)
             instance_destroy();
     }
 }
