@@ -12,15 +12,30 @@ _active = false;
 depth = -100;
 item_id = 0;
 queue_id = 0;
+sndplay = 0;
 
 pause_music = function()
 {
-    audio_pause_sound(global.currentsong[1]);
+    if (snd_is_playing(global.currentsong[1]))
+    {
+        sndplay = 1;
+        audio_pause_sound(global.currentsong[1]);
+    }
+    
+    if (snd_is_playing(global.AP_music[1]))
+    {
+        sndplay = 2;
+        audio_pause_sound(global.AP_music[1]);
+    }
 };
 
 resume_music = function()
 {
-    audio_resume_sound(global.currentsong[1]);
+    if (sndplay >= 1)
+        audio_resume_sound(global.currentsong[1]);
+    
+    if (sndplay == 2)
+        audio_resume_sound(global.AP_music[1]);
 };
 
 queue = function(arg0)
