@@ -70,13 +70,18 @@ global.AP_chapter_1_recruit = false;
 global.AP_deathlink = false;
 global.AP_deathlink_protected = false;
 global.AP_deathlink_infos = {source: undefined, cause: undefined, time: undefined, uuid: undefined};
-global.AP_deathlink_group = ""
+global.AP_deathlink_group = "";
 global.AP_damagelink = false;
 global.AP_damagelink_protected = false;
 global.AP_damagelink_infos = {source: undefined, uuid: undefined, damage_points: undefined, time: undefined};
-global.AP_damagelink_group = ""
+global.AP_damagelink_group = "";
 global.AP_ost_shuffle = false;
-global.AP_ost_mapping = {}
+global.AP_ost_shuffle_nongerson = true;
+global.AP_ost_mapping = {};
+global.AP_ost_mapping_nongerson = {};
+global.AP_custom_looppoint_data[0] = ["rhythm_3rd_sanctuary_guit.ogg", "rhythm_3rd_sanctuary_noguit.ogg", "kris_piano_lancer_waltz.ogg", "kris_piano_last_prophecy.ogg", "kris_piano_lower.ogg", "kris_piano_prophecy.ogg", "kris_piano_quiz.ogg", "kris_piano_rouxls.ogg", "kris_piano_sevenfour.ogg", "kris_piano_shop.ogg", "kris_piano_waitingroom.ogg"]; // songnames
+global.AP_custom_looppoint_data[1] = [131, 131, 75.5, 54, 41, 32.5, 13, 47, 66, 49, 89]; // looptimes
+global.AP_custom_looppoint_data[2] = [true, true, true, true, true, true, true, true, true, true, true]; // toggles
 global.AP_secret_bosses_mandatory = false;
 global.AP_unlock_fun_gang_actions = true;
 global.AP_remove_starting_equipment = true;
@@ -89,7 +94,7 @@ global.AP_completed_chapters_keys = [];
 global.AP_completed_chapters = [];
 global.AP_include_chapters = [];
 global.AP_balancing = false;
-global.AP_multiworld = 0;
+global.AP_multiworld = "";
 global.AP_all_locations_ids = [];
 global.AP_remaining_locations = [];
 global.AP_connection_errors = undefined;
@@ -170,6 +175,7 @@ global.custom_flags_indexes = {
     ch5_opened_first_chest: 49, // Yeah i don't like this one either
     light_world_reminder: 50,
     gimme_noelle: 51,
+    ch5_hospital_pillar_return_room: 52,
 }
 
 for (var chapter = 1; chapter <= global.AP_max_chapter; chapter++)

@@ -1,40 +1,51 @@
 /// PATCH
 
+/// PREPEND
+display_set_gui_maximise(2, 2);
+/// END
+
 /// APPEND
+#if CHAPTER_1 || CHAPTER_2
 if (scr_debug())
+#else
+if (scr_debug() && room != room_rhythmgame_editor)
+#endif
 {
-  draw_set_halign(fa_left)
-  draw_set_font(fnt_tinynoelle)
-  draw_set_color(c_white)
-  draw_text(5, 0, "Plot: " + string(global.plot))
-  draw_text(5, 8, "Room: " + room_get_name(room) + " " + string(room) + " (" + string(scr_get_id_by_room_index(room)) + ")")
-  draw_text(5, 16, "Interact: " + string(global.interact))
+    draw_set_halign(fa_left);
+    draw_set_font(fnt_tinynoelle);
+    draw_set_color(c_white);
+    draw_text(5, 0, "Plot: " + string(global.plot));
+    draw_text(5, 8, "Room: " + room_get_name(room) + " " + string(room) + " (" + string(scr_get_id_by_room_index(room)) + ")");
+    draw_text(5, 16, "Interact: " + string(global.interact));
 
-  if (variable_global_exists("AP_items_waiting_to_receive"))
-    draw_text(5, 25, "Waiting items: " + string(global.AP_items_waiting_to_receive));
+    if (variable_global_exists("AP_items_waiting_to_receive"))
+        draw_text(5, 25, "Waiting items: " + string(global.AP_items_waiting_to_receive));
     
-  if (variable_global_exists("AP_item_from_server"))
-      draw_text(5, 35, "Server items: " + string(global.AP_item_from_server));
+    if (variable_global_exists("AP_item_from_server"))
+        draw_text(5, 35, "Server items: " + string(global.AP_item_from_server));
     
-  if (variable_global_exists("AP_item_got_in_current_chapter"))
-      draw_text(5, 45, "Received items: " + string(global.AP_item_got_in_current_chapter));
+    if (variable_global_exists("AP_item_got_in_current_chapter"))
+        draw_text(5, 45, "Received items: " + string(global.AP_item_got_in_current_chapter));
 
-  draw_text(5, 55, "Current Route: " + AP_resolve_route_name(global.AP_current_route))
+    draw_text(5, 55, "Current Route: " + AP_resolve_route_name(global.AP_current_route));
+    draw_text(5, 65, "global.currentsong Track Pos: " + (snd_is_playing(global.currentsong[1]) ? string(audio_sound_get_track_position(global.currentsong[1])) : "Not Playing"));
+    draw_text(5, 75, "global.AP_music Track Pos: " + (snd_is_playing(global.AP_music[1]) ? string(audio_sound_get_track_position(global.AP_music[1])) : "Not Playing"));
+    draw_text(5, 85, "global.batmusic Track Pos: " + (snd_is_playing(global.batmusic[1]) ? string(audio_sound_get_track_position(global.batmusic[1])) : "Not Playing"));
 
-  if (variable_global_exists("AP_debug_last_shuffled_ost"))
-    draw_text(5, 65, "OST Shuffle: " + global.AP_debug_last_shuffled_ost + " -> " + global.AP_debug_last_shuffled_ost_result)
+    if (variable_global_exists("AP_debug_last_shuffled_ost"))
+        draw_text(5, 95, "OST Shuffle: " + global.AP_debug_last_shuffled_ost + " -> " + global.AP_debug_last_shuffled_ost_result);
 
-  if (snd_is_playing(global.currentsong[1]))
-    draw_text(5, 75, "Track Pos: " + string(audio_sound_get_track_position(global.currentsong[1])))
+    // draw_text(5, 105, "AP_music_playing: " + (global.AP_music_playing ? "true" : "false"));
 }
+
+display_set_gui_size(640, 480);
+var ww = camera_get_view_width(view_camera[0]);
+
+if (global.darkzone)
+    ww = ww / 2;
 
 if (!global.AP_sync)
 {
-    ww = camera_get_view_width(view_camera[0]);
-    
-    if (global.darkzone)
-        ww = ww / 2;
-    
     draw_set_font(fnt_main);
     draw_set_color(c_red);
     draw_set_halign(fa_center);
@@ -135,11 +146,6 @@ if (!global.AP_sync)
 
 if (global.interact != 0 && false)
 {
-    ww = camera_get_view_width(view_camera[0]);
-    
-    if (global.darkzone)
-        ww = ww / 2;
-    
     draw_set_font(fnt_tinynoelle);
     draw_set_color(c_white);
     draw_set_halign(fa_center);

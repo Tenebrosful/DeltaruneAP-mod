@@ -11,7 +11,6 @@
     {
         itemname = "Check";
         itemtypename = "Multiworld";
-        AP_sendLocation(t_itemid);
     }
     
 /// END

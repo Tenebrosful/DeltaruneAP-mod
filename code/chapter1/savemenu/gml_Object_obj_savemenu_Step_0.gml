@@ -16,7 +16,7 @@ if (menuno == 0)
     {
         if (left_p() || right_p())
         {
-            if (ycoord == 1 || xcoord == 1)
+            if (xcoord == 1)
                 xcoord = 0;
             else
                 xcoord = 1;
@@ -27,7 +27,7 @@ if (menuno == 0)
     {
         if (up_p() || down_p())
         {
-            if (ycoord == 1 || xcoord == 1)
+            if (ycoord == 1)
                 ycoord = 0;
             else
                 ycoord = 1;
@@ -53,6 +53,22 @@ if (menuno == 0)
         menu = instance_create(0, 0, obj_fusionmenu);
         menu.type = 4;
         endme = 2;
+    }
+    
+    if (button1_p() && xcoord == 1 && ycoord == 1 && buffer < 0)
+    {
+        if (haverecruited)
+        {
+            global.interact = 1;
+            menu = instance_create(0, 0, obj_fusionmenu);
+            menu.type = 3;
+            menu.subtype = recruitsubtype;
+            endme = 2;
+        }
+        else
+        {
+            snd_play(snd_cantselect);
+        }
     }
     
     if (button2_p() && buffer < 0 && endme == 0)

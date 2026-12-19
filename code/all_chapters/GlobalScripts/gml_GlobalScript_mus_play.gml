@@ -3,12 +3,5 @@
 /// BEFORE
     return _xsndinstance;
 /// CODE
-    with (obj_astream)
-    {
-        if (mystream == arg0)
-        {
-            looptarget = AP_set_looptarget(songname, other._xsndinstance);
-            looptime = AP_get_looptime(songname);
-        }
-    }
+    AP_set_custom_looptarget(arg0, _xsndinstance, false);
 /// END

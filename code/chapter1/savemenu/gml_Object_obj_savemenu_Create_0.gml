@@ -22,8 +22,18 @@ type = 0;
 if (global.darkzone == 1)
     type = 1;
 
-haverecruited = 1;
-recruitsubtype = 1;
+haverecruited = 0;
+recruitsubtype = 2;
+
+for (var i = 1; i < 30; i++)
+{
+    if (global.flag[600 + i] > 0)
+    {
+        haverecruited = 1;
+        break;
+    }
+}
+
 global.currentroom = scr_get_id_by_room_index(room);
 global.interact = 1;
 d = global.darkzone + 1;
