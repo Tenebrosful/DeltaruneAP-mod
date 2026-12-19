@@ -41,7 +41,14 @@ resume_music = function()
 queue = function(arg0)
 {
     con = -2;
-    queue_id = instance_number(obj_dw_bromide);
+    
+    if (global.chapter == 1)
+        queue_id = instance_number(obj_dw_bromide) + instance_number(PROCESS_DOG);
+    else if (global.chapter == 5)
+        queue_id = instance_number(obj_dw_bromide) + instance_number(obj_dogcheck_ch5);
+    else
+        queue_id = instance_number(obj_dw_bromide) + instance_number(obj_dogcheck2);
+    
     item_id = arg0;
 };
 

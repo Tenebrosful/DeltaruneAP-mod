@@ -6,7 +6,18 @@ function scr_gameover()
     
     with (obj_dw_bromide)
         instance_destroy()
-
+    
+#if CHAPTER_1
+    with (PROCESS_DOG)
+        instance_destroy()
+#elsif CHAPTER_5
+    with (obj_dogcheck_ch5)
+        instance_destroy()
+#else
+    with (obj_dogcheck2)
+        instance_destroy()
+#endif
+    
     room_to_goto = 71;
     
     switch (global.chapter)
