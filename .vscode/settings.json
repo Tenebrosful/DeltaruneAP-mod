@@ -24,5 +24,9 @@
     "weaponcheck",
     "weaponinfo",
     "weaponnametemp"
-  ]
+  ],
+  "[gml]": {
+    "editor.detectIndentation": false,
+    "editor.tabSize": 4
+  }
 }
