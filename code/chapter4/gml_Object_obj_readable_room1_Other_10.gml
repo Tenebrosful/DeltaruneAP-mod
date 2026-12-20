@@ -18,7 +18,11 @@ if (room == room_dw_churchc_savepoint)
 {
     scr_speaker("no_name");
     
-    if (global.customflags[33] == 1)
+    if (global.maxhp[1] < 1 || global.maxhp[2] < 1)
+    {
+        msgsetloc(0, "* (Shouldn't enter until both \\cBKris\\cW and \\cPSusie\\cW are unlocked.)/%", "obj_readable_room1_slash_Other_10_gml_4885_0");
+    }
+    else if (global.customflags[33] == 1)
     {
         msgsetloc(0, "* (The door doesn't seem to be locked with a combination lock.)/", "obj_readable_room1_slash_Other_10_gml_4885_0");
         msgnextloc("* (You could walk in^1, but you are too busy admiring the door frame.)/%", "obj_readable_room1_slash_Other_10_gml_4886_0");
@@ -34,7 +38,7 @@ if (room == room_dw_churchc_savepoint)
         msgsetloc(0, "* (The door looks like it wants you to have friends.)/", "obj_readable_room1_slash_Other_10_gml_4885_0");
         msgnextloc("* (It'll open once you recruit all enemies.)/%", "obj_readable_room1_slash_Other_10_gml_4886_0");
     }
-    else
+    else if (global.AP_macguffin_required[global.chapter - 1] > 0)
     {
         msgsetloc(0, "* (The door seems to be locked with a combination lock.)/", "obj_readable_room1_slash_Other_10_gml_4885_0");
         
@@ -47,6 +51,11 @@ if (room == room_dw_churchc_savepoint)
         {
             msgnextloc("* (Looks like you need more \\cYCombination Lock Digits\\cW...)/%", "obj_readable_room1_slash_Other_10_gml_4886_0");
         }
+    }
+    else
+    {
+        skip = 1
+        global.customflags[33] = 1;
     }
 }
 
