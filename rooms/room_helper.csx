@@ -50,7 +50,7 @@ UndertaleRoom CreateRoom(string name, uint width, uint height, UndertaleRoom.Roo
   var room = new UndertaleRoom()
   {
     Name = Data.Strings.MakeString(name),
-    Caption = Data.Strings.MakeString(""),
+    Caption = null,
     Width = width,
     Height = height,
     Flags = flags,
