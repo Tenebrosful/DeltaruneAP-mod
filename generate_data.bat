@@ -12,9 +12,9 @@ setlocal enabledelayedexpansion
 :: 5 = chapter 5
 :: 6 = chapter 6 (currently disabled)
 :: 7 = chapter 7 (currently disabled)
-:: 8 = all chapters
-:: 9 = all chapters + chapter select
-:: 
+:: 8 = all chapters with no chapter select
+:: 9 = all chapters with no chapter select
+::
 :: they are not case sensitive, and
 :: you may provide multiple parameters.
 
@@ -30,75 +30,49 @@ set arg_count=0
 
 :: argument counting code from this StackOverflow answer by Aacini: https://stackoverflow.com/a/19837690
 for %%x in (%*) do (
-   set /a arg_count+=1
-   set "arg_values[!arg_count!]=%%~x"
+  set /a arg_count+=1
+  set "arg_values[!arg_count!]=%%~x"
 )
 
 for /l %%i in (1,1,%arg_count%) do (
-    if !arg_values[%%i]!==0 (
-        set chapter_0=1
-    )
-    if !arg_values[%%i]!==1 (
-        set chapter_1=1
-    )
-    if !arg_values[%%i]!==2 (
-        set chapter_2=1
-    )
-    if !arg_values[%%i]!==3 (
-        set chapter_3=1
-    )
-    if !arg_values[%%i]!==4 (
-        set chapter_4=1
-    )
-    if !arg_values[%%i]!==5 (
-        set chapter_5=1
-    )
-    if !arg_values[%%i]!==6 (
-        set chapter_6=1
-    )
-    if !arg_values[%%i]!==7 (
-        set chapter_7=1
-    )
-    if !arg_values[%%i]!==8 (
-        set chapter_1=1
-        set chapter_2=1
-        set chapter_3=1
-        set chapter_4=1
-        set chapter_5=1
-        set chapter_6=1
-        set chapter_7=1
-    )
-    if !arg_values[%%i]!==9 (
-        set chapter_0=1
-        set chapter_1=1
-        set chapter_2=1
-        set chapter_3=1
-        set chapter_4=1
-        set chapter_5=1
-        set chapter_6=1
-        set chapter_7=1
-    )
+  if !arg_values[%%i]!==0 (
+    set chapter_0=1
+  ) else if !arg_values[%%i]!==1 (
+    set chapter_1=1
+  ) else if !arg_values[%%i]!==2 (
+    set chapter_2=1
+  ) else if !arg_values[%%i]!==3 (
+    set chapter_3=1
+  ) else if !arg_values[%%i]!==4 (
+    set chapter_4=1
+  ) else if !arg_values[%%i]!==5 (
+    set chapter_5=1
+  ) else if !arg_values[%%i]!==6 (
+    set chapter_6=1
+  ) else if !arg_values[%%i]!==7 (
+    set chapter_7=1
+  ) else if !arg_values[%%i]!==8 (
+    call :enable_all_chapters
+  ) else if !arg_values[%%i]!==9 (
+    call :enable_all_chapters
+  )
 )
 
-:: disable unreleased chapters
-set chapter_6=0
-set chapter_7=0
+call :disable_unreleased_chapters
 
 :: enable all chapters if no chapters are enabled
 if %chapter_0%==0 if %chapter_1%==0 if %chapter_2%==0 if %chapter_3%==0 if %chapter_4%==0 if %chapter_5%==0 if %chapter_6%==0 if %chapter_7%==0 (
-    set chapter_0=1
-    set chapter_1=1
-    set chapter_2=1
-    set chapter_3=1
-    set chapter_4=1
-    set chapter_5=1
-    set chapter_6=1
-    set chapter_7=1
+  set chapter_0=1
+  set chapter_1=1
+  set chapter_2=1
+  set chapter_3=1
+  set chapter_4=1
+  set chapter_5=1
+  set chapter_6=1
+  set chapter_7=1
 )
 
-:: disable unreleased chapters again lol
-set chapter_6=0
-set chapter_7=0
+call :disable_unreleased_chapters
 
 if %chapter_0%==1 UTMT_CLI\UndertaleModCli.exe load DELTARUNE\data_vanilla.win -s build.csx -o DELTARUNE\data.win -f
 if %chapter_1%==1 UTMT_CLI\UndertaleModCli.exe load DELTARUNE\chapter1_windows\data_vanilla.win -s build.csx -o DELTARUNE\chapter1_windows\data.win -f
@@ -108,3 +82,19 @@ if %chapter_4%==1 UTMT_CLI\UndertaleModCli.exe load DELTARUNE\chapter4_windows\d
 if %chapter_5%==1 UTMT_CLI\UndertaleModCli.exe load DELTARUNE\chapter5_windows\data_vanilla.win -s build.csx -o DELTARUNE\chapter5_windows\data.win -f
 if %chapter_6%==1 UTMT_CLI\UndertaleModCli.exe load DELTARUNE\chapter6_windows\data_vanilla.win -s build.csx -o DELTARUNE\chapter6_windows\data.win -f
 if %chapter_7%==1 UTMT_CLI\UndertaleModCli.exe load DELTARUNE\chapter7_windows\data_vanilla.win -s build.csx -o DELTARUNE\chapter7_windows\data.win -f
+GOTO:eof
+
+:enable_all_chapters
+set chapter_1=1
+set chapter_2=1
+set chapter_3=1
+set chapter_4=1
+set chapter_5=1
+set chapter_6=1
+set chapter_7=1
+GOTO:eof
+
+:disable_unreleased_chapters
+set chapter_6=0
+set chapter_7=0
+GOTO:eof
