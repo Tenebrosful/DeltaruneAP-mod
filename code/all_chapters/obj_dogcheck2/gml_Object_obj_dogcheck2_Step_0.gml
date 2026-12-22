@@ -64,6 +64,7 @@ if (con == 12)
     with (_prophecy)
     {
         instance_destroy(prophecy_icon);
+        instance_destroy(prophecy_text);
         instance_destroy();
     }
     

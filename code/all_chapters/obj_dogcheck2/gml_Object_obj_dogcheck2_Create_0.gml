@@ -135,11 +135,12 @@ play_dog = function()
 #elsif CHAPTER_4
     prev_camerax = camerax();
     prev_cameray = cameray();
-    _prophecy = instance_create(camerax() + 160, cameray() + 120, obj_dogcheck2_prophecy);
+    _prophecy = instance_create(camerax() + 160, cameray() + 120, obj_dw_church_prophecy);
     
     with (_prophecy)
     {
         extflag = "uz";
+        trap = true;
         active = true;
     }
 #endif

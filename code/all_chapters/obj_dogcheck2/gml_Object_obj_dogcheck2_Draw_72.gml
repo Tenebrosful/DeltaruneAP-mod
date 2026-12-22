@@ -36,6 +36,8 @@ with (_prophecy)
     y -= _ydiff;
     prophecy_icon.x -= _xdiff;
     prophecy_icon.y -= _ydiff;
+    prophecy_text.x -= _xdiff;
+    prophecy_text.y -= _ydiff;
 }
 #endif
 
