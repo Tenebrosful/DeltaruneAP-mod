@@ -1,3 +1,24 @@
+using System.Linq;
+
+void AddSpriteToRoom(UndertaleRoom room, string spriteName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0)
+{
+  room.Layers[layerOrder].AssetsData.Sprites ??= new UndertalePointerList<UndertaleRoom.SpriteInstance>();
+  room.Layers[layerOrder].AssetsData.LegacyTiles ??= new UndertalePointerList<UndertaleRoom.Tile>();
+
+  var newSprite = new UndertaleRoom.SpriteInstance()
+  {
+    Name = UndertaleRoom.SpriteInstance.GenerateRandomName(Data),
+    Sprite = Data.Sprites.ByName(spriteName),
+    X = x,
+    Y = y,
+    ScaleX = scaleX,
+    ScaleY = scaleY,
+    FrameIndex = imageIndex,
+  };
+
+  room.Layers[layerOrder].AssetsData.Sprites.Add(newSprite);
+}
+
 void AddObjectToRoom(UndertaleRoom room, string objName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0)
 {
   var newObject = new UndertaleRoom.GameObject()
@@ -14,6 +35,39 @@ void AddObjectToRoom(UndertaleRoom room, string objName, int x, int y, int layer
   room.Layers[layerOrder].InstancesData.Instances.Add(newObject);
 }
 
+void AddObjectToRoomCreationCode(UndertaleRoom room, string objName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0, string CreationCode = "")
+{
+  var newObject = new UndertaleRoom.GameObject()
+  {
+    InstanceID = Data.GeneralInfo.LastObj++,
+    ObjectDefinition = Data.GameObjects.ByName(objName),
+    CreationCode = Data.Code.ByName(CreationCode),
+    X = x,
+    Y = y,
+    ScaleX = scaleX,
+    ScaleY = scaleY,
+    ImageIndex = imageIndex,
+  };
+  room.GameObjects.Add(newObject);
+  room.Layers[layerOrder].InstancesData.Instances.Add(newObject);
+}
+
+void AddObjectToRoomPrecreate(UndertaleRoom room, string objName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0, string PrecreateCode = "")
+{
+  var newObject = new UndertaleRoom.GameObject()
+  {
+    InstanceID = Data.GeneralInfo.LastObj++,
+    ObjectDefinition = Data.GameObjects.ByName(objName),
+    PreCreateCode = Data.Code.ByName(PrecreateCode),
+    X = x,
+    Y = y,
+    ScaleX = scaleX,
+    ScaleY = scaleY,
+    ImageIndex = imageIndex,
+  };
+  room.GameObjects.Add(newObject);
+  room.Layers[layerOrder].InstancesData.Instances.Add(newObject);
+}
 void RemoveObjectFromRoom(UndertaleRoom room, uint instanceID, int layerOrder)
 {
   var objectInstance = room.GameObjects.ByInstanceID(instanceID);
@@ -62,16 +116,48 @@ UndertaleRoom CreateRoom(string name, uint width, uint height, UndertaleRoom.Roo
   return room;
 }
 
-UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleRoom.LayerType layerType = UndertaleRoom.LayerType.Instances)
+UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleRoom.LayerType layerType = UndertaleRoom.LayerType.Instances, int layerDepth = 0)
 {
   var layer = new UndertaleRoom.Layer()
   {
     LayerName = Data.Strings.MakeString(layerName),
     Data = new UndertaleRoom.Layer.LayerInstancesData(),
-    LayerType = UndertaleRoom.LayerType.Instances
+    LayerType = layerType,
+    LayerDepth = layerDepth,
   };
 
+  if (layerType == UndertaleRoom.LayerType.Assets)
+  {
+    layer = new UndertaleRoom.Layer()
+    {
+      LayerName = Data.Strings.MakeString(layerName),
+      Data = new UndertaleRoom.Layer.LayerAssetsData(),
+      LayerType = layerType,
+      LayerDepth = layerDepth,
+    };
+  }
+  
   room.Layers.Add(layer);
 
   return layer;
+}
+
+void TileDataImport(UndertaleRoom room, string path, int layerOrder)
+{
+  uint[][] tileDataNew = (uint[][])room.Layers[layerOrder].TilesData.TileData.Clone();
+  string[] tileDataLines = null;
+    tileDataLines = File.ReadAllLines(path);
+
+  char delimChar = ';';
+  Func<string, uint> numParseFunc = (x) => UInt32.Parse(x);
+  
+  for (int i = 0; i < tileDataLines.Length; i++)
+  {
+      uint[] dataRow;
+      dataRow = tileDataLines[i].Split(delimChar).Select(numParseFunc).ToArray();
+
+      tileDataNew[i] = dataRow;
+  }
+  
+  room.Layers[layerOrder].TilesData.TileData = tileDataNew;
 }

@@ -26,7 +26,7 @@ roomglow.active = prophecyactive;
 with (obj_dw_church_prophecy)
     active = prophecyactive;
 
-if (con == 0 && prophecyactive && global.customflags[30] == 0)
+if (con == 0 && prophecyactive && global.customflags[global.custom_flags_indexes.ap_prophecy_viewed] == 0)
 {
     con = 1;
     global.interact = 1;
@@ -40,7 +40,7 @@ if (con == 1)
     con = 1.1;
     
     with (obj_roomglow)
-        create_highlight(1409);
+        create_highlight(obj_actor);
 }
 
 if (con == 1.1)
@@ -113,6 +113,6 @@ if (con == 1.1)
 if (con == 2 && !i_ex(cutscene_master))
 {
     global.interact = 0;
-    global.customflags[30] = 1;
+    global.customflags[global.custom_flags_indexes.ap_prophecy_viewed] = 1;
     con = 99;
 }

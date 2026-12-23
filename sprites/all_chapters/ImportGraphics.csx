@@ -134,8 +134,18 @@ try
                         newSprite.MarginRight = n.Texture.TargetX + n.Bounds.Width - 1;
                         newSprite.MarginTop = n.Texture.TargetY;
                         newSprite.MarginBottom = n.Texture.TargetY + n.Bounds.Height - 1;
-                        newSprite.OriginX = 0;
-                        newSprite.OriginY = 0;
+
+                        if (spriteName == "spr_attack_shard")
+                        {
+                            newSprite.OriginX = 21;
+                            newSprite.OriginY = 22;
+                        }
+                        else 
+                        {
+                            newSprite.OriginX = 0;
+                            newSprite.OriginY = 0;
+                        }
+
                         if (frame > 0)
                         {
                             for (int i = 0; i < frame; i++)

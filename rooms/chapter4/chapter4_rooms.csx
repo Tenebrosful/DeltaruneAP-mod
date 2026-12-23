@@ -7,6 +7,7 @@
 #load "room_dw_church_knightclimb_post.csx"
 #load "room_dw_church_holywatercooler.csx"
 #load "room_dw_church_intro_gerson.csx"
+#load "room_dw_church_ap_prophecy.csx"
 #load "room_dw_church_biblioxencounter.csx"
 #load "room_dw_church_darkmaze.csx"
 #load "room_dw_church_intro_guei.csx"
@@ -28,6 +29,7 @@ void Load_chapter4_rooms()
 {
   Load_room_dw_castle_area_1();
   Load_room_dw_castle_tv_zone_minigame();
+  Load_room_dw_church_ap_prophecy();
   Load_room_dw_church_intropiano();
   Load_room_dw_church_jackenstein();
   Load_room_dw_church_ripplepuzzle_postgers();

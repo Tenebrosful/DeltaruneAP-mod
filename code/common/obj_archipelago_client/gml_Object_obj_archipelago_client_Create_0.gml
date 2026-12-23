@@ -158,6 +158,7 @@ global.custom_flags_indexes = {
     got_SHELTER_KEY: 26,
     saved_ramb: 27,
     remote_battery_used: 28,
+    ap_prophecy_viewed: 30,
     gerson_fought: 32,
     discovered_ch2_leave_dw: 36,
     discovered_ch4_leave_dw: 37,
