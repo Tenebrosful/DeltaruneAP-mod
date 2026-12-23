@@ -9,9 +9,11 @@
 #load "room_dw_castle_town.csx"
 #load "room_dw_castle_tv_zone_minigame.csx"
 #load "room_dw_church_intro_gerson.csx"
+#load "room_dw_church_ap_prophecy.csx"
 
 void Load_chapter4_rooms()
 {
+  Load_room_dw_church_ap_prophecy();
   Load_room_dw_church_intropiano();
   Load_room_dw_church_jackenstein();
   Load_room_dw_church_ripplepuzzle_postgers();

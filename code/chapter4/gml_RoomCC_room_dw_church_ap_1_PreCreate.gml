@@ -1,3 +1,3 @@
 /// IMPORT
 doorRoom = 217;
-doorEntrance = 15;
+doorEntrance = 14;
