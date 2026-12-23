@@ -53,12 +53,12 @@ void Load_room_dw_church_ap_prophecy()
   room.Layers[2].TilesData.Background = Data.Backgrounds.ByName("bg_dw_library_tileset_new");
   room.Layers[2].TilesData.TilesX = 25;
   room.Layers[2].TilesData.TilesY = 18;
-  TileDataImport(room, """C:\Users\emers\Documents\DeltaruneAP-mod\rooms\chapter4\room_dw_church_ap_prophecy_tiles\Tiles_new_foreground_tiledata.csv""", 2);
+  TileDataImport(room, """.\rooms\chapter4\room_dw_church_ap_prophecy_tiles\Tiles_new_foreground_tiledata.csv""", 2);
   room.Layers[2].TilesData.TileDataUpdated();
 
   room.Layers[3].TilesData.Background = Data.Backgrounds.ByName("bg_dw_library_tileset_new");
   room.Layers[3].TilesData.TilesX = 25;
   room.Layers[3].TilesData.TilesY = 18;
-  TileDataImport(room, """C:\Users\emers\Documents\DeltaruneAP-mod\rooms\chapter4\room_dw_church_ap_prophecy_tiles\Tiles_new_main_tiledata.csv""", 3);
+  TileDataImport(room, """.\rooms\chapter4\room_dw_church_ap_prophecy_tiles\Tiles_new_main_tiledata.csv""", 3);
   room.Layers[3].TilesData.TileDataUpdated();
 }
