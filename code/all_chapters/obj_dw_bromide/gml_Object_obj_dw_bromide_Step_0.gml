@@ -51,36 +51,7 @@ if (con == 10)
 if (con == 12)
 {
     con = -1;
-    snd_free(_bromide_audio);
+    snd_stop(_bromide_audio);
     resume_music();
-    
-    with (obj_dw_bromide)
-        queue_id -= 1;
-    
-    if (global.chapter == 1)
-    {
-        if (i_ex(PROCESS_DOG))
-        {
-            with (PROCESS_DOG)
-                queue_id -= 1;
-        }
-    }
-    else if (global.chapter > 1 && global.chapter < 5)
-    {
-        if (i_ex(obj_dogcheck2))
-        {
-            with (obj_dogcheck2)
-                queue_id -= 1;
-        }
-    }
-    else if (global.chapter == 5)
-    {
-        if (i_ex(obj_dogcheck_ch5))
-        {
-            with (obj_dogcheck_ch5)
-                queue_id -= 1;
-        }
-    }
-    
     instance_destroy();
 }

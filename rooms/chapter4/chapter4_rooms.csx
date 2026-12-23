@@ -1,4 +1,4 @@
-#load "../multi_chapter/room_dw_castle_area_1.csx"
+#load "../multiple_chapters/room_dw_castle_area_1.csx"
 #load "room_dw_castle_tv_zone_minigame.csx"
 #load "room_dw_church_jackenstein.csx"
 #load "room_dw_church_intropiano.csx"

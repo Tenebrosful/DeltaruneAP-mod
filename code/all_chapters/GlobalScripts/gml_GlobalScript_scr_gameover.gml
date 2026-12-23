@@ -4,19 +4,8 @@ function scr_gameover()
     if (room == ROOM_INITIALIZE || string_pos("PLACE", room_get_name(room)) != 0 || room == room_gameover)
         exit;
     
-    with (obj_dw_bromide)
+    with (obj_screen_trap)
         instance_destroy()
-    
-#if CHAPTER_1
-    with (PROCESS_DOG)
-        instance_destroy()
-#elsif CHAPTER_5
-    with (obj_dogcheck_ch5)
-        instance_destroy()
-#else
-    with (obj_dogcheck2)
-        instance_destroy()
-#endif
     
     room_to_goto = 71;
     

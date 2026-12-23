@@ -2,6 +2,9 @@
 if (trap)
     draw_rectangle_colour(camerax() - 10, cameray() - 10, camerax() + camerawidth() + 10, cameray() + cameraheight() + 10, c_black, c_black, c_black, c_black);
 
+var trapdarkmultiplier = ((trap && global.darkzone) ? 2 : 1);
+var trapdarkxoffset = ((trap && global.darkzone) ? 10 : 0);
+var trapdarkyoffset = ((trap && global.darkzone) ? 30 : 0);
 var propblue = 16764994;
 var liteblue = 16777215;
 image_blend = propblue;
@@ -18,12 +21,7 @@ if (musickind == 3)
     width = 300;
 
 var xsin = 0;
-var ysin;
-
-if (trap && global.darkzone)
-    ysin = cos(siner / 12) * 8;
-else
-    ysin = cos(siner / 12) * 4;
+var ysin = cos(siner / 12) * (4 * trapdarkmultiplier);
 
 if (active)
 {
@@ -284,22 +282,15 @@ if (onscreen)
     {
         for (var i = 1; i < 3; i++)
         {
-            if (trap && global.darkzone)
-                draw_surface_ext(surf1, (x - width) + (ysin * (2 * i)) + 10, (y - height) + (ysin * (2 * i)) + 30, 4, 4, angle, c_white, image_alpha / 4);
-            else if (!musickind)
-                draw_surface_ext(surf1, (x - width) + (ysin * (2 * i)), (y - height) + (ysin * (2 * i)), 2, 2, angle, c_white, image_alpha / 4);
+            if (!musickind)
+                draw_surface_ext(surf1, (x - width) + (ysin * (2 * i)) + trapdarkxoffset, (y - height) + (ysin * (2 * i)) + trapdarkyoffset, 2 * trapdarkmultiplier, 2 * trapdarkmultiplier, angle, c_white, image_alpha / 4);
             else
                 draw_surface_ext(surf2, (x - width) + (ysin * (2 * i)), (y - height) + (ysin * (2 * i)), 1, 1, angle, c_white, image_alpha / 4);
         }
     }
     
     if (!textonly)
-    {
-        if (trap && global.darkzone)
-            draw_surface_ext(surf1, (x - width) + xsin + 10, (y - height) + ysin + 30, 4, 4, angle, c_white, image_alpha);
-        else
-            draw_surface_ext(surf1, (x - width) + xsin, (y - height) + ysin, 2, 2, angle, c_white, image_alpha);
-    }
+        draw_surface_ext(surf1, (x - width) + xsin + trapdarkxoffset, (y - height) + ysin + trapdarkyoffset, 2 * trapdarkmultiplier, 2 * trapdarkmultiplier, angle, c_white, image_alpha);
         
     
     if (musickind)
@@ -453,18 +444,8 @@ if (onscreen)
         }
         
         draw_set_blend_mode(bm_add);
-        
-        if (trap && global.darkzone)
-        {
-            draw_surface_ext(surf0, (x - width) + xsin + textxoffset + 10, (y - height) + ysin + textyoffset + 30, 4, 4, angle, c_white, image_alpha);
-            draw_surface_ext(surf0, (x - width) + xsin + textxoffset + 10, (y - height) + ysin + textyoffset + 30, 4, 4, angle, c_white, image_alpha);
-        }
-        else
-        {
-            draw_surface_ext(surf0, (x - width) + xsin + textxoffset, (y - height) + ysin + textyoffset, 2, 2, angle, c_white, image_alpha);
-            draw_surface_ext(surf0, (x - width) + xsin + textxoffset, (y - height) + ysin + textyoffset, 2, 2, angle, c_white, image_alpha);
-        }
-        
+        draw_surface_ext(surf0, (x - width) + xsin + textxoffset + trapdarkxoffset, (y - height) + ysin + textyoffset + trapdarkyoffset, 2 * trapdarkmultiplier, 2 * trapdarkmultiplier, angle, c_white, image_alpha);
+        draw_surface_ext(surf0, (x - width) + xsin + textxoffset + trapdarkxoffset, (y - height) + ysin + textyoffset + trapdarkyoffset, 2 * trapdarkmultiplier, 2 * trapdarkmultiplier, angle, c_white, image_alpha);
         draw_set_blend_mode(bm_normal);
     }
 }

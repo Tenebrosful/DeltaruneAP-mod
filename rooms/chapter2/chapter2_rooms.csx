@@ -1,4 +1,4 @@
-#load "../multi_chapter/room_dw_castle_area_1.csx"
+#load "../multiple_chapters/room_dw_castle_area_1.csx"
 #load "room_dw_cyber_post_music_boss_slide.csx"
 #load "room_dw_mansion_entrance.csx"
 #load "room_dw_mansion_east_4f_b.csx"

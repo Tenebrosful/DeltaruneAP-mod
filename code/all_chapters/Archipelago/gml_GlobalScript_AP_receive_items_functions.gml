@@ -130,7 +130,10 @@ function AP_receive_trap(item_id)
 
     case 10024:
     case 10033:
-      var bromide = instance_create(0, 0, obj_dw_bromide);
+      var bromide = instance_create_depth(0, 0, -1000, obj_dw_bromide,
+      {
+        trap: true
+      });
       bromide.queue(item_id - global.AP_item_offset.keyitem);
       break;
     
@@ -138,13 +141,28 @@ function AP_receive_trap(item_id)
       var dog = -4;
       
       if (global.chapter == 1)
-        dog = instance_create(0, 0, PROCESS_DOG);
+      {
+        dog = instance_create_depth(0, 0, -1000, PROCESS_DOG,
+        {
+          trap: true
+        });
+      }
       else if (global.chapter == 5)
-        dog = instance_create(0, 0, obj_dogcheck_ch5);
+      {
+        dog = instance_create_depth(0, 0, -1000, obj_dogcheck_ch5,
+        {
+          trap: true
+        });
+      }
       else
-        dog = instance_create(0, 0, obj_dogcheck2);
+      {
+        dog = instance_create_depth(0, 0, -1000, obj_dogcheck2,
+        {
+          trap: true
+        });
+      }
       
-      dog.queue();
+      dog.queue(0);
       break;
     
     default:

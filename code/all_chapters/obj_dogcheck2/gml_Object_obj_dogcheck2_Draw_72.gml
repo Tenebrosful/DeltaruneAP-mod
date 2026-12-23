@@ -1,8 +1,8 @@
-/// IMPORT .ignore if !CHAPTER_2 && !CHAPTER_4
-if (_place)
-    exit;
+/// IMPORT .ignore if !CHAPTER_2 && !CHAPTER_3 && !CHAPTER_4
+event_inherited();
 
-if (con < 0)
+#if !CHAPTER_3
+if (!trap || con < 0)
     exit;
 
 var _xdiff = prev_camerax - camerax();
@@ -13,6 +13,7 @@ with (blackall)
 {
     x -= _xdiff;
     y -= _ydiff;
+    depth = -1000;
 }
 
 if (i_ex(obj_marker))
@@ -23,13 +24,11 @@ if (i_ex(obj_marker))
         {
             x -= _xdiff;
             y -= _ydiff;
-            depth = -120 - (y - cameray());
+            depth = -1000 - (y - cameray());
         }
     }
 }
-#endif
-
-#if CHAPTER_4
+#elsif CHAPTER_4
 with (_prophecy)
 {
     x -= _xdiff;
@@ -43,3 +42,4 @@ with (_prophecy)
 
 prev_camerax = camerax();
 prev_cameray = cameray();
+#endif

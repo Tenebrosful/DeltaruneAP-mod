@@ -1,6 +1,6 @@
 /// IMPORT .ignore if !CHAPTER_2 && !CHAPTER_3 && !CHAPTER_4
 #if CHAPTER_2
-if (_place)
+if (!trap)
 {
     trackpos = audio_sound_get_track_position(global.currentsong[1]);
     
@@ -13,34 +13,29 @@ if (_place)
         audio_sound_set_track_position(SONG_THAT_EMERGES_FROM_A_DOG_2[1], 10);
     }
 }
-else
+else if (con < 0)
 {
-    if (con < 0)
-        exit;
+    exit;
 }
 
-if (maindog == 0)
+if (maindog == -4)
 {
-    if (_place)
-        maindog = instance_create(0, 120, obj_marker);
-    else
-        maindog = instance_create(camerax(), cameray() + (global.darkzone ? 240 : 120), obj_marker);
-    
+    maindog = instance_create(camerax(), cameray() + (120 * trapdarkmultiplier), obj_marker);
     maindog.sprite_index = spr_dogcar;
-    maindog.hspeed = (global.darkzone ? 10 : 5);
-    maindog.image_xscale = (global.darkzone ? -2 : -1);
-    maindog.image_yscale = (global.darkzone ? 2 : 1);
+    maindog.hspeed = 5 * trapdarkmultiplier;
+    maindog.image_xscale = -1 * trapdarkmultiplier;
+    maindog.image_yscale = 1 * trapdarkmultiplier;
     maindog.image_speed = 0.25;
     
-    if (!_place)
-        maindog.persistent = true;
-    
-    with (maindog)
+    if (trap)
     {
-        if (other._place)
+        maindog.depth = -1000 - (y - cameray());
+        maindog.persistent = true;
+    }
+    else
+    {
+        with (maindog)
             scr_depth();
-        else
-            depth = -120 - (y - cameray());
     }
 }
 
@@ -52,27 +47,23 @@ if ((trackpos >= (trigpoint - 0.03) && trackpos <= (trigpoint + 0.01)) || (track
     
     for (var i = 0; i < dognum; i++)
     {
-        if (_place)
-            var newdog = instance_create(0, 120 + random_range(-40, 40), obj_marker);
-        else
-            var newdog = instance_create(camerax(), (global.darkzone ? (cameray() + 240 + random_range(-80, 80)) : (cameray() + 120 + random_range(-40, 40))), obj_marker);
-        
+        var newdog = instance_create(camerax(), cameray() + ((120 + random_range(-40, 40)) * trapdarkmultiplier), obj_marker);
         newdog.sprite_index = spr_dogcar;
-        newdog.hspeed = (global.darkzone ? random_range(10, 16) : random_range(5, 8));
-        newdog.image_xscale = (global.darkzone ? -1 : -0.5);
-        newdog.image_yscale = (global.darkzone ? 1 : 0.5);
-        newdog.friction = random_range(0.01, -0.01);
+        newdog.hspeed = random_range(5, 8) * trapdarkmultiplier;
+        newdog.image_xscale = -0.5 * trapdarkmultiplier;
+        newdog.image_yscale = 0.5 * trapdarkmultiplier;
+        newdog.friction = random_range(0.01, -0.01) * trapdarkmultiplier;
         newdog.image_speed = ((hspeed / 4) * 0.25) + 0.25;
         
-        if (!_place)
-            newdog.persistent = true;
-        
-        with (newdog)
+        if (trap)
         {
-            if (other._place)
+            newdog.depth = -1000 - (y - cameray());
+            newdog.persistent = true;
+        }
+        else
+        {
+            with (newdog)
                 scr_depth();
-            else
-                depth = -120 - (y - cameray());
         }
     }
 }
@@ -85,27 +76,23 @@ if ((trackpos >= (trigpoint - 0.03) && trackpos <= (trigpoint + 0.01)) || (track
     
     for (var i = 0; i < dognum; i++)
     {
-        if (_place)
-            var newdog = instance_create(320, 120 + random_range(-40, 40), obj_marker);
-        else
-            var newdog = instance_create((global.darkzone ? (camerax() + 640) : (camerax() + 320)), (global.darkzone ? (cameray() + 240 + random_range(-80, 80)) : (cameray() + 120 + random_range(-40, 40))), obj_marker);
-        
+        var newdog = instance_create(camerax() + (320 * trapdarkmultiplier), cameray() + ((120 + random_range(-40, 40)) * trapdarkmultiplier), obj_marker);
         newdog.sprite_index = spr_dogcar;
-        newdog.hspeed = (global.darkzone ? -random_range(10, 16) : -random_range(5, 8));
-        newdog.image_xscale = (global.darkzone ? 1 : 0.5);
-        newdog.image_yscale = (global.darkzone ? 1 : 0.5);
-        newdog.friction = random_range(0.01, -0.01);
+        newdog.hspeed = -random_range(5, 8) * trapdarkmultiplier;
+        newdog.image_xscale = 0.5 * trapdarkmultiplier;
+        newdog.image_yscale = 0.5 * trapdarkmultiplier;
+        newdog.friction = random_range(0.01, -0.01) * trapdarkmultiplier;
         newdog.image_speed = ((hspeed / 4) * 0.25) + 0.25;
         
-        if (!_place)
-            newdog.persistent = true;
-        
-        with (newdog)
+        if (trap)
         {
-            if (other._place)
+            newdog.depth = -1000 - (y - cameray());
+            newdog.persistent = true;
+        }
+        else
+        {
+            with (newdog)
                 scr_depth();
-            else
-                depth = -120 - (y - cameray());
         }
     }
 }
@@ -114,7 +101,7 @@ if (i_ex(obj_marker))
 {
     with (obj_marker)
     {
-        if ((other._place && (x > 384)) || (!other._place && (global.darkzone ? (x > camerax() + 768) : (x > camerax() + 384))))
+        if (x > camerax() + (384 * other.trapdarkmultiplier))
         {
             if (id != other.maindog)
                 instance_destroy();
@@ -128,100 +115,58 @@ with (maindog)
     
     if (other.trackpos >= (trigpoint - 0.03) && other.trackpos <= (trigpoint + 0.01))
     {
-        hspeed = (global.darkzone ? -10 : -5);
-        image_xscale = -sign(hspeed);
-        
-        if (global.darkzone == 1)
-            image_xscale *= 2;
-        
-        if (other._place)
-            x = 320;
-        else
-            x = (global.darkzone ? (camerax() + 640) : (camerax() + 320));
+        hspeed = -5 * other.trapdarkmultiplier;
+        image_xscale = -sign(hspeed) * other.trapdarkmultiplier;
+        x = camerax() + (320 * other.trapdarkmultiplier);
     }
     
     trigpoint = 5.643;
     
     if (other.trackpos >= (trigpoint - 0.03) && other.trackpos <= (trigpoint + 0.01))
     {
-        hspeed = (global.darkzone ? 10 : 5);
-        image_xscale = -sign(hspeed);
-        
-        if (global.darkzone == 1)
-            image_xscale *= 2;
-        
-        if (other._place)
-            x = 0;
-        else
-            x = camerax();
+        hspeed = 5 * other.trapdarkmultiplier;
+        image_xscale = -sign(hspeed) * other.trapdarkmultiplier;
+        x = camerax();
     }
     
     trigpoint = 8.653;
     
     if (other.trackpos >= (trigpoint - 0.03) && other.trackpos <= (trigpoint + 0.01))
     {
-        hspeed = (global.darkzone ? -10 : -5);
-        image_xscale = -sign(hspeed);
-        
-        if (global.darkzone == 1)
-            image_xscale *= 2;
-        
-        if (other._place)
-            x = 320;
-        else
-            x = (global.darkzone ? (camerax() + 640) : (camerax() + 320));
+        hspeed = -5 * other.trapdarkmultiplier;
+        image_xscale = -sign(hspeed) * other.trapdarkmultiplier;
+        x = camerax() + (320 * other.trapdarkmultiplier);
     }
     
     trigpoint = 11.375;
     
     if (other.trackpos >= (trigpoint - 0.03) && other.trackpos <= (trigpoint + 0.01))
     {
-        hspeed = (global.darkzone ? 12 : 6);
-        image_xscale = -sign(hspeed);
-        
-        if (global.darkzone == 1)
-            image_xscale *= 2;
-        
-        if (other._place)
-            x = 0;
-        else
-            x = camerax();
+        hspeed = 6 * other.trapdarkmultiplier;
+        image_xscale = -sign(hspeed) * other.trapdarkmultiplier;
+        x = camerax();
     }
     
     trigpoint = 14;
     
     if (other.trackpos >= (trigpoint - 0.03) && other.trackpos <= (trigpoint + 0.01))
     {
-        hspeed = (global.darkzone ? -12 : -6);
-        image_xscale = -sign(hspeed);
-        
-        if (global.darkzone == 1)
-            image_xscale *= 2;
-        
-        if (other._place)
-            x = 320;
-        else
-            x = (global.darkzone ? (camerax() + 640) : (camerax() + 320));
+        hspeed = -6 * other.trapdarkmultiplier;
+        image_xscale = -sign(hspeed) * other.trapdarkmultiplier;
+        x = camerax() + (320 * other.trapdarkmultiplier);
     }
     
     trigpoint = 16.557;
     
     if (other.trackpos >= (trigpoint - 0.03) && other.trackpos <= (trigpoint + 0.01))
     {
-        hspeed = (global.darkzone ? 8 : 4);
-        image_xscale = -sign(hspeed);
-        
-        if (global.darkzone == 1)
-            image_xscale *= 2;
-        
-        if (other._place)
-            x = 0;
-        else
-            x = camerax();
+        hspeed = 4 * other.trapdarkmultiplier;
+        image_xscale = -sign(hspeed) * other.trapdarkmultiplier;
+        x = camerax();
     }
 }
 #else
-if (_place)
+if (!trap)
 {
     if (scr_debug())
     {
@@ -230,17 +175,10 @@ if (_place)
     }
 }
 #if CHAPTER_3
-else
+else if (con >= 0)
 {
-    if (con < 0)
-        exit;
-    
     draw_rectangle_colour(camerax() - 10, cameray() - 10, camerax() + camerawidth() + 10, cameray() + cameraheight() + 10, c_black, c_black, c_black, c_black, false)
-    
-    if (global.darkzone == 0)
-        draw_sprite_ext(sprite_index, image_index, camerax() + (view_wport[0] / 4), cameray() + (view_hport[0] / 4), 4, 4, 0, c_white, 1);
-    else
-        draw_sprite_ext(sprite_index, image_index, camerax() + (view_wport[0] / 2), cameray() + (view_hport[0] / 2), 8, 8, 0, c_white, 1);
+    draw_sprite_ext(sprite_index, image_index, camerax() + (view_wport[0] / (4 / trapdarkmultiplier)), cameray() + (view_hport[0] / (4 / trapdarkmultiplier)), 4 * trapdarkmultiplier, 4 * trapdarkmultiplier, 0, c_white, 1);
 }
 #endif
 #endif

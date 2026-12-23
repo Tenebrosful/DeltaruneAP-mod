@@ -1,4 +1,4 @@
-#load "../multi_chapter/room_dw_castle_area_1.csx"
+#load "../multiple_chapters/room_dw_castle_area_1.csx"
 #load "room_dw_garden_aquadash.csx"
 #load "room_dw_garden_diner.csx"
 #load "room_dw_garden_enemyrush.csx"
