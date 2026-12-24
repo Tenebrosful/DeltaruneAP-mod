@@ -55,7 +55,7 @@ if (con == 150 && !d_ex())
     {
         c_speaker("susie");
         
-        if (string_count("Ax", itemName) < 1)
+        if (string_count("Ax", apdata.itemName) < 1)
         {
             c_msgsetloc(0, "\\E6* Damn..^1. so this is the Magic Axe^1, huh./", "obj_dw_church_arena_slash_Step_0_gml_54_0");
             c_msgnextloc("\\E3* ..^1. Doesn't really look much like an axe^1, but I'll take it./%", "obj_dw_church_arena_slash_Step_0_gml_54_0");

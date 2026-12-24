@@ -162,6 +162,11 @@ function AP_get_prophecy_text()
         "THE SCRYBE OF BEASTS#SHALL DEFEAT THE MACHINE.", // moonbeam914
       ]
       break;
+    case "Kirby Nightmare in Dream Land":
+      prophecies = [
+        "THE LORD OF NIGHTMARES#BY THE PINK TERROR SHALL BE DEFEATED",
+      ]
+      break;
     case "League of Legends":
       prophecies = [
         "A RIFT OPENS, A TOWER IS BORN#THE CHAMPION TAKES FLIGHT",
