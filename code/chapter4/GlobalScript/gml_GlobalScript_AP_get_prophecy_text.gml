@@ -4,24 +4,481 @@ function AP_get_prophecy_text()
   if (array_length(global.AP_other_games) == 0)
     return ""
   
-  var diceroll_game = irandom(0, array_length(global.AP_other_games) - 1)
+  var diceroll_game = irandom(array_length(global.AP_other_games) - 1)
   var game_name = global.AP_other_games[diceroll_game];
   var text;
 
   switch(game_name)
   {
-    case "DELTARUNE":
-      prophecies = ["THE ANGEL,#FULFILLING THE PROPHECY OF DELTARUNE"]
+    case "A Hat in Time":
+      prophecies = [
+        "VAULT OF HOURGLASSES SCATTERED,#THE KID OF HATS WILL GO GATHER.", // LadyRalsei
+        "THE KID WILL MISPLACE#ALL OF HER PIECES", // its_r0sie
+      ]
       break;
-    default:
+    case "Autopelago":
+      prophecies = [
+        "THE MICE SHALL, WITH NO INTERACTION#BRING ITEMS TO THOSE OF ALL FACTIONS", // TokenOracle
+      ]
+      break;
+    case "Bloons TD6":
+      prophecies = [
+        "THE MONKEYS SHALL FIGHT BACK#THE ETERNAL BLOON ATTACK.", // Bloons TD6
+      ]
+      break;
+    case "Animal Well":
+      prophecies = [
+        "THE MANTICORE SHALL ESCAPE#THE BOUNDS OF ITS WORLD", // Brynatron
+      ]
+      break;
+    case "Balatro":
+      prophecies = [
+        "THE BUFFOON PACK#CONTAINS A CREDIT CARD.", // green.guy
+        "THE CARD ON THE LEFT#BECOMES THE CARD ON THE RIGHT", // TokenOracle
+        "THE HANGING CHAD WILL SAY#\"AGAIN\", THEN \"AGAIN\".", // moonbeam914
+        "THE WHEEL OF FORTUNE#WILL SAY \"NOPE!\"", // moonbeam914
+      ]
+      break;
+    case "Battle for Bikini Bottom":
+      prophecies = [
+        "TO STOP THE ROBOTIC RAGE,#THREE SEA CREATURES ENGAGE", // LadyRalsei
+      ]
+      break;
+    case "Blue Prince":
+      prophecies = [
+        "THE FORTY-SIXTH ROOM#SHALL BE UNLOCKED", // Brynatron
+        "BLUE PROPHECIES#SHALL ALWAYS BE TRUE", // Brynatron
+        "THE NEPHEW WILL#FIND HIS INHERITANCE.", // moonbeam914
+      ]
+      break;
+    case "Celeste":
+      prophecies = [
+        "THE BEARDED ONE WILL SAY#\"YO\" THEN \"LO\"", // TokenOracle
+        "THE GIRL AND A PART OF HER#SHALL BECOME ONE", // TokenOracle
+        "THE LORD OF ROOMS, LONG DECEASED,#SHALL JOIN A STRAWBERRY FEAST", // TokenOracle
+      ]
+      break;
+    case "Celeste 64":
+      prophecies = [
+        "A NOSTALGIC VISIT TO A FAMILIAR MOUNTAIN",
+      ]
+      break;
+    case "Choo Choo Charles":
+      prophecies = [
+        "THE CHARIOT CAN ONLY BE STOPPED#BY GETTING IN SOME HEADSHOTS", // TokenOracle
+      ]
+      break;
+    case "Clique":
+      prophecies = [
+        "THE BUTTON WILL BE ACTIVATED", // Brynatron
+      ]
+      break;
+    case "Dark Souls Remastered":
+      prophecies = [
+        "THE LORD OF CINDER,#HOLLOWED AWAY IN A KILN SET AFLAME.", // Loof
+      ]
+      break;
+    case "Dark Souls II":
+      prophecies = [
+        "THE HOLLOW SHALL SEEK LIGHT, DARK#AND WHAT LIES BEYOND.", // Loof
+      ]
+      break;
+    case "Dark Souls III":
+      prophecies = [
+        "TO SAVE A DYING FLAME#LORDS OF CINDER RISE FROM THE GRAVE.", // Loof
+      ]
+      break;
+    case "Deep Rock Galactic":
+      prophecies = [
+        "THE DWARF WILL BE WARNED#\"SWARM,\" THEN AGAIN \"SWARM!\"", // reijing
+      ]
+      break;
+    case "Devil May Cry 3":
+      prophecies = [
+        "SOMETIMES,#EVEN A DEVIL MAY CRY.", // jade_m_c_0
+      ]
+      break;
+    case "Earthbound":
+      prophecies = [
+        "WHEN METEOR DESCENDED UNTO LAND,#A MESSAGE BROUGHT FROM A RUINED TOMORROW", // GamerGuyKat
+      ]
+      break;
+    case "Fez":
+      prophecies = [
+        "TO STOP THE WORLD'S COLLAPSE,#THE CUBES WILL FILL THE GAPS", // LadyRalsei
+      ]
+      break;
+    case "Five Nights at Freddy's Pentalogy":
+      prophecies = [
+        "THE URSINE WILL SAY \"HOR\"#FIVE TIMES, THEN MORE", // aNyoomie
+        "THE YELLOW BEAR WILL ATTACK #WHEN HIS VISAGE IS SEEN", // Fewffwa
+      ]
+      break;
+    case "GLYPHS":
+      prophecies = [
+        "THE FALLEN TYRANT FIGHTS FOR REDEMPTION#THE PATH AWAITS THEM YET", // BuffYoda21
+        "THE GLYPHS TELL THE STORY#OF THE SOUL WHO FOUND THE TRUTH", // BuffYoda21
+      ]
+      break;
+    case "Hades":
+      prophecies = [
+        "THE ONE BORN IN FLAME#WILL DIE IN SNOW.", // moonbeam914
+        "THE SON, FIGHTING WITH HELL-BOUND LIFE#REACHES HIS MOTHER, STRIFE BY STRIFE", // TokenOracle
+      ]
+      break;
+    case "Haste: Broken Worlds":
+      prophecies = [
+        "THE BROKEN WORLDS#THROUGH HASTE WILL BE REBORN", // Ropuce
+      ]
+      break;
+    case "Here Comes Niko!":
+      prophecies = [
+        "PROFESSIONAL FRIENDS ARE SO FEW#THEY WILL ACE THE INTERVIEW", // LadyRalsei
+      ]
+      break;
+    case "Hollow Knight":
+      prophecies = [
+        "THE KNIGHT,#CREATED TO TAKE ITS SIBLING'S PLACE.", // green.guy
+      ]
+      break;
+    case "Hungry Pumkin":
+      prophecies = [
+        "THE MAN OF PUMKINS#CRAVES THE BUTTER", // LadyRalsei
+        "THE GOURD WILL#ANNOUNCE ITS VORACITY.", // reijing
+      ]
+      break;
+    case "Hylics 2":
+      prophecies = [
+        "THE LORD, RETURNING,#ERECTS THE HYLEMXYLEM.", // green.guy
+      ]
+      break;
+    case "Inscryption":
+      prophecies = [
+        "THE ENDLESS BATTLE FOR CONTROL,#THE SCRYBES SEARCHING FOR THEIR GOAL.", // green.guy
+        "THE CHALLENGER LOSES THEIR EYE #TO SEE THEIR GUIDE.", // Gaslighter
+        "THE LORD OF THE SCREENS #SHALL BREAK FREE.", // Gaslighter
+        "WHEN THE FOOL THINKS THEY'VE WON, #ALL WILL BE UNDONE.", // Gaslighter
+        "THE SCRYBE OF THE WILD#CAPTURES THE MOON.", // Camera-Is-Me
+        "THE SCRYBE OF BEASTS#SHALL DEFEAT THE MACHINE.", // moonbeam914
+      ]
+      break;
+    case "League of Legends":
+      prophecies = [
+        "A RIFT OPENS, A TOWER IS BORN#THE CHAMPION TAKES FLIGHT",
+      ]
+      break;
+    case "Library of Ruina":
+      prophecies = [
+        "THE AMATEUR PSYCHIC#SHALL OVERCOME HIS TEACHER.", // mystifooo
+      ]
+      break;
+    case "Lingo":
+      prophecies = [
+        "THE WORDSMITH WILL#ASCEND THE ORANGE TOWER.", // moonbeam914
+      ]
+      break;
+    case "Majora's Mask Recompiled":
+      prophecies = [
+        "THE HERO OF COURAGE ROAMS THE STREETS#THE SAME THREE DAYS HE REPEATS", // green.guy
+      ]
+      break;
+    case "Mario and Luigi Dream Team":
+      prophecies = [
+        "WHEN THE TYRANT ROARS, #THE GREEN HERO RISES", // Gaslighter
+        "THE BEAST BETRAYS THE VAMPIRE", // Gaslighter
+        "THE BROTHERS WHO TRAVEL DREAMS#SHALL BANISH THE NIGHTMARE'S HEAVEN" // coreplay
+      ]
+      break;
+    case "Mario Kart Double Dash":
+      prophecies = [
+        "TWO DRIVERS MUST GO FASTER#ALL CUPS SHALL BE MASTERED", // LadyRalsei
+      ]
+      break;
+    case "Metroid: Zero Mission":
+      prophecies = [
+        "THE LONE BOUNTY HUNTER,#SENT AS A LAST RESORT.", // green.guy
+      ]
+      break;
+    case "Minecraft":
+    case "Minecraft Fabric":
+      prophecies = [
+        "THE SOULS OF THE DAMNED#COMBINED WITH BLACK SKULLS", // Gaslighter
+        "FIRST THEY WILL MINE,#THEN THEY WILL CRAFT.", // theemeraldsword85
+      ]
+      break;
+    case "Monomoon":
+      prophecies = [
+        "THE WYRM SHALL BE BIRTHED#UNTO THE DARKNESS", // Brynatron
+      ]
+      break;
+    case "Nine Sols":
+      prophecies = [
+        "THE IMMORTAL WILL PERFORM#SICKNASTY SCHMOVEMENT",
+      ]
+      break;
+    case "Noita":
+    case "Noita-Killsanity":
+      prophecies = [
+        "SACRIFICE IN THE PURSUIT OF KNOWLEDGE#IS THE HIGHEST TRIBUTE TO THE GODS", // BuffYoda21
+      ]
+      break;
+    case "Old School Runescape":
+      prophecies = [
+        "32 QUEST POINTS IN ALL.#SEEK THE DRAGON'S FALL.", // SeesawEffect
+      ]
+      break;
+    case "Ori and the Blind Forest":
+      prophecies = [
+        "THE FLAMES OF THE MOUNTAIN PYRE,#OWL AND SPIRIT FIGHT FOR DESIRES", // LadyRalsei
+      ]
+      break;
+    case "Ori and the Will of the Wisps":
+      prophecies = [
+        "TO STOP THE SPIRIT WILLOW'S DECAY,#A YOUNG SPIRIT FINDS THEIR WAY", // LadyRalsei
+      ]
+      break;
+    case "Outer Wilds":
+      prophecies = [
+        "THE FOUR-EYED WILL WITNESS#THE END… AGAIN.", // Camera-Is-Me
+        "THE HATCHLING SHALL ROAM THE PLANETS#IN THEIR PURSUIT OF KNOWLEDGE.", // Outer Wilds
+      ]
+      break;
+    case "Paper Mario":
+      prophecies = [
+        "WISHES DENIED, STAR ROD STOLEN#HERO'S RESOLVE REMAINS UNBROKEN", // LadyRalsei
+      ]
+      break;
+    case "Paper Mario: The Thousand-Year Door":
+      prophecies = [
+        "THE CRYSTAL STARS, GATHERED,#OPEN THE PALACE OF SHADOW.", // green.guy
+      ]
+      break;
+    case "Placid Plastic Duck Simulator":
+      prophecies = [
+        "BEWARE!#THE DUCKS CANNOT BE CONTAINED.", // Loof
+      ]
+      break;
+    case "Plants vs. Zombies":
+      prophecies = [
+        "THE UNDEAD DOCTOR INVADES,#THE FLORA FIGHTS BACK.", // LadyRalsei
+        "THE ZOMBIES SHALL LAUNCH#AN ALL OUT ATTACK ON YOUR HOUSE" // green.guy (i did make "houze" spelled correctly tho.. sry)
+      ]
+      break;
+    case "Pokemon Crystal":
+    case "Pokemon HeartGold and SoulSilver":
+      prophecies = [
+        "THE MEDICINE WILL RESTORE#THE HOUSE OF LIGHT", // TokenOracle
+      ]
+      break;
+    case "Pokemon Black and White":
+      prophecies = [
+        "TRUTH AND IDEALS#TWO TRAINERS WIELD", // LadyRalsei
+        "THE CHILD WILL BEST THE CHAMPION#TO PROVE THEIR IDEALS AS TRUTH",
+      ]
+      break;
+    case "Pokemon Emerald":
+      prophecies = [
+        "TEAMS BATTLE FOR BOTH LAND & SEA#THE DRAGON OF SKY STOPS THE SPREE", // LadyRalsei
+      ]
+      break;
+    case "Portal 2":
+      prophecies = [
+        "TO ESCAPE HER CERTAIN DOOM,#THE TEST SUBJECT SHOOTS THE MOON", // LadyRalsei
+        "THE COMPUTER BECOMES A POTATO.",
+      ]
+      break;
+    case "Pseudoregalia":
+      prophecies = [
+        "PRINCESS LOST IN DREAMS DISTORTED#BREAKER OF DREAMS ISN'T THWARTED", // LadyRalsei
+      ]
+      break;
+    case "Psychonauts":
+      prophecies = [
+        "THE AMATEUR PSYCHIC#SHALL OVERCOME HIS TEACHER.", // green.guy
+      ]
+      break;
+    case "Rabbit and Steel":
+      prophecies = [
+        "A NAMELESS RABBIT IN A DIVIDED WORLD",
+      ]
+      break;
+    case "Refunct":
+      prophecies = [
+        "WITH THE GRASS GATHERED#THEY WILL ASCEND TO [HEAVEN]", // Speak22
+      ]
+      break;
+    case "Rhythm Doctor":
+      prophecies = [
+        "EVERYONE'S RHYTHM#CARESSED BY AN EMPLOYEE'S BUTTON", // coreplay
+      ]
+      break;
+    case "SBURBelago":
+      prophecies = [
+        "A CHAIN OF WORLDS#REACHING AROUND THE MOBIUS STRIP", // Skwogen
+      ]
+      break;
+    case "Scooby Doo: Night of 100 Frights":
+      prophecies = [
+        "THE DOG'S MYSTERY TASK,#MONSTERS MUST BE UNMASKED", // LadyRalsei
+      ]
+      break;
+    case "Ship of Harkinian":
+      prophecies = [
+        "THE SACRED REALM SHALL BE BREACHED#AND THE KINGDOM SHALL FALL BY HIS HAND", // BuffYoda21
+      ]
+      break;
+    case "Simon Tatham's Portable Puzzle Collection":
+      prophecies = [
+        "THEY WILL MINE#THEN THEY WILL SWEEPER", // speak22
+      ]
+      break;
+    case "Skyward Sword":
+      prophecies = [
+        "THE HERO OF THE SKY#WHO FORGED THE ULTIMATE BLADE.", // Yoshi128986
+      ]
+      break;
+    case "Slay The Spire":
+      prophecies = [
+        "THE WINGED ONE WILL.SAY#\"CAW\" AND THEN \"CAW\"", // TokenOracle
+      ]
+      break;
+    case "Slime Rancher":
+      prophecies = [
+        "1,000 LIGHT YEARS AWAY#A GIRL KEEPS SLIMES AT BAY", // LadyRalsei
+        "A DESERT CAST#WITH PILLARS OF GLASS.", // Skwogen
+        "THE TREES TOWER OVER#AND MOSS BLANKETS THE EARTH", // Skwogen
+      ]
+      break;
+    case "SlotLock":
+      prophecies = [
+        "CAGED AND HELD STILL#THE ISLANDS THEMSELVES", // Skwogen
+      ]
+      break;
+    case "Sonic Adventure 2: Battle":
+      prophecies = [
+        "THE BLUE-SPIKED WILL SAY#\"I FOUND YOU,\" AND THEN \"FAKER!\"", // Ropuce
+      ]
+      break;
+    case "Spirit Tracks":
+      prophecies = [
+        "THE HERO OF TRAINS#SHALL RESTORE THE TRACKS", // ArcherestArcher
+      ]
+      break;
+    case "Spyro The Dragon":
+      prophecies = [
+        "THE DRAGON SHALL BE THANKED#FOR FREEING THEIR KIND.", // Loof
+      ]
+      break;
+    case "Spyro 2":
+      prophecies = [
+        "THE DRAGON WILL FINALLY#GET THEIR VACATION.", // Loof
+      ]
+      break;
+    case "Subnautica":
+      prophecies = [
+        "STRANDED ON AN OCEAN CRATER,#TO FIND A CURE THEY MUST DIVE DEEPER.", // Loof
+      ]
+      break;
+    case "Super Mario Sunshine":
+      prophecies = [
+        "THE ISLE OF DOLPHIN'S SHINE#TAINTED BY PAINT.", // Ropuce
+      ]
+      break;
+    case "Terraria":
+      prophecies = [
+        "THE BEAST BEYOND THE MORTAL PLANE#STRIPPED OF ITS BONES, EYE, AND BRAIN.", // theemeraldsword85
+      ]
+      break;
+    case "The Messenger":
+      prophecies = [
+        "THROUGH THE POWER OF MUSIC,#THE SCROLL SHALL MEET ITS MAKER",
+        "THROUGH THE HEALING HAND OF NATURE,#A FALLEN MESSENGER SHALL BE REDEEMED",
+        "AN OLD ENEMY HAS BEEN WAITING#TO HELP THE MESSENGER",
+      ]
+      break;
+    case "The Witness":
+      prophecies = [
+        "THE LASER LIGHT WILL REACH THE PEAK.", // Camera-Is-Me
+        "LINES SHALL BE DRAWN,#STARTING FROM CIRCLES.",
+      ]
+      break;
+    case "Touhou Eiyashou ~ Imperishable Night":
+      prophecies = [
+        "THE POINTY-HATTED ONE WILL SAY#\"ALL OF IT IS ALICE'S FAULT\"",
+      ]
+      break;
+    case "Touhou Fuujinroku ~ Mountain of Faith":
+      prophecies = [
+        "TWO GODS,#DWELLING ATOP THE PRIMORDIAL MOUNTAIN",
+        "THE KAPPA'S OPTICAL CAMOUFLAGE#CAN BE STOPPED",
+      ]
+      break;
+    case "Touhou Koumakyou ~ the Embodiment of Scarlet Devil":
+      prophecies = [
+        "THE NIGHT IS LONG,#AND THE MIST AS RED AS A GROUND CHERRY",
+        "THE MAID WILL MAKE THE MIKO WASTE A BOMB#BEFORE THE MISTRESS GETS MAD AT HER",
+      ]
+      break;
+    case "Touhou Youyoumu ~ Perfect Cherry Blossom":
+      prophecies = [
+        "A NETHERWORLD BASKED IN PUREST SPRING#BENEATH IT GREW ETERNAL WINTER",
+        "A SWORD, THE THINGS IT CAN CUT#NEXT TO NONE",
+        "THE SHIKIGAMI NEWLY RE-POSSESSED,#AND FEELING FRESHY-FRESH",
+      ]
+      break;
+    case "TUNIC":
+      prophecies = [
+        "THE GOLDEN PATH#THE GREATEST SPELL", // Brynatron
+      ]
+      break;
+    case "Twilight Princess":
+      prophecies = [
+        "THE USURPER KING SHALL STAND HIS LAST#WITH MEMORIES OF BATTLES PAST", // RoobyRoo
+      ]
+      break;
+    case "ULTRAKILL":
+      prophecies = [
+        "THE ARCHANGEL,#WRACKED WITH IMPERFECT HATRED.", // theemeraldsword85
+      ]
+      break;
+    case "Undertale":
+      prophecies = [
+        "BY ANGEL'S RETURN,#THE UNDERGROUND SHALL BE EMPTIED.", // Yoshi128986
+        "THE MACHINE WITH MONSTER SOUL#WILL SAY \"OH\" AND THEN \"YES\"", // TokenOracle
+        "THE KING OF MONSTERS#WILL WATER THE PLANTS.", // TokenOracle
+        "THEY WILL BE FILLED WITH#DETERMINATION.", // Speak22
+      ]
+      break;
+    case "Undertale Yellow":
+      prophecies = [
+        "THE SIXTH SOUL#SHALL UPHOLD JUSTICE", // Yoshi128986
+        "THE SEVENTH FALLEN,#WILL TRAVEL TO THE EAST." // green.guy
+      ]
+      break;
+    case "Void Stranger":
+      prophecies = [
+        "THE ENVIOUS,#SHALL ATTAIN THE HEART OF \"DIS\"", // Brynatron
+        "GRAY SHALL CHOOSE THE UNBORN CHILD#OVER HER OWN CHARGE", // RoobyRoo
+      ]
+      break;
+    case "DELTARUNE": 
+      prophecies = [
+        "THE ANGEL,#FULFILLING THE PROPHECY OF DELTARUNE",
+        "default", // if this is chosen, it'll display the prophecy normally there
+        ]
+      break;
+    case "<archipelago>": 
       prophecies = [
         "THE ANGELS WILL SEND#ITEMS TO AND FRO", 
-        "THE VISIT WITH THE BURGER MONARCH#REMAINS ETERNAL."
+        "THE VISIT WITH THE BURGER MONARCH#REMAINS ETERNAL.",
         ]
+      break;
+    default:
+      return AP_get_prophecy_text();
       break;
   }
 
-  var subroll = irandom(0, array_length(prophecies) - 1)
+  var subroll = irandom(array_length(prophecies) - 1)
 
   return prophecies[subroll];
 }

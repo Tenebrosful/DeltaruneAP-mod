@@ -121,7 +121,7 @@ global.AP_item_offset =
     other_unlock: 100000, // Currently fun gang actions unlock
     flowery_dollar: 110000,
 };
-global.AP_other_games = []
+global.AP_other_games = ["<archipelago>", "DELTARUNE"]
 global.AP_progressive_area_unlocks = 0
 global.AP_progressive_weapons = {
     kris: true,
