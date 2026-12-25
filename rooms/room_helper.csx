@@ -35,13 +35,13 @@ void AddObjectToRoom(UndertaleRoom room, string objName, int x, int y, int layer
   room.Layers[layerOrder].InstancesData.Instances.Add(newObject);
 }
 
-void AddObjectToRoomCreationCode(UndertaleRoom room, string objName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0, string CreationCode = "")
+void AddObjectToRoomCreationCode(UndertaleRoom room, string objName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0, string creationCode = "")
 {
   var newObject = new UndertaleRoom.GameObject()
   {
     InstanceID = Data.GeneralInfo.LastObj++,
     ObjectDefinition = Data.GameObjects.ByName(objName),
-    CreationCode = Data.Code.ByName(CreationCode),
+    CreationCode = Data.Code.ByName(creationCode),
     X = x,
     Y = y,
     ScaleX = scaleX,
@@ -52,13 +52,13 @@ void AddObjectToRoomCreationCode(UndertaleRoom room, string objName, int x, int 
   room.Layers[layerOrder].InstancesData.Instances.Add(newObject);
 }
 
-void AddObjectToRoomPrecreate(UndertaleRoom room, string objName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0, string PrecreateCode = "")
+void AddObjectToRoomPrecreate(UndertaleRoom room, string objName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0, string precreateCode = "")
 {
   var newObject = new UndertaleRoom.GameObject()
   {
     InstanceID = Data.GeneralInfo.LastObj++,
     ObjectDefinition = Data.GameObjects.ByName(objName),
-    PreCreateCode = Data.Code.ByName(PrecreateCode),
+    PreCreateCode = Data.Code.ByName(precreateCode),
     X = x,
     Y = y,
     ScaleX = scaleX,
@@ -68,6 +68,7 @@ void AddObjectToRoomPrecreate(UndertaleRoom room, string objName, int x, int y, 
   room.GameObjects.Add(newObject);
   room.Layers[layerOrder].InstancesData.Instances.Add(newObject);
 }
+
 void RemoveObjectFromRoom(UndertaleRoom room, uint instanceID, int layerOrder)
 {
   var objectInstance = room.GameObjects.ByInstanceID(instanceID);
@@ -118,9 +119,23 @@ UndertaleRoom CreateRoom(string name, uint width, uint height, UndertaleRoom.Roo
 
 UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleRoom.LayerType layerType = UndertaleRoom.LayerType.Instances, int layerDepth = 0)
 {
+  uint layerId = 0;
+
+  foreach (UndertaleRoom _room in Data.Rooms)
+  {
+    if (_room is null)
+      continue;
+    foreach (UndertaleRoom.Layer _layer in _room.Layers)
+    {
+      if (_layer.LayerId >= layerId)
+        layerId = _layer.LayerId + 1;
+    }
+  }
+
   var layer = new UndertaleRoom.Layer()
   {
     LayerName = Data.Strings.MakeString(layerName),
+    LayerId = layerId,
     Data = new UndertaleRoom.Layer.LayerInstancesData(),
     LayerType = layerType,
     LayerDepth = layerDepth,
@@ -131,12 +146,25 @@ UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleR
     layer = new UndertaleRoom.Layer()
     {
       LayerName = Data.Strings.MakeString(layerName),
+      LayerId = layerId,
       Data = new UndertaleRoom.Layer.LayerAssetsData(),
       LayerType = layerType,
       LayerDepth = layerDepth,
     };
   }
-  
+
+  if (layerType == UndertaleRoom.LayerType.Background)
+  {
+    layer = new UndertaleRoom.Layer()
+    {
+      LayerName = Data.Strings.MakeString(layerName),
+      LayerId = layerId,
+      Data = new UndertaleRoom.Layer.LayerBackgroundData(),
+      LayerType = layerType,
+      LayerDepth = layerDepth,
+    };
+  }
+
   room.Layers.Add(layer);
 
   return layer;
@@ -146,18 +174,18 @@ void TileDataImport(UndertaleRoom room, string path, int layerOrder)
 {
   uint[][] tileDataNew = (uint[][])room.Layers[layerOrder].TilesData.TileData.Clone();
   string[] tileDataLines = null;
-    tileDataLines = File.ReadAllLines(path);
+  tileDataLines = File.ReadAllLines(path);
 
   char delimChar = ';';
   Func<string, uint> numParseFunc = (x) => UInt32.Parse(x);
-  
+
   for (int i = 0; i < tileDataLines.Length; i++)
   {
-      uint[] dataRow;
-      dataRow = tileDataLines[i].Split(delimChar).Select(numParseFunc).ToArray();
+    uint[] dataRow;
+    dataRow = tileDataLines[i].Split(delimChar).Select(numParseFunc).ToArray();
 
-      tileDataNew[i] = dataRow;
+    tileDataNew[i] = dataRow;
   }
-  
+
   room.Layers[layerOrder].TilesData.TileData = tileDataNew;
 }

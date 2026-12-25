@@ -8,7 +8,7 @@
 
 void Build_rooms(int chapter)
 {
-  if (chapter > 0) Load_all_chapters_rooms();
+  if (chapter > 0) Load_all_chapters_rooms(chapter);
 
   switch (chapter)
   {
