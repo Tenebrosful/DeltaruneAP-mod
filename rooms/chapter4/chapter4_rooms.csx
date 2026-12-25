@@ -1,5 +1,5 @@
-#load "room_dw_church_ap_prophecy.csx"
 #load "room_dw_castle_tv_zone_minigame.csx"
+#load "room_dw_church_ap_prophecy.csx"
 #load "room_dw_church_jackenstein.csx"
 #load "room_dw_church_intropiano.csx"
 #load "room_dw_church_ripplepuzzle_postgers.csx"
@@ -28,6 +28,7 @@
 void Load_chapter4_rooms()
 {
   Load_room_dw_castle_tv_zone_minigame();
+  Load_room_dw_church_ap_prophecy();
   Load_room_dw_church_intropiano();
   Load_room_dw_church_jackenstein();
   Load_room_dw_church_ripplepuzzle_postgers();
@@ -52,7 +53,6 @@ void Load_chapter4_rooms()
   Load_room_dw_churchb_rotatingtower();
   Load_room_dw_churchc_finalclimb();
   Load_room_dw_churchc_savepoint();
-  Load_room_dw_church_ap_prophecy();
 }
 
 void Load_Early_Chapter4_Rooms()
