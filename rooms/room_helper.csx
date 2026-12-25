@@ -2,8 +2,6 @@ using System.Linq;
 
 void AddSpriteToRoom(UndertaleRoom room, string spriteName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0)
 {
-  room.Layers[layerOrder].AssetsData.Sprites ??= new UndertalePointerList<UndertaleRoom.SpriteInstance>();
-  room.Layers[layerOrder].AssetsData.LegacyTiles ??= new UndertalePointerList<UndertaleRoom.Tile>();
 
   var newSprite = new UndertaleRoom.SpriteInstance()
   {
@@ -132,18 +130,9 @@ UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleR
     }
   }
 
-  var layer = new UndertaleRoom.Layer()
-  {
-    LayerName = Data.Strings.MakeString(layerName),
-    LayerId = layerId,
-    Data = new UndertaleRoom.Layer.LayerInstancesData(),
-    LayerType = layerType,
-    LayerDepth = layerDepth,
-  };
-
   if (layerType == UndertaleRoom.LayerType.Assets)
   {
-    layer = new UndertaleRoom.Layer()
+    var layer = new UndertaleRoom.Layer()
     {
       LayerName = Data.Strings.MakeString(layerName),
       LayerId = layerId,
@@ -151,15 +140,29 @@ UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleR
       LayerType = layerType,
       LayerDepth = layerDepth,
     };
-  }
 
-  if (layerType == UndertaleRoom.LayerType.Background)
+    layer.AssetsData.Sprites ??= new UndertalePointerList<UndertaleRoom.SpriteInstance>();
+    layer.AssetsData.LegacyTiles ??= new UndertalePointerList<UndertaleRoom.Tile>();
+    layer.AssetsData.Sequences ??= new UndertalePointerList<UndertaleRoom.SequenceInstance>();
+  }
+  else if (layerType == UndertaleRoom.LayerType.Background)
   {
-    layer = new UndertaleRoom.Layer()
+    var layer = new UndertaleRoom.Layer()
     {
       LayerName = Data.Strings.MakeString(layerName),
       LayerId = layerId,
       Data = new UndertaleRoom.Layer.LayerBackgroundData(),
+      LayerType = layerType,
+      LayerDepth = layerDepth,
+    };
+  }
+  else
+  {
+    var layer = new UndertaleRoom.Layer()
+    {
+      LayerName = Data.Strings.MakeString(layerName),
+      LayerId = layerId,
+      Data = new UndertaleRoom.Layer.LayerInstancesData(),
       LayerType = layerType,
       LayerDepth = layerDepth,
     };

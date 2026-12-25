@@ -371,6 +371,19 @@ if (onscreen)
         if (extflag == "boss1")
             textyoffset = 48;
         
+        if (extflag == "ap")
+        {
+            switch (room)
+            {
+                case room_dw_church_stairspreview:
+                    var yoffset = 48;
+                    break;
+                
+                default:
+                    break;
+            }
+        }
+        
         if (!trap)
         {
             if (instance_exists(obj_dw_churchb_library))

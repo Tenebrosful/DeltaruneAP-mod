@@ -10,6 +10,11 @@ function AP_get_prophecy_text()
 
   switch(game_name)
   {
+    case "Adventure":
+      prophecies = [
+        "THE DOT BECKONS#A MAN BEHIND THE WALL", // Allison Fleischer
+      ]
+      break;
     case "A Hat in Time":
       prophecies = [
         "VAULT OF HOURGLASSES SCATTERED,#THE KID OF HATS WILL GO GATHER.", // LadyRalsei
@@ -19,6 +24,11 @@ function AP_get_prophecy_text()
     case "Autopelago":
       prophecies = [
         "THE MICE SHALL, WITH NO INTERACTION#BRING ITEMS TO THOSE OF ALL FACTIONS", // TokenOracle
+      ]
+      break;
+    case "Axiom Verge":
+      prophecies = [
+        "LOOK AT THE TOP, WHERE ATHETOS LIES#HE GAZES BACK WITH SIMILAR EYES", // Axiom Verge
       ]
       break;
     case "Bloons TD6":
@@ -49,6 +59,11 @@ function AP_get_prophecy_text()
         "THE FORTY-SIXTH ROOM#SHALL BE UNLOCKED", // Brynatron
         "BLUE PROPHECIES#SHALL ALWAYS BE TRUE", // Brynatron
         "THE NEPHEW WILL#FIND HIS INHERITANCE.", // moonbeam914
+      ]
+      break;
+    case "Castlevania: Portrait of Ruin":
+      prophecies = [
+        "THE ENTRUSTED DUO WILL SAY#\"CHARLOTTE,\" AND THEN \"JONATHAN.\"", // KatieMya
       ]
       break;
     case "Celeste":
@@ -91,6 +106,7 @@ function AP_get_prophecy_text()
     case "Deep Rock Galactic":
       prophecies = [
         "THE DWARF WILL BE WARNED#\"SWARM,\" THEN AGAIN \"SWARM!\"", // reijing
+        "THE PROSPECTORS WILL SAY #\"ROCK\" AND THEN \"STONE\"", // Fewffwa
       ]
       break;
     case "Devil May Cry 3":
@@ -101,6 +117,17 @@ function AP_get_prophecy_text()
     case "Earthbound":
       prophecies = [
         "WHEN METEOR DESCENDED UNTO LAND,#A MESSAGE BROUGHT FROM A RUINED TOMORROW", // GamerGuyKat
+      ]
+      break;
+    case "Elden Ring":
+      prophecies = [
+        "A SIN IT MAY BE,#BUT THE ERDTREE SHALL BURN.", // Allison Fleischer
+        "THE CALL OF LONG-LOST GRACE#SPEAKS TO THE LOATHSOME DUNG EATER", // Allison Fleischer
+      ]
+      break;
+    case "Elden Ring Nightreign":
+      prophecies = [
+        "THE BELL BEARING HUNTER#OFFERS NO QUARTER.", // Allison Fleischer
       ]
       break;
     case "Fez":
@@ -182,6 +209,11 @@ function AP_get_prophecy_text()
         "THE WORDSMITH WILL#ASCEND THE ORANGE TOWER.", // moonbeam914
       ]
       break;
+    case "Luigi's Mansion":
+      prophecies = [
+        "A HERO, CLAD IN GREEN,#WARILY SUCKS THE MANSION CLEAN.", // KatieMya
+      ]
+      break;
     case "Majora's Mask Recompiled":
       prophecies = [
         "THE HERO OF COURAGE ROAMS THE STREETS#THE SAME THREE DAYS HE REPEATS", // green.guy
@@ -197,6 +229,17 @@ function AP_get_prophecy_text()
     case "Mario Kart Double Dash":
       prophecies = [
         "TWO DRIVERS MUST GO FASTER#ALL CUPS SHALL BE MASTERED", // LadyRalsei
+      ]
+      break;
+    case "Mega Man Zero 3":
+      prophecies = [
+        "THE FRAUDULENT REPLOID,#THE LEGENDARY REPLOID.", // KatieMya
+      ]
+      break;
+    case "Metroid Prime":
+      prophecies = [
+        "THE AVIANS' DAUGHTER,#SET TO PURGE THE POISON.", // Allison Fleischer
+        "THE PIRATES' MORPH BALL#RENDS BROKEN AND TWISTED.", // Allison Fleischer
       ]
       break;
     case "Metroid: Zero Mission":
@@ -284,6 +327,7 @@ function AP_get_prophecy_text()
     case "Pokemon Emerald":
       prophecies = [
         "TEAMS BATTLE FOR BOTH LAND & SEA#THE DRAGON OF SKY STOPS THE SPREE", // LadyRalsei
+        "THE ARBITER OF LAND AND SEA,#COILED WITHIN THE FIRMAMENT.", // mothbeanie
       ]
       break;
     case "Portal 2":
@@ -295,6 +339,7 @@ function AP_get_prophecy_text()
     case "Pseudoregalia":
       prophecies = [
         "PRINCESS LOST IN DREAMS DISTORTED#BREAKER OF DREAMS ISN'T THWARTED", // LadyRalsei
+        "THEY TOOK AWAY#ALL HIS FURNITURE.", // Pseudoregalia
       ]
       break;
     case "Psychonauts":
@@ -325,6 +370,11 @@ function AP_get_prophecy_text()
     case "Scooby Doo: Night of 100 Frights":
       prophecies = [
         "THE DOG'S MYSTERY TASK,#MONSTERS MUST BE UNMASKED", // LadyRalsei
+      ]
+      break;
+    case "Sekiro: Shadows Die Twice":
+      prophecies = [
+        "A WOLF, BOUND BY AN IRON CODE.", // Allison Fleischer
       ]
       break;
     case "Ship of Harkinian":
@@ -389,9 +439,20 @@ function AP_get_prophecy_text()
         "THE ISLE OF DOLPHIN'S SHINE#TAINTED BY PAINT.", // Ropuce
       ]
       break;
+    case "Super Metroid":
+      prophecies = [
+        "THE LAST METROID#WILL LEAVE CAPTIVITY.", // Allison Fleischer
+      ]
+      break;
+    case "Symphony of the Night":
+      prophecies = [
+        "THE SON OF THE DARK LORD, #WILL CONQUER DEVIL, REVERSED.", // laceygamez
+      ]
+      break;
     case "Terraria":
       prophecies = [
         "THE BEAST BEYOND THE MORTAL PLANE#STRIPPED OF ITS BONES, EYE, AND BRAIN.", // theemeraldsword85
+        "THE NASCENT JUNGLE QUEEN:#VERY, VERY FRAGILE" // mothbeanie
       ]
       break;
     case "The Messenger":
@@ -399,6 +460,11 @@ function AP_get_prophecy_text()
         "THROUGH THE POWER OF MUSIC,#THE SCROLL SHALL MEET ITS MAKER",
         "THROUGH THE HEALING HAND OF NATURE,#A FALLEN MESSENGER SHALL BE REDEEMED",
         "AN OLD ENEMY HAS BEEN WAITING#TO HELP THE MESSENGER",
+      ]
+      break;
+    case "The Wind Waker":
+      prophecies = [
+        "WINDS OF CHANGE#DROWN OLD HYRULE", // Allison Fleischer
       ]
       break;
     case "The Witness":
@@ -464,6 +530,14 @@ function AP_get_prophecy_text()
       prophecies = [
         "THE ENVIOUS,#SHALL ATTAIN THE HEART OF \"DIS\"", // Brynatron
         "GRAY SHALL CHOOSE THE UNBORN CHILD#OVER HER OWN CHARGE", // RoobyRoo
+      ]
+      break;
+    case "VVVVVV":
+      prophecies = [
+        "THE RED ONE WILL SAY#\"I'M\", AND THEN \"HELPING!\"", // Allison Fleischer
+        "THE CAPTAIN'S ADVICE:#\"YOU SHOULD BE YOURSELF!\"", // mothbeanie
+        "VENI VIDI VICI", // mothbeanie
+        "TRY JIGGLING THE ANTENNA", // mothbeanie
       ]
       break;
     case "DELTARUNE": 
