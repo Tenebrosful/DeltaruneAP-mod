@@ -2,8 +2,8 @@
 
 void Load_room_dw_church_ap_prophecy()
 {
-  var room = Data.Rooms.ByName("room_dw_church_tallbookcases_backup");
-  room.Name = Data.Strings.MakeString("room_dw_church_ap_prophecy");
+  var room = Data.Rooms.ByName("room_dw_church_tallbookcases_backup"); // keep referring to the room with this name in the code, that way it will correctly compile into an UndertaleRoom reference to room_dw_church_ap_prophecy
+  room.Name = Data.Strings.MakeString("room_dw_church_ap_prophecy");   // do not refer to it with this name or the game will compile thinking room_dw_church_ap_prophecy is an instance variable, causing an undefined variable crash
   room.GridWidth = 40;
   room.GridHeight = 40;
   room.Width = 1000;

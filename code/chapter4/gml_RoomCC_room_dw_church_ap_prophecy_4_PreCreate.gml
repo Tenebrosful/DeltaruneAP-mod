@@ -1,3 +1,3 @@
 /// IMPORT
-doorRoom = 217;
+doorRoom = room_dw_church_pianopiece_right;
 doorEntrance = 14;
