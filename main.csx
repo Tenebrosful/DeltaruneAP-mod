@@ -115,7 +115,8 @@ class ArchipelagoLoader : UMPLoader
 
 void BuildModRoomsOnly(int chapter)
 {
-    Build_rooms(chapter);
+    string scriptPath = Path.GetDirectoryName(ScriptPath);
+    Build_rooms(chapter, scriptPath);
 }
 
 void BuildMod(int chapter)
@@ -174,11 +175,11 @@ void BuildMod(int chapter)
     if (chapter > 1)
         RunUMTScript(Path.Combine(scriptPath, "fnt_main_ch1/ImportFonts.csx"));
 
-    Build_Early_Rooms(chapter);
+    Build_Early_Rooms(chapter, scriptPath);
     loader.Load();
     
     Build_gameobjects(chapter);
-    Build_rooms(chapter);
+    Build_rooms(chapter, scriptPath);
 
     // List<UndertaleCode> toDump = Data.Code.Where(c => c.ParentEntry is null).ToList();
     // foreach (UndertaleCode code in toDump)
