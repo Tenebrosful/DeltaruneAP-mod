@@ -144,6 +144,10 @@ UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleR
     layer.AssetsData.Sprites ??= new UndertalePointerList<UndertaleRoom.SpriteInstance>();
     layer.AssetsData.LegacyTiles ??= new UndertalePointerList<UndertaleRoom.Tile>();
     layer.AssetsData.Sequences ??= new UndertalePointerList<UndertaleRoom.SequenceInstance>();
+
+    room.Layers.Add(layer);
+
+    return layer;
   }
   else if (layerType == UndertaleRoom.LayerType.Background)
   {
@@ -155,6 +159,10 @@ UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleR
       LayerType = layerType,
       LayerDepth = layerDepth,
     };
+
+    room.Layers.Add(layer);
+
+    return layer;
   }
   else
   {
@@ -166,11 +174,11 @@ UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleR
       LayerType = layerType,
       LayerDepth = layerDepth,
     };
+
+    room.Layers.Add(layer);
+
+    return layer;
   }
-
-  room.Layers.Add(layer);
-
-  return layer;
 }
 
 void TileDataImport(UndertaleRoom room, string path, int layerOrder)
