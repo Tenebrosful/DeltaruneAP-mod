@@ -2,8 +2,6 @@ using System.Linq;
 
 void AddSpriteToRoom(UndertaleRoom room, string spriteName, int x, int y, int layerOrder, float scaleX = 1, float scaleY = 1, int imageIndex = 0)
 {
-  room.Layers[layerOrder].AssetsData.Sprites ??= new UndertalePointerList<UndertaleRoom.SpriteInstance>();
-  room.Layers[layerOrder].AssetsData.LegacyTiles ??= new UndertalePointerList<UndertaleRoom.Tile>();
 
   var newSprite = new UndertaleRoom.SpriteInstance()
   {
@@ -118,28 +116,38 @@ UndertaleRoom CreateRoom(string name, uint width, uint height, UndertaleRoom.Roo
 
 UndertaleRoom.Layer CreateLayer(UndertaleRoom room, string layerName, UndertaleRoom.LayerType layerType = UndertaleRoom.LayerType.Instances, int layerDepth = 0)
 {
-  var layer = new UndertaleRoom.Layer()
-  {
-    LayerName = Data.Strings.MakeString(layerName),
-    Data = new UndertaleRoom.Layer.LayerInstancesData(),
-    LayerType = layerType,
-    LayerDepth = layerDepth,
-  };
-
   if (layerType == UndertaleRoom.LayerType.Assets)
   {
-    layer = new UndertaleRoom.Layer()
+    var layer = new UndertaleRoom.Layer()
     {
       LayerName = Data.Strings.MakeString(layerName),
       Data = new UndertaleRoom.Layer.LayerAssetsData(),
       LayerType = layerType,
       LayerDepth = layerDepth,
     };
-  }
-  
-  room.Layers.Add(layer);
+    
+    layer.AssetsData.Sprites ??= new UndertalePointerList<UndertaleRoom.SpriteInstance>();
+    layer.AssetsData.LegacyTiles ??= new UndertalePointerList<UndertaleRoom.Tile>();
+    layer.AssetsData.Sequences ??= new UndertalePointerList<UndertaleRoom.SequenceInstance>();
+    
+    room.Layers.Add(layer);
 
-  return layer;
+    return layer;
+  }
+  else
+  {
+    var layer = new UndertaleRoom.Layer()
+    {
+      LayerName = Data.Strings.MakeString(layerName),
+      Data = new UndertaleRoom.Layer.LayerInstancesData(),
+      LayerType = layerType,
+      LayerDepth = layerDepth,
+    };
+    
+    room.Layers.Add(layer);
+
+    return layer;
+  }
 }
 
 void TileDataImport(UndertaleRoom room, string path, int layerOrder)
