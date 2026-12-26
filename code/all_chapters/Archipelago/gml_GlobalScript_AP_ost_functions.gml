@@ -1,4 +1,18 @@
 /// FUNCTIONS
+function AP_mus_get_orig_name(audio_stream)
+{
+    if (audio_stream == undefined)
+        audio_stream = global.currentsong[0];
+    
+    with (obj_astream)
+    {
+        if (mystream == audio_stream)
+            return origsongname;
+    }
+    
+    return "";
+}
+
 function AP_set_custom_looptarget(_astream, _xsndinstance, _loop)
 {
     with (obj_astream)
@@ -21,8 +35,8 @@ function AP_set_custom_looptarget(_astream, _xsndinstance, _loop)
 function AP_ost_shuffle_toggle()
 {
     var song = AP_mus_get_orig_name();
-    var vol = audio_sound_get_gain(global.currentsong[0]) / global.flag[16];
-    var pit = audio_sound_get_pitch(global.currentsong[0]);
+    var volume = audio_sound_get_gain(global.currentsong[0]) / global.flag[16];
+    var pitch = audio_sound_get_pitch(global.currentsong[0]);
     var stop = false;
     global.AP_ost_shuffle = !global.AP_ost_shuffle;
     
@@ -54,55 +68,63 @@ function AP_ost_shuffle_toggle()
 #if CHAPTER_2
     if (i_ex(obj_musicer_cyber))
     {
-        instance_destroy(obj_musicer_cyber);
-        instance_create(0, 0, obj_musicer_cyber);
         stop = true;
+        var _x = obj_musicer_cyber.x;
+        var _y = obj_musicer_cyber.y;
+        instance_destroy(obj_musicer_cyber);
+        instance_create(_x, _y, obj_musicer_cyber);
     }
     
 #elsif CHAPTER_4
     if (i_ex(obj_dw_church_worshiproom) && i_ex(obj_music_worship))
     {
+        stop = true;
+        
         with (obj_dw_church_worshiproom)
         {
             instance_destroy(music);
             music = instance_create(x, y, obj_music_worship);
         }
-        stop = true;
     }
     
     if (i_ex(obj_musicer_dw_church))
     {
-        instance_destroy(obj_musicer_dw_church);
-        instance_create(0, 0, obj_musicer_dw_church);
         stop = true;
+        var _x = obj_musicer_dw_church.x;
+        var _y = obj_musicer_dw_church.y;
+        instance_destroy(obj_musicer_dw_church);
+        instance_create(_x, _y, obj_musicer_dw_church);
     }
     
 #elsif CHAPTER_5
     if (i_ex(obj_setup_music_loop_track))
     {
-        var introname = obj_setup_music_loop_track.introname;
-        var loopname = obj_setup_music_loop_track.loopname;
-        var volume = obj_setup_music_loop_track.volume;
-        var pitch = obj_setup_music_loop_track.pitch;
-        instance_destroy(obj_setup_music_loop_track);
-        mus_2_file_loop(introname, loopname, volume, pitch);
         stop = true;
+        var _introname = obj_setup_music_loop_track.introname;
+        var _loopname = obj_setup_music_loop_track.loopname;
+        var _volume = obj_setup_music_loop_track.volume;
+        var _pitch = obj_setup_music_loop_track.pitch;
+        instance_destroy(obj_setup_music_loop_track);
+        mus_2_file_loop(_introname, _loopname, _volume, _pitch);
     }
     
     if (i_ex(obj_musicer_room))
     {
         if (obj_musicer_room.mysong == "cliff.ogg")
         {
+            stop = true;
+            var _x = obj_musicer_room.x;
+            var _y = obj_musicer_room.y;
+            var _depth = obj_musicer_room.depth;
             var _volume = obj_musicer_room.volume;
             var _pitch = obj_musicer_room.pitch;
             instance_destroy(obj_musicer_room);
-            instance_create_layer(0, 0, "OBJECTS_MAIN", obj_musicer_room, 
+            instance_create_depth(_x, _y, _depth, obj_musicer_room,
             {
                 mysong: "cliff.ogg",
                 volume: _volume,
                 pitch: _pitch
             });
-            stop = true;
         }
     }
     
@@ -110,7 +132,7 @@ function AP_ost_shuffle_toggle()
     if (!stop)
     {
         global.currentsong[0] = snd_init(song);
-        global.currentsong[1] = mus_loop_ext(global.currentsong[0], vol, pit);
+        global.currentsong[1] = mus_loop_ext(global.currentsong[0], volume, pitch);
     }
 }
 
