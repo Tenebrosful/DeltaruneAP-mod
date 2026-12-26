@@ -12,7 +12,7 @@
 #load "room_dw_cliff_twirlflowerwind.csx"
 #load "room_dw_cliff_yellowcave.csx"
 
-void Load_chapter5_rooms()
+void Load_chapter5_rooms(string scriptPath)
 {
   Load_room_dw_garden_aquadash();
   Load_room_dw_garden_diner();
@@ -27,9 +27,4 @@ void Load_chapter5_rooms()
   Load_room_dw_cliff_silver_hammer();
   Load_room_dw_cliff_twirlflowerwind();
   Load_room_dw_cliff_yellowcave();
-}
-
-void Load_Early_Chapter5_Rooms()
-{
-
 }

@@ -4,7 +4,7 @@
 #load "room_gameover.csx"
 #load "PLACE_FAILURE.csx"
 
-void Load_all_chapters_rooms(int chapter)
+void Load_all_chapters_rooms(int chapter, string scriptPath)
 {
   if (chapter != 1 && chapter != 3)
   {

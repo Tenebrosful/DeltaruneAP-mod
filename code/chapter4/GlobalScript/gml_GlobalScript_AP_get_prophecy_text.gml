@@ -31,11 +31,6 @@ function AP_get_prophecy_text()
         "LOOK AT THE TOP, WHERE ATHETOS LIES#HE GAZES BACK WITH SIMILAR EYES", // Axiom Verge
       ]
       break;
-    case "Bloons TD6":
-      prophecies = [
-        "THE MONKEYS SHALL FIGHT BACK#THE ETERNAL BLOON ATTACK.", // Bloons TD6
-      ]
-      break;
     case "Animal Well":
       prophecies = [
         "THE MANTICORE SHALL ESCAPE#THE BOUNDS OF ITS WORLD", // Brynatron
@@ -54,11 +49,21 @@ function AP_get_prophecy_text()
         "TO STOP THE ROBOTIC RAGE,#THREE SEA CREATURES ENGAGE", // LadyRalsei
       ]
       break;
+    case "Bloons TD6":
+      prophecies = [
+        "THE MONKEYS SHALL FIGHT BACK#THE ETERNAL BLOON ATTACK.", // Bloons TD6
+      ]
+      break;
     case "Blue Prince":
       prophecies = [
         "THE FORTY-SIXTH ROOM#SHALL BE UNLOCKED", // Brynatron
         "BLUE PROPHECIES#SHALL ALWAYS BE TRUE", // Brynatron
         "THE NEPHEW WILL#FIND HIS INHERITANCE.", // moonbeam914
+      ]
+      break;
+    case "Call of Duty: Black Ops 3":
+      prophecies = [
+        "WHEN TWO WILL FALL, SAVE ONLY THE RAY GUN", // laceygamez
       ]
       break;
     case "Castlevania: Portrait of Ruin":
@@ -158,6 +163,13 @@ function AP_get_prophecy_text()
         "THE BROKEN WORLDS#THROUGH HASTE WILL BE REBORN", // Ropuce
       ]
       break;
+    case "Hello Kitty: Roller Rescue":
+      prophecies = [
+        "AT RELIANCE'S END,#THE CAT SHALL LEAVE NO SURVIVORS",
+        "THE KITTY SHALL KNOW WAR.#SLAUGHTER AND SETTLE THE SCORE.", // SeesawEffect
+        "THE KITTY'S CHARIOT CANNOT BE STOPPED",
+      ]
+      break;
     case "Here Comes Niko!":
       prophecies = [
         "PROFESSIONAL FRIENDS ARE SO FEW#THEY WILL ACE THE INTERVIEW", // LadyRalsei
@@ -187,6 +199,11 @@ function AP_get_prophecy_text()
         "WHEN THE FOOL THINKS THEY'VE WON, #ALL WILL BE UNDONE.", // Gaslighter
         "THE SCRYBE OF THE WILD#CAPTURES THE MOON.", // Camera-Is-Me
         "THE SCRYBE OF BEASTS#SHALL DEFEAT THE MACHINE.", // moonbeam914
+      ]
+      break;
+    case "Kirby 64 - The Crystal Shards":
+      prophecies = [
+        "TO DARK STAR, ON WARP STAR THEY SEND#A PUFF BALL, TO FIGHT ALL WORLDS' END",
       ]
       break;
     case "Kirby Nightmare in Dream Land":
@@ -330,6 +347,17 @@ function AP_get_prophecy_text()
         "THE ARBITER OF LAND AND SEA,#COILED WITHIN THE FIRMAMENT.", // mothbeanie
       ]
       break;
+    case "Pokemon Platinum":
+      prophecies = [
+        "THE RULER OF DISTORTION#SHALL RETURN TO THE MOUNTAIN.", // Seafo
+      ]
+      break;
+    case "Pokemon Red and Blue":
+    case "Pokemon FireRed and LeafGreen":
+      prophecies = [
+        "NO! THE CATERPIE#CANNOT HACK IT!", // Rey
+      ]
+      break;
     case "Portal 2":
       prophecies = [
         "TO ESCAPE HER CERTAIN DOOM,#THE TEST SUBJECT SHOOTS THE MOON", // LadyRalsei
@@ -449,6 +477,11 @@ function AP_get_prophecy_text()
         "THE SON OF THE DARK LORD, #WILL CONQUER DEVIL, REVERSED.", // laceygamez
       ]
       break;
+    case "Team Fortress 2":
+      prophecies = [
+        "IN NUMBERS, HUNDREDS LONG, #BIG ROBOTS DELIVER A BOMB", // Fewffwa
+      ]
+      break;
     case "Terraria":
       prophecies = [
         "THE BEAST BEYOND THE MORTAL PLANE#STRIPPED OF ITS BONES, EYE, AND BRAIN.", // theemeraldsword85
@@ -476,6 +509,8 @@ function AP_get_prophecy_text()
     case "Touhou Eiyashou ~ Imperishable Night":
       prophecies = [
         "THE POINTY-HATTED ONE WILL SAY#\"ALL OF IT IS ALICE'S FAULT\"",
+        "THE FALSE MOON HUNG LONG IN THE SKY.", // LVcoloredmagic
+        "FIVE IMPOSSIBILITIES,#FULFILLED BY \"PHANTASM\".", // LVcoloredmagic
       ]
       break;
     case "Touhou Fuujinroku ~ Mountain of Faith":
@@ -500,6 +535,9 @@ function AP_get_prophecy_text()
     case "TUNIC":
       prophecies = [
         "THE GOLDEN PATH#THE GREATEST SPELL", // Brynatron
+        "AGAIN THE HEIRS BATTLE,#THE SAME FIGHT FOUGHT UNCOUNTABLE TIMES!", // Rey
+        "THE RUIN SEEKER#SHARES THEIR WISDOM", // Rey
+        "THE TINY FOX, WITH INNOCENT JOY#THINKS A KEY TO BE JUST A MERE TOY", // Rey
       ]
       break;
     case "Twilight Princess":
@@ -550,6 +588,7 @@ function AP_get_prophecy_text()
       prophecies = [
         "THE ANGELS WILL SEND#ITEMS TO AND FRO", 
         "THE VISIT WITH THE BURGER MONARCH#REMAINS ETERNAL.",
+        "A KEY TO PROGRESSION,#FORGOTTEN IN THE FIRST SPHERE",
         ]
       break;
     default:

@@ -1,6 +1,6 @@
 #load "../room_helper.csx"
 
-void Load_room_dw_church_ap_prophecy()
+void Load_room_dw_church_ap_prophecy(string scriptPath)
 {
   var room = Data.Rooms.ByName("room_dw_church_tallbookcases_backup"); // keep referring to the room with this name in the code, that way it will correctly compile into an UndertaleRoom reference to room_dw_church_ap_prophecy
   room.Name = Data.Strings.MakeString("room_dw_church_ap_prophecy");   // do not refer to it with this name or the game will compile thinking room_dw_church_ap_prophecy is an instance variable, causing an undefined variable crash
@@ -56,12 +56,12 @@ void Load_room_dw_church_ap_prophecy()
   room.Layers[5].TilesData.Background = Data.Backgrounds.ByName("bg_dw_library_tileset_new");
   room.Layers[5].TilesData.TilesX = 25;
   room.Layers[5].TilesData.TilesY = 18;
-  TileDataImport(room, """.\rooms\chapter4\room_dw_church_ap_prophecy_tiles\Tiles_new_foreground_tiledata.csv""", 5);
+  TileDataImport(room, Path.Combine(scriptPath, """rooms\chapter4\room_dw_church_ap_prophecy_tiles\Tiles_new_foreground_tiledata.csv"""), 5);
   room.Layers[5].TilesData.TileDataUpdated();
 
   room.Layers[6].TilesData.Background = Data.Backgrounds.ByName("bg_dw_library_tileset_new");
   room.Layers[6].TilesData.TilesX = 25;
   room.Layers[6].TilesData.TilesY = 18;
-  TileDataImport(room, """.\rooms\chapter4\room_dw_church_ap_prophecy_tiles\Tiles_new_main_tiledata.csv""", 6);
+  TileDataImport(room, Path.Combine(scriptPath, """rooms\chapter4\room_dw_church_ap_prophecy_tiles\Tiles_new_main_tiledata.csv"""), 6);
   room.Layers[6].TilesData.TileDataUpdated();
 }

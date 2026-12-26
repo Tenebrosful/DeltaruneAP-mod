@@ -7,7 +7,7 @@
 #load "room_dw_city_man.csx"
 #load "room_dw_mansion_acid_tunnel.csx"
 
-void Load_chapter2_rooms()
+void Load_chapter2_rooms(string scriptPath)
 {
   Load_room_dw_cyber_post_music_boss_slide();
   Load_room_dw_mansion_entrance();

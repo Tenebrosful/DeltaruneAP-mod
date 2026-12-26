@@ -25,10 +25,10 @@
 #load "room_dw_churchc_finalclimb.csx"
 #load "room_dw_churchc_savepoint.csx"
 
-void Load_chapter4_rooms()
+void Load_chapter4_rooms(string scriptPath)
 {
   Load_room_dw_castle_tv_zone_minigame();
-  Load_room_dw_church_ap_prophecy();
+  Load_room_dw_church_ap_prophecy(scriptPath);
   Load_room_dw_church_intropiano();
   Load_room_dw_church_jackenstein();
   Load_room_dw_church_ripplepuzzle_postgers();
