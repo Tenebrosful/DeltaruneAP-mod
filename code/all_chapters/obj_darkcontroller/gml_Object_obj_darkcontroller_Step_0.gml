@@ -1371,7 +1371,7 @@
                 if (global.submenucoord[30] == 1)
                     global.submenu = 32;
 
-                // Music Volume
+                // SFX Volume
                 if (global.submenucoord[30] == 2)
                     global.submenu = 31;
                 
@@ -1444,8 +1444,39 @@
 
                 }
 
-                // Deathlink
+                // Border
                 if (global.submenucoord[30] == 10)
+                {
+                    if (global.chapter == 2)
+                    {
+                        if (room == room_dw_mansion_krisroom && global.plot <= 100)
+                            global.disable_border = true;
+                    }
+                    
+                    if (global.disable_border || !window_get_fullscreen())
+                    {
+                        selectnoise = 0;
+                        snd_play(snd_cantselect)
+                    }
+                    else
+                    {
+                        global.submenu = 36;
+                        check_border = 1;
+                        border_select = 0;
+                    }
+                }
+
+                // Item balancing
+                if (global.submenucoord[30] == 11)
+                {
+                    global.AP_balancing = !global.AP_balancing;
+                    ini_open(AP_get_save_folder_prefix() + "settings_override.ini");
+                    ini_write_real("ARCHIPELAGO", "ITEM_BALANCING", global.AP_balancing);
+                    ini_close();
+                }
+
+                // Deathlink
+                if (global.submenucoord[30] == 12)
                 {
                     global.AP_deathlink = !global.AP_deathlink;
                     ini_open(AP_get_save_folder_prefix() + "settings_override.ini");
@@ -1455,7 +1486,7 @@
                 }
 
                 // Damagelink
-                if (global.submenucoord[30] == 11)
+                if (global.submenucoord[30] == 13)
                 {
                     global.AP_damagelink = !global.AP_damagelink;
                     ini_open(AP_get_save_folder_prefix() + "settings_override.ini");
@@ -1464,22 +1495,11 @@
                     obj_archipelago_client.AP_updateTags();
                 }
 
-                // Item balancing
-                if (global.submenucoord[30] == 12)
+                // OST Shuffle Options
+                if (global.submenucoord[30] == 14)
                 {
-                    global.AP_balancing = !global.AP_balancing;
-                    ini_open(AP_get_save_folder_prefix() + "settings_override.ini");
-                    ini_write_real("ARCHIPELAGO", "ITEM_BALANCING", global.AP_balancing);
-                    ini_close();
-                }
-
-                // OST Shuffle
-                if (global.submenucoord[30] == 13)
-                {
-                    global.AP_ost_shuffle = !global.AP_ost_shuffle;
-                    ini_open(AP_get_save_folder_prefix() + "settings_override.ini");
-                    ini_write_real("ARCHIPELAGO", "OST_SHUFFLE", global.AP_ost_shuffle);
-                    ini_close();
+                    global.submenu = 45;
+                    global.submenucoord[45] = -2;
                 }
 
                 if (global.chapter == 5)
@@ -1494,6 +1514,19 @@
                 // Load the last save
                 if (global.submenucoord[30] == 17)
                 {
+                    if (global.chapter > 2)
+                    {
+                        with (obj_border_controller)
+                        {
+                            custom_effect = -1;
+                            custom_effect_con = 0;
+                            custom_effect_alpha = 0;
+                            custom_effect_alpha_target = 0;
+                            custom_effect_color = 0;
+                            custom_effect_fade_speed = 0.2;
+                        }
+                    }
+
                     scr_load();
                 }
 
@@ -1503,7 +1536,7 @@
                   global.submenu = 34;
                 }
 
-                // Return to chapter select
+                // Return to title
                 if (global.submenucoord[30] == 19)
                 {
                   global.submenu = 34;
@@ -1593,7 +1626,9 @@
             
             if (muschange == 1)
             {
-                if (snd_is_playing(global.currentsong[1]))
+                if (snd_is_playing(global.AP_music[1]))
+                    mus_volume(global.AP_music[1], getmusvol * global.flag[16], 0);
+                else if (snd_is_playing(global.currentsong[1]))
                     mus_volume(global.currentsong[1], getmusvol * global.flag[16], 0);
                 
                 ini_open("true_config.ini");
@@ -1640,6 +1675,12 @@
                 lastfade.image_xscale *= 3;
                 lastfade.image_yscale *= 2;
                 lastfade.depth = -900000;
+
+                if (global.chapter > 2)
+                {
+                    with (obj_border_controller)
+                        hide_border(0.05);
+                }
             }
             
             if (global.submenucoord[34] >= 50)
@@ -1647,5 +1688,319 @@
                   scr_chapterswitch(0);
                 else
                   game_restart_true();
+        }
+/// END
+
+/// REPLACE
+            if (controls_quitmenu == 1)
+            {
+                selectnoise = 1;
+                onebuffer = 2;
+                twobuffer = 2;
+#if CHAPTER_3 || CHAPTER_5
+                ini_open("keyconfig_" + string(global.filechoice) + ".ini");
+#else
+                ossafe_ini_open("keyconfig_" + string(global.filechoice) + ".ini");
+#endif
+                
+                for (var i = 0; i < 10; i += 1)
+                    ini_write_real("KEYBOARD_CONTROLS", string(i), global.input_k[i]);
+                
+                for (var i = 0; i < 10; i += 1)
+                    ini_write_real("GAMEPAD_CONTROLS", string(i), global.input_g[i]);
+                
+                ini_write_real("SHOULDERLB_REASSIGN", "SHOULDERLB_REASSIGN", obj_gamecontroller.gamepad_shoulderlb_reassign);
+#if CHAPTER_1 || CHAPTER_2
+                ossafe_ini_close();
+                ossafe_savedata_save();
+#elsif CHAPTER_4
+                ossafe_ini_close();
+#else
+                ini_close();
+#endif
+                controls_quitmenu = 0;
+                control_select_con = 0;
+                global.submenucoord[35] = 0;
+                global.submenu = 30;
+            }
+        }
+        
+        if (global.is_console && global.submenu == 36)
+        {
+            if (right_p())
+            {
+                if (selected_border < (array_length_1d(border_options) - 1))
+                {
+                    selected_border++;
+                    check_border = 1;
+                }
+            }
+            
+            if (left_p())
+            {
+                if (selected_border > 0)
+                {
+                    selected_border--;
+                    check_border = 1;
+                }
+            }
+            
+            if (check_border == 1)
+            {
+                var _border = border_options[selected_border];
+                
+#if CHAPTER_1
+                if (_border == "None" || _border == "なし")
+#else
+                if (_border == border_options[2])
+#endif
+                    scr_enable_screen_border(false);
+                else
+                    scr_enable_screen_border(true);
+                
+                global.screen_border_id = border_options[selected_border];
+#if CHAPTER_3 || CHAPTER_4
+                global.tempflag[95] = 1;
+                
+                with (obj_border_controller)
+                    init_border();
+                
+#endif
+                check_border = 0;
+            }
+            
+            if (button1_p() && onebuffer < 0)
+                border_select = 1;
+            
+            if (button2_p() && twobuffer < 0)
+                border_select = 1;
+            
+            if (border_select == 1)
+            {
+                onebuffer = 2;
+                twobuffer = 2;
+                ossafe_ini_open("keyconfig_" + string(global.filechoice) + ".ini");
+                ini_write_string("BORDER", "TYPE", global.screen_border_id);
+                ossafe_ini_close();
+                ossafe_savedata_save();
+                control_select_con = 0;
+                global.submenu = 30;
+            }
+        }
+/// CODE
+            if (controls_quitmenu == 1)
+            {
+                selectnoise = 1;
+                onebuffer = 2;
+                twobuffer = 2;
+                ini_open("true_config.ini");
+                
+                for (var i = 0; i < 10; i += 1)
+                    ini_write_real("KEYBOARD_CONTROLS", string(i), global.input_k[i]);
+                
+                for (var i = 0; i < 10; i += 1)
+                    ini_write_real("GAMEPAD_CONTROLS", string(i), global.input_g[i]);
+                
+                ini_write_real("SHOULDERLB_REASSIGN", "SHOULDERLB_REASSIGN", obj_gamecontroller.gamepad_shoulderlb_reassign);
+                ini_close();
+                controls_quitmenu = 0;
+                control_select_con = 0;
+                global.submenucoord[35] = 0;
+                global.submenu = 30;
+            }
+        }
+        
+        if (global.submenu == 36)
+        {
+            if (right_p())
+            {
+                if (selected_border < (array_length_1d(border_options) - 1))
+                {
+                    selected_border++;
+                    check_border = 1;
+                }
+            }
+            
+            if (left_p())
+            {
+                if (selected_border > 0)
+                {
+                    selected_border--;
+                    check_border = 1;
+                }
+            }
+            
+            if (check_border == 1)
+            {
+                var _border = border_options[selected_border];
+                
+                if (_border == border_options[2])
+                    scr_enable_screen_border(false);
+                else
+                    scr_enable_screen_border(true);
+                
+                global.screen_border_id = border_options[selected_border];
+
+                if (global.chapter == 3 || global.chapter == 4)
+                {
+                    global.tempflag[95] = 1;
+                    
+                    with (obj_border_controller)
+                        init_border();
+                }
+
+                check_border = 0;
+            }
+            
+            if (button1_p() && onebuffer < 0)
+                border_select = 1;
+            
+            if (button2_p() && twobuffer < 0)
+                border_select = 1;
+
+            if (!window_get_fullscreen())
+                border_select = 1;
+            
+            if (border_select == 1)
+            {
+                onebuffer = 2;
+                twobuffer = 2;
+                ini_open("true_config.ini");
+                ini_write_string("BORDER", "TYPE", global.screen_border_id);
+                ini_close();
+                control_select_con = 0;
+                global.submenu = 30;
+            }
+        }
+
+        if (global.submenu == 45)
+        {
+            m_quit = 0;
+            
+            if (sndplay == true)
+            {
+                if ((button1_p() && onebuffer < 0) || (button2_p() && twobuffer < 0) || (button3_p() && threebuffer < 0) || (up_p() && upbuffer < 0) || (down_p() && downbuffer < 0))
+                {
+                    threebuffer = 17;
+                    sndplay = false;
+                    alarm[6] = 15;
+                    mus_volume(preview_song[1], 0, 15);
+                    snd_resume(global.currentsong[1]);
+                    snd_resume(global.AP_music[1]);
+                    
+                    if (global.AP_music_playing)
+                        snd_volume(global.AP_music[1], 1, 15);
+                    else
+                        snd_volume(global.currentsong[1], 1, 15);
+                }
+            }
+            
+            if (global.AP_ost_shuffle)
+            {
+                if (up_p() && upbuffer < 0)
+                {
+                    movenoise = true;
+                    global.submenucoord[45] -= 1;
+                    
+                    if (global.submenucoord[45] < -2)
+                        global.submenucoord[45] = done_index;
+                }
+                
+                if (down_p() && downbuffer < 0)
+                {
+                    movenoise = true;
+                    global.submenucoord[45] += 1;
+                    
+                    if (global.submenucoord[45] > done_index)
+                        global.submenucoord[45] = -2;
+                }
+            }
+            else
+            {
+                global.submenucoord[45] = -2;
+                
+                if ((up_p() && upbuffer < 0) || (down_p() && downbuffer < 0))
+                    snd_play(snd_cantselect);
+            }
+            
+            if (button1_p() && onebuffer < 0)
+            {
+                upbuffer = 2;
+                downbuffer = 2;
+                onebuffer = 2;
+                twobuffer = 2;
+                selectnoise = 1;
+                
+                if (global.submenucoord[45] == -2)
+                {
+                    AP_ost_shuffle_toggle();
+                    ini_open(AP_get_save_folder_prefix() + "settings_override.ini");
+                    ini_write_real("ARCHIPELAGO", "OST_SHUFFLE", global.AP_ost_shuffle);
+                    ini_close();
+                }
+                
+                if (global.submenucoord[45] == -1)
+                {
+                    global.AP_ost_shuffle_nongerson = !global.AP_ost_shuffle_nongerson;
+                    ini_open("true_config.ini");
+                    ini_write_real("OST_SHUFFLE", "NONGERSON", global.AP_ost_shuffle_nongerson);
+                    ini_close();
+                }
+                
+                for (i = 0; i < done_index; i++)
+                {
+                    if (global.submenucoord[45] == i)
+                    {
+                        global.AP_custom_looppoint_data[2][i] = !global.AP_custom_looppoint_data[2][i];
+                        ini_open("true_config.ini");
+                        ini_write_real("OST_SHUFFLE", "LOOPPOINT_" + string(i), global.AP_custom_looppoint_data[2][i]);
+                        ini_close();
+                    }
+                }
+                
+                if (global.submenucoord[45] == done_index)
+                {
+                    m_quit = 1;
+                    selectnoise = 1;
+                }
+            }
+            
+            if (button2_p() && twobuffer < 0)
+            {
+                m_quit = 1;
+                cancelnoise = 1;
+            }
+            
+            if (m_quit == 1)
+            {
+                onebuffer = 2;
+                twobuffer = 2;
+                global.submenucoord[45] = -2;
+                global.submenu = 30;
+            }
+            
+            if (button3_p() && threebuffer < 0)
+            {
+                for (i = 0; i < done_index; i++)
+                {
+                    if (global.submenucoord[45] == i)
+                    {
+                        upbuffer = 17;
+                        downbuffer = 17;
+                        onebuffer = 17;
+                        twobuffer = 17;
+                        threebuffer = 17;
+                        alarm[5] = 15;
+                        sndplay = true;
+                        snd_volume(global.currentsong[1], 0, 15);
+                        snd_volume(global.AP_music[1], 0, 15);
+                        preview_song[0] = snd_init(global.AP_custom_looppoint_data[0][i], false);
+                        preview_song[1] = mus_loop(preview_song[0]);
+                        mus_volume(preview_song[1], 0, 0);
+                        mus_volume(preview_song[1], 1, 15);
+                        audio_sound_set_track_position(preview_song[1], global.AP_custom_looppoint_data[1][i] - 5);
+                    }
+                }
+            }
         }
 /// END

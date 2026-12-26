@@ -84,7 +84,7 @@ function AP_should_skip_item_reception(item_id)
 function AP_is_trap_item(item_id)
 {
   // S.POISON, BROMIDE
-  var trap_ids = [32, 10024, 10033]
+  var trap_ids = [32, 10024, 10033, 11111]
 
   for (var i = 0; i < array_length(trap_ids); i++)
   {
@@ -130,8 +130,39 @@ function AP_receive_trap(item_id)
 
     case 10024:
     case 10033:
-      var bromide = instance_create(0, 0, obj_dw_bromide);
+      var bromide = instance_create_depth(0, 0, -1000, obj_dw_bromide,
+      {
+        trap: true
+      });
       bromide.queue(item_id - global.AP_item_offset.keyitem);
+      break;
+    
+    case 11111:
+      var dog = -4;
+      
+      if (global.chapter == 1)
+      {
+        dog = instance_create_depth(0, 0, -1000, PROCESS_DOG,
+        {
+          trap: true
+        });
+      }
+      else if (global.chapter == 5)
+      {
+        dog = instance_create_depth(0, 0, -1000, obj_dogcheck_ch5,
+        {
+          trap: true
+        });
+      }
+      else
+      {
+        dog = instance_create_depth(0, 0, -1000, obj_dogcheck2,
+        {
+          trap: true
+        });
+      }
+      
+      dog.queue(0);
       break;
     
     default:

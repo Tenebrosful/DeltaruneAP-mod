@@ -1,8 +1,9 @@
 /// PATCH
 
 /// AFTER
-endsu = -4;
-suactorshadow = -4;
+    if (layer_sprite_get_sprite(spritesArray[i]) == 3022)
+        organiknpc = scr_makenpc_fromasset(spritesArray[i]);
 /// CODE
-organiknpc2 = 0;
+    if (layer_sprite_get_sprite(spritesArray[i]) == 2271)
+        organiknpc2 = scr_makenpc_fromasset(spritesArray[i]);
 /// END

@@ -1,4 +1,4 @@
-/// PATCH .ignore if CHAPTER_1
+/// PATCH
 
 /// REPLACE
 #if CHAPTER_1

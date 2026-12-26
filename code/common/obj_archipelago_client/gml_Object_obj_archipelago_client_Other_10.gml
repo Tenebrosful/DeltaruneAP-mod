@@ -94,6 +94,15 @@ function AP_read_settings_override_file()
     global.AP_balancing = ini_read_real("ARCHIPELAGO", "ITEM_BALANCING", global.AP_balancing);
     global.AP_ost_shuffle = ini_read_real("ARCHIPELAGO", "OST_SHUFFLE", global.AP_ost_shuffle);
     ini_close();
+    
+    // these should be in AP_load_config() but they dont need to loaded everytime a save file is loaded so im putting them here
+    ini_open("true_config.ini");
+    global.AP_ost_shuffle_nongerson = ini_read_real("OST_SHUFFLE", "NONGERSON", true);
+    for (var i = 0; i < array_length(global.AP_custom_looppoint_data[2]); i++)
+    {
+        global.AP_custom_looppoint_data[2][i] = ini_read_real("OST_SHUFFLE", "LOOPPOINT_" + string(i), true);
+    }
+    ini_close();
 }
 
 function AP_connect(isSecure = true)
