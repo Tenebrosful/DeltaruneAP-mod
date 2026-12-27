@@ -7,7 +7,7 @@
 #load "room_man.csx"
 #load "room_forest_afterthrash2.csx"
 
-void Load_chapter1_rooms()
+void Load_chapter1_rooms(string scriptPath)
 {
   Load_room_castle_darkdoor();
   Load_room_field_start();

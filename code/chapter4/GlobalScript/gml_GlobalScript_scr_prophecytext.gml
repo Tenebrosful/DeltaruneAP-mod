@@ -14,6 +14,76 @@
 /// END
 
 /// AFTER
+            textstring[0] = stringsetloc("THE PROPHECY, WHICH WHISPERS#AMONG THE SHADOWS.", "scr_prophecytext_slash_scr_prophecytext_gml_20_0");
+/// CODE
+            if (ap_prophecy_text != "default")
+            {
+                extflag = "ap";
+                textstring[0] = ap_prophecy_text;
+            }
+/// END
+
+/// AFTER
+            textstring[0] = stringsetloc("THE LEGEND OF THIS WORLD.#<DELTARUNE.>", "scr_prophecytext_slash_scr_prophecytext_gml_23_0");
+/// CODE
+            if (ap_prophecy_text != "default")
+            {
+                extflag = "ap";
+                textstring[0] = ap_prophecy_text;
+            }
+/// END
+
+/// AFTER
+            textstring[0] = stringsetloc("A WORLD BASKED IN PUREST LIGHT.#BENEATH IT, GREW ETERNAL NIGHT.", "scr_prophecytext_slash_scr_prophecytext_gml_26_0");
+/// CODE
+            if (ap_prophecy_text != "default")
+            {
+                extflag = "ap";
+                textstring[0] = ap_prophecy_text;
+            }
+/// END
+
+/// AFTER
+            textstring[0] = stringsetloc("IF FOUNTAINS FREED, THE ROARING CRIES.#AND TITANS SHAPE FROM DARKENED EYES.", "scr_prophecytext_slash_scr_prophecytext_gml_29_0");
+/// CODE
+            if (ap_prophecy_text != "default")
+            {
+                extflag = "ap";
+                textstring[0] = ap_prophecy_text;
+            }
+/// END
+
+/// AFTER
+            textstring[0] = stringsetloc("THE LIGHT AND DARK, BOTH BURNING DIRE.#A COUNTDOWN TO THE EARTH'S EXPIRE.", "scr_prophecytext_slash_scr_prophecytext_gml_32_0");
+/// CODE
+            if (ap_prophecy_text != "default")
+            {
+                extflag = "ap";
+                textstring[0] = ap_prophecy_text;
+            }
+/// END
+
+/// AFTER
+            textstring[0] = stringsetloc("THE KNIGHT WHICH MAKES#WITH BLACKENED KNIFE.", "scr_prophecytext_slash_scr_prophecytext_gml_69_0");
+/// CODE
+            if (ap_prophecy_text != "default")
+            {
+                extflag = "ap";
+                textstring[0] = ap_prophecy_text;
+            }
+/// END
+
+/// AFTER
+            textstring[0] = stringsetloc("SHALL DUEL WITH HEROES#STRIFE BY STRIFE.", "scr_prophecytext_slash_scr_prophecytext_gml_72_0");
+/// CODE
+            if (ap_prophecy_text != "default")
+            {
+                extflag = "ap";
+                textstring[0] = ap_prophecy_text;
+            }
+/// END
+
+/// AFTER
             textstring[0] = stringsetloc("THE QUEEN'S CHARIOT#CANNOT BE STOPPED.", "scr_prophecytext_slash_scr_prophecytext_gml_75_0");
 /// CODE
             
