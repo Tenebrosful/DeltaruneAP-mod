@@ -21,6 +21,11 @@ function AP_get_prophecy_text()
         "THE KID WILL MISPLACE#ALL OF HER PIECES", // its_r0sie
       ]
       break;
+    case "A Link Between Worlds":
+      prophecies = [
+        "WHEN 3000 GEMS SPLASH, #A GIFT AWAITS", // TokenOrGaslighteracle
+      ]
+      break;
     case "Autopelago":
       prophecies = [
         "THE MICE SHALL, WITH NO INTERACTION#BRING ITEMS TO THOSE OF ALL FACTIONS", // TokenOracle
@@ -66,6 +71,11 @@ function AP_get_prophecy_text()
         "WHEN TWO WILL FALL, SAVE ONLY THE RAY GUN", // laceygamez
       ]
       break;
+    case "Cassette Beast":
+      prophecies = [
+        "THROUGH NEW WIRRAL'S GESTALT#THE ARCHANGEL MEETS HIS END" // coreplay
+      ]
+      break;
     case "Castlevania: Portrait of Ruin":
       prophecies = [
         "THE ENTRUSTED DUO WILL SAY#\"CHARLOTTE,\" AND THEN \"JONATHAN.\"", // KatieMya
@@ -91,6 +101,11 @@ function AP_get_prophecy_text()
     case "Clique":
       prophecies = [
         "THE BUTTON WILL BE ACTIVATED", // Brynatron
+      ]
+      break;
+    case "Cuphead":
+      prophecies = [
+        "TWO CUP TWINS, BOUND BY DEBT,#A DEVIL'S DEAL THEY SHALL REGRET", // Kyarah
       ]
       break;
     case "Dark Souls Remastered":
@@ -175,6 +190,11 @@ function AP_get_prophecy_text()
         "PROFESSIONAL FRIENDS ARE SO FEW#THEY WILL ACE THE INTERVIEW", // LadyRalsei
       ]
       break;
+    case "Hi-Fi RUSH":
+      prophecies = [
+        "THE DEFECT, WITH ARM FOR TRASH#SHALL BEAT THE NEW CHIEF TO ASH", // coreplay
+      ]
+      break;
     case "Hollow Knight":
       prophecies = [
         "THE KNIGHT,#CREATED TO TAKE ITS SIBLING'S PLACE.", // green.guy
@@ -234,6 +254,7 @@ function AP_get_prophecy_text()
     case "Majora's Mask Recompiled":
       prophecies = [
         "THE HERO OF COURAGE ROAMS THE STREETS#THE SAME THREE DAYS HE REPEATS", // green.guy
+        "THE MASKED ONE,#A TERRIBLE FATE", // Gaslighter
       ]
       break;
     case "Mario and Luigi Dream Team":
@@ -251,6 +272,12 @@ function AP_get_prophecy_text()
     case "Mega Man Zero 3":
       prophecies = [
         "THE FRAUDULENT REPLOID,#THE LEGENDARY REPLOID.", // KatieMya
+      ]
+      break;
+    case "Metroid Fusion":
+      prophecies = [
+        "THE AVIANS' DAUGHTER,#SET TO PURGE THE POISON.", // Allison Fleischer
+        "THE PIRATES' MORPH BALL#RENDS BROKEN AND TWISTED.", // Allison Fleischer
       ]
       break;
     case "Metroid Prime":
@@ -278,7 +305,7 @@ function AP_get_prophecy_text()
       break;
     case "Nine Sols":
       prophecies = [
-        "THE IMMORTAL WILL PERFORM#SICKNASTY SCHMOVEMENT",
+        "THE IMMORTAL WILL PERFORM#\"SICKNASTY SCHMOVEMENT\"",
       ]
       break;
     case "Noita":
@@ -385,14 +412,35 @@ function AP_get_prophecy_text()
         "WITH THE GRASS GATHERED#THEY WILL ASCEND TO [HEAVEN]", // Speak22
       ]
       break;
+    case "R.E.P.O":
+      prophecies = [
+        "SEMIBOTS SENT TO GATHER WEALTH,#HAUNTED DEPTHS, THEY RISK THEIR HEALTH", // Kyarah
+      ]
+      break;
     case "Rhythm Doctor":
       prophecies = [
         "EVERYONE'S RHYTHM#CARESSED BY AN EMPLOYEE'S BUTTON", // coreplay
       ]
       break;
-    case "SBURBelago":
+    case "Rabbit and Steel":
       prophecies = [
-        "A CHAIN OF WORLDS#REACHING AROUND THE MOBIUS STRIP", // Skwogen
+        "A NAMELESS RABBIT IN A DIVIDED WORLD",
+      ]
+      break;
+    case "Ratchet & Clank 2 - Going Commando":
+      prophecies = [
+        "THE LOMBAX KNOWS:#\"THIS GALAXY BLOWS!\"", // Allison Fleischer
+      ]
+      break;
+    case "Risk of Rain":
+      prophecies = [
+        "AND HIS MUSIC WAS ELECTRIC", // LVcoloredmagic
+      ]
+      break;
+    case "Risk of Rain 2":
+      prophecies = [
+        "AND HIS MUSIC WAS ELECTRIC", // LVcoloredmagic
+        "TWO BROTHERS, UNRECONCILED.#THE KING OF NOTHING WAS EXILED.", // LVcoloredmagic
       ]
       break;
     case "Scooby Doo: Night of 100 Frights":
@@ -403,6 +451,7 @@ function AP_get_prophecy_text()
     case "Sekiro: Shadows Die Twice":
       prophecies = [
         "A WOLF, BOUND BY AN IRON CODE.", // Allison Fleischer
+        "THE WARRIOR PUSHED BY SEKIRO#SCREAMS HIS LAST: \"ROBERTO!\"" // Allison Fleischer
       ]
       break;
     case "Ship of Harkinian":
@@ -425,11 +474,17 @@ function AP_get_prophecy_text()
         "THE WINGED ONE WILL.SAY#\"CAW\" AND THEN \"CAW\"", // TokenOracle
       ]
       break;
+    case "Slay the Spire II":
+      prophecies = [
+        "THE FOOL CRIES WITH GLEE#\"WAH\", \"CHO\", AND \"KI\".", // LVcoloredmagic
+      ]
+      break;
     case "Slime Rancher":
       prophecies = [
         "1,000 LIGHT YEARS AWAY#A GIRL KEEPS SLIMES AT BAY", // LadyRalsei
         "A DESERT CAST#WITH PILLARS OF GLASS.", // Skwogen
         "THE TREES TOWER OVER#AND MOSS BLANKETS THE EARTH", // Skwogen
+        "A QUARRY OF STONE IMBUED#ALL WITH INDIGO HUES", // Skwogen
       ]
       break;
     case "SlotLock":
@@ -440,6 +495,11 @@ function AP_get_prophecy_text()
     case "Sonic Adventure 2: Battle":
       prophecies = [
         "THE BLUE-SPIKED WILL SAY#\"I FOUND YOU,\" AND THEN \"FAKER!\"", // Ropuce
+      ]
+      break;
+    case "Sonic Frontiers":
+      prophecies = [
+        "WHERE STARFALL MEETS THE ANCIENT SEA,#A BLUE BLUR RUNS TO SET THEM FREE", // Kyarah
       ]
       break;
     case "Spirit Tracks":
@@ -457,6 +517,11 @@ function AP_get_prophecy_text()
         "THE DRAGON WILL FINALLY#GET THEIR VACATION.", // Loof
       ]
       break;
+    case "Starcraft 2":
+      prophecies = [
+        "THE HERO MUST CONSTRUCT#ADDITIONAL PYLONS.", // laceygamez
+      ]
+      break;
     case "Subnautica":
       prophecies = [
         "STRANDED ON AN OCEAN CRATER,#TO FIND A CURE THEY MUST DIVE DEEPER.", // Loof
@@ -472,20 +537,37 @@ function AP_get_prophecy_text()
         "THE LAST METROID#WILL LEAVE CAPTIVITY.", // Allison Fleischer
       ]
       break;
+    case "Super Smash Bros. Brawl - The Subspace Emissary":
+      prophecies = [
+        "THE HAND OF THE MASTER, #PUPPETED FROM BEYOND", // Gaslighter
+      ]
+      break;
     case "Symphony of the Night":
       prophecies = [
         "THE SON OF THE DARK LORD, #WILL CONQUER DEVIL, REVERSED.", // laceygamez
       ]
       break;
+    case "System Shock 2":
+      prophecies = [
+        "THE INSECT WILL FIND#A HUSK LEFT BEHIND", // laceygamez
+        "THE MANY AND THE MOTHER#WILL EACH BIRTH AN AGE", // laceygamez
+      ]
+      break;
     case "Team Fortress 2":
       prophecies = [
-        "IN NUMBERS, HUNDREDS LONG, #BIG ROBOTS DELIVER A BOMB", // Fewffwa
+        "IN NUMBERS, HUNDREDS LONG,#BIG ROBOTS DELIVER A BOMB", // Fewffwa
+        "THE INVISIBLE MAN,#RIGHT BEHIND MANN", //Gaslighter
       ]
       break;
     case "Terraria":
       prophecies = [
         "THE BEAST BEYOND THE MORTAL PLANE#STRIPPED OF ITS BONES, EYE, AND BRAIN.", // theemeraldsword85
         "THE NASCENT JUNGLE QUEEN:#VERY, VERY FRAGILE" // mothbeanie
+      ]
+      break;
+    case "The Binding of Isaac Repentance":
+      prophecies = [
+        "THE CHILD WILL ESCAPE#INTO THE BASEMENT", // ivangusev123
       ]
       break;
     case "The Messenger":
@@ -504,6 +586,11 @@ function AP_get_prophecy_text()
       prophecies = [
         "THE LASER LIGHT WILL REACH THE PEAK.", // Camera-Is-Me
         "LINES SHALL BE DRAWN,#STARTING FROM CIRCLES.",
+      ]
+      break;
+    case "Touhou 18 ~ Unconnected Marketeers":
+      prophecies = [
+        "A TRANSACTION UNDER A LUNAR RAINBOW",
       ]
       break;
     case "Touhou Eiyashou ~ Imperishable Night":
@@ -589,6 +676,7 @@ function AP_get_prophecy_text()
         "THE ANGELS WILL SEND#ITEMS TO AND FRO", 
         "THE VISIT WITH THE BURGER MONARCH#REMAINS ETERNAL.",
         "A KEY TO PROGRESSION,#FORGOTTEN IN THE FIRST SPHERE",
+        "SIX CIRCLES SHOWN IN GLASS#TOPPED BY EACH WORLD'S FORECAST", // LVcoloredmagic
         ]
       break;
     default:
