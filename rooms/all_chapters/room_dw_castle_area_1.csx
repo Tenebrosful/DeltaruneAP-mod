@@ -7,7 +7,7 @@ void Load_room_dw_castle_area_1(int chapter)
     2 => 101181,
     4 => 101539,
     5 => 101426,
-    _ => ScriptError($"uint \"markerX\" in \"./rooms/all_chapters/room_dw_castle_area_1.csx\" is missing a value for the current chapter.")
+    _ => throw new Exception($"uint \"markerX\" in \"./rooms/all_chapters/room_dw_castle_area_1.csx\" is missing values for Chapter {chapter}.")
   };
 
   var room = Data.Rooms.ByName("room_dw_castle_area_1");
