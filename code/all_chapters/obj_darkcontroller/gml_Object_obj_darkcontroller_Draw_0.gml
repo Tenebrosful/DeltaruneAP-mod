@@ -689,7 +689,17 @@ if (global.menuno == 5)
             draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), global.flag[1391] == 2 ? "ON" : "OFF");
             current_line++;
             draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Feather");
-            draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 1.5), base_y + (current_line * (line_height + between_row_gap)), !global.flag[25] ? "Jump X / Atk. Z" : "Jump Z / Atk. X");
+            if (obj_gamecontroller.gamepad_active)
+            {
+                draw_sprite_ext(scr_getbuttonsprite(!global.flag[25] ? global.input_g[5] : global.input_g[4], false), 0, (base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 1.6) + 34, base_y + (current_line * (line_height + between_row_gap)) + 2, 1, 1, 0, c_white, 1);
+                draw_sprite_ext(scr_getbuttonsprite(!global.flag[25] ? global.input_g[4] : global.input_g[5], false), 0, (base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 1.6) + 87, base_y + (current_line * (line_height + between_row_gap)) + 2, 1, 1, 0, c_white, 1);
+                draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 1.6), base_y + (current_line * (line_height + between_row_gap)), "Jump       / Atk.      ");
+
+            }
+            else
+            {
+                draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 1.6), base_y + (current_line * (line_height + between_row_gap)), !global.flag[25] ? stringsetsub("Jump ~1 / Atk. ~2", scr_get_input_name(5), scr_get_input_name(4)) : stringsetsub("Jump ~1 / Atk. ~2", scr_get_input_name(4), scr_get_input_name(5)));
+            }
         }
         current_line = 0;
         current_col = 1;
