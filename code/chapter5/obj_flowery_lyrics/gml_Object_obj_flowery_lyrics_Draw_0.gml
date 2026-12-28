@@ -32,13 +32,9 @@ if (lyric_count <= 1)
     }
     else if (songname == "ch3_karaoke_full.ogg" || songname == "ch3_karaoke_no_guitar.ogg")
     {
-        if (lyrics_index == 999999999 || lyrics_index == 999999999)
+        if (lyrics_index == 23)
         {
-            var _glowstart = 999999999;
-
-            if (lyrics_index == 999999999)
-                _glowstart = 999999999;
-
+            var _glowstart = 132.5;
             _extra_pow = clamp01(trackpos - _glowstart);
             _textcol = merge_color(c_green, c_white, _extra_pow);
         }
@@ -60,7 +56,7 @@ if (lyric_count <= 1)
     }
     else if (songname == "ch3_karaoke_full.ogg" || songname == "ch3_karaoke_no_guitar.ogg")
     {
-        if (trackpos >= 99999 || (trackpos >= 999999 && trackpos < 99999))
+        if (trackpos >= 90 && trackpos < 140)
             strength = scr_movetowards(strength, 1, 0.015);
         else if (strength > 0)
             strength = 0;
