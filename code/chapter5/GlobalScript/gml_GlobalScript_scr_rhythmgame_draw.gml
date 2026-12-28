@@ -3,7 +3,7 @@
 /// AFTER
         _trackname[9] = stringsetloc("4rd Sanctuary", "scr_rhythmgame_draw_slash_scr_rhythmgame_draw_gml_593_0");
 /// CODE
-        _trackname[10] = stringset("pink");
+        _trackname[10] = stringset("carol_appeared");
         _trackname[11] = stringset("flashback_excerpt");
         _trackname[12] = stringset("dontforget");
         _trackname[13] = stringset("ignore");
@@ -43,5 +43,4 @@
         _trackname[47] = stringset("inukuma_wip");
         _trackname[48] = stringset("jitterbug");
         _trackname[49] = stringset("jitterbug_muffled");
-        _trackname[50] = stringset("carol_appeared");
 /// END

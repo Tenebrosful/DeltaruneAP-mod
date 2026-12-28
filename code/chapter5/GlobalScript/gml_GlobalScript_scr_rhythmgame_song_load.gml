@@ -6,13 +6,13 @@
 /// CODE
     else if (arg0 == 16)
     {
-        track1_id = "pink.ogg";
-        track2_id = "pink.ogg";
-        scr_debug_print("Loading pink.ogg");
-        bpm = 180;
+        track1_id = "carol_appeared.ogg";
+        track2_id = "carol_appeared.ogg";
+        scr_debug_print("Loading carol_appeared.ogg");
+        bpm = 100;
         notespeed = 120;
         oneAtATime = true;
-        track_length = 184.666;
+        track_length = 41.6;
         notespeed = 180;
         signature = 4;
         trackstart = scr_round_to_beat(-(405 / bpm), bpm);
@@ -524,19 +524,6 @@
         signature = 4;
         trackstart = scr_round_to_beat(-(405 / bpm), bpm);
     }
-    else if (arg0 == 56)
-    {
-        track1_id = "carol_appeared.ogg";
-        track2_id = "carol_appeared.ogg";
-        scr_debug_print("Loading carol_appeared.ogg");
-        bpm = 100;
-        notespeed = 120;
-        oneAtATime = true;
-        track_length = 41.6;
-        notespeed = 180;
-        signature = 4;
-        trackstart = scr_round_to_beat(-(405 / bpm), bpm);
-    }
 /// END
 
 /// AFTER
@@ -547,7 +534,7 @@
     {
         song_id = 16;
         chapter = 4;
-        bpm = 180;
+        bpm = 100;
         local_preview = snd_songpreview_4rd;
     }
     if (arg0 == 11)
@@ -821,13 +808,6 @@
         song_id = 55;
         chapter = 4;
         bpm = 86;
-        local_preview = snd_songpreview_4rd;
-    }
-    if (arg0 == 50)
-    {
-        song_id = 56;
-        chapter = 4;
-        bpm = 100;
         local_preview = snd_songpreview_4rd;
     }
 /// END

@@ -1,5 +1,23 @@
 /// PATCH
 
+/// PREPEND
+function gml_std_string_split(str, del)
+{
+    var _list = [];
+    var _pos = string_pos(del, str);
+    var _len = string_length(del);
+    
+    while (_pos > 0)
+    {
+        array_push(_list, string_copy(str, 1, _pos - 1));
+        str = string_delete(str, 1, _pos + _len - 1);
+        _pos = string_pos(del, str);
+    }
+    array_push(_list, str);
+    return _list;
+}
+/// END
+
 /// REPLACE
     var __savestring = "music_timing";
     
@@ -89,52 +107,4 @@
         __savestring += "_vocals";
 /// CODE
     var __savestring = "music_timing_" + string(arg0);
-/// END
-
-/// REPLACE
-function scr_rhythmgame_editor_load(arg0 = "music_timing.txt", arg1 = true)
-{
-    file = file_text_open_read(arg0);
-    
-    while (!file_text_eof(file))
-    {
-        var line = file_text_read_string(file);
-        var l_arg = gml_std_string_split(line, ",");
-/// CODE
-function scr_rhythmgame_editor_load(arg0 = "music_timing.txt", arg1 = true)
-{
-    file = file_text_open_read(arg0);
-    
-    while (!file_text_eof(file))
-    {
-        var line = file_text_read_string(file);
-        var l_arg = string_split(line, ",");
-/// END
-
-/// REPLACE
-function scr_rhythmgame_editor_load_track_directory(arg0 = "rhythm_chart_list", arg1 = true)
-{
-    file = file_text_open_read(arg0);
-    
-    while (!file_text_eof(file))
-    {
-        var line = file_text_read_string(file);
-        var l_arg = gml_std_string_split(line, ",");
-/// CODE
-function scr_rhythmgame_editor_load_track_directory(arg0 = "rhythm_chart_list", arg1 = true)
-{
-    file = file_text_open_read(arg0);
-    
-    while (!file_text_eof(file))
-    {
-        var line = file_text_read_string(file);
-        var l_arg = string_split(line, ",");
-/// END
-
-/// REPLACE
-        var l_arg = gml_std_string_split(line, ",");
-        var _char = string_char_at(line, 1);
-/// CODE
-        var l_arg = string_split(line, ",");
-        var _char = string_char_at(line, 1);
 /// END
