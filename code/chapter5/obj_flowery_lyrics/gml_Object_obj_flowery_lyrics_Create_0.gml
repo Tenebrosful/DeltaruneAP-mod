@@ -143,21 +143,21 @@ load_song_data = function()
             break;
         
         case "dontforget.ogg":
-            lyric_add(2, stringset("When the"));
-            lyric_add(3.6, stringset("light is run-ning low"));
-            lyric_add(6, stringset("And the sha-dows start to grow"));
-            lyric_add(9.27, stringset("And the pla-ces that you know"));
-            lyric_add(12.2, stringset("Seem like fan-ta-sy"));
-            lyric_add(16, "");
-            lyric_add(17.53, stringset("There's a"));
-            lyric_add(19.1, stringset("Light in-side your soul"));
-            lyric_add(21.5, stringset("That's still shi-ning in the cold"));
-            lyric_add(24.5, stringset("With the truth"));
-            lyric_add(26.6, stringset("The pro-mise in our hearts"));
-            lyric_add(33.67, "");
-            lyric_add(34.43, stringset("Don't for-get"));
-            lyric_add(36.2, stringset("I'm with you in the dark"));
-            lyric_add(43.33, "");
+            lyric_add(1.92, stringset("When the"));
+            lyric_add(3.56, stringset("light is run-ning low"));
+            lyric_add(5.87, stringset("And the sha-dows start to grow"));
+            lyric_add(9.04, stringset("And the pla-ces that you know"));
+            lyric_add(12.02, stringset("Seem like fan-ta-sy"));
+            lyric_add(15.96, "");
+            lyric_add(17.50, stringset("There's a"));
+            lyric_add(19.23, stringset("Light in-side your soul"));
+            lyric_add(21.44, stringset("That's still shi-ning in the cold"));
+            lyric_add(24.52, stringset("With the truth"));
+            lyric_add(26.63, stringset("The pro-mise in our hearts"));
+            lyric_add(33.65, "");
+            lyric_add(34.42, stringset("Don't for-get"));
+            lyric_add(36.25, stringset("I'm with you in the dark"));
+            lyric_add(43.37, "");
             break;
         
         default:

@@ -27,24 +27,24 @@ switch (songname)
         break;
     
     case "Flowerman_Arrangement.ogg":
-        ftime = [22, 142];
-        fend = [73, 192.01];
+        ftime = [23.62, 143.62];
+        fend = [72.38, 192.01];
         break;
     
     case "ch3_karaoke_full.ogg":
     case "ch3_karaoke_no_guitar.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [15.91, 99.91, 149.48];
+        fend = [37.57, 133.83, 171.13];
         break;
 
     case "tenna_battle.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [18.65, 86.76];
+        fend = [75.41, 162.97];
         break;
     
     case "dontforget.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [0];
+        fend = [51.42];
         break;
     
     case "THE_HOLY.ogg":
@@ -160,8 +160,8 @@ switch (songname)
     
     case "4rd_sanctuary.ogg":
     case "4rd_sanctuary_noguit.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [29.25, 40.50];
+        fend = [33.15, 61.65];
         break;
     
     case "catti_confession.ogg":
@@ -231,8 +231,8 @@ switch (songname)
     
     case "rhythm_3rd_sanctuary_guit.ogg":
     case "rhythm_3rd_sanctuary_noguit.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [28.24, 96.18];
+        fend = [73.24, 129.53];
         break;
 }
 

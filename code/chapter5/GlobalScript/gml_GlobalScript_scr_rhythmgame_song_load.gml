@@ -35,7 +35,7 @@
         track1_id = "dontforget.ogg";
         track2_id = "dontforget.ogg";
         scr_debug_print("Loading dontforget.ogg");
-        bpm = 78;
+        bpm = 156;
         notespeed = 120;
         oneAtATime = true;
         track_length = 51.424;
