@@ -195,3 +195,10 @@ if (!variable_global_exists("init_vol_and_border"))
 /// CODE
     volume *= global.sfx_vol;
 /// END
+
+/// AFTER
+    var delay = round(audio_sound_length(sound_file) * room_speed);
+/// CODE
+    if (_target_chapter == 2)
+        delay += 15;
+/// END
