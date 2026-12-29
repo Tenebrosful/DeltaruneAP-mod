@@ -110,10 +110,10 @@ switch (songname)
         if (timer == 1)
         {
             randomise();
-            random = irandom(3);
+            random = irandom(4);
         }
         
-        if (random == 3)
+        if (random == 4)
         {
             if (timer == 478)
                 lyric = stringset("WHEN THE HAPPY HEART IS SMILING");

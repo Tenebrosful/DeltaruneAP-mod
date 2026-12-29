@@ -57,7 +57,7 @@ if (lyric_count <= 1)
     else if (songname == "ch3_karaoke_full.ogg" || songname == "ch3_karaoke_no_guitar.ogg")
     {
         if (trackpos >= 90 && trackpos < 140)
-            strength = scr_movetowards(strength, 1, 0.015);
+            strength = scr_movetowards(strength, 1, 0.05);
         else if (strength > 0)
             strength = 0;
     }
