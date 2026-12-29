@@ -127,7 +127,7 @@ function AP_load()
     AP_sync_item_from_server();
 }
 
-function AP_load_config();
+function AP_load_config()
 {
     ini_open("true_config.ini");
     global.flag[17] = ini_read_real("AUDIO", "MASTER_VOLUME", 0.6);
@@ -141,6 +141,24 @@ function AP_load_config();
     global.flag[11] = ini_read_real("CONTROL", "AUTO_RUN", false);
     global.flag[8] = ini_read_real("VISUAL", "SIMPLIFY_VFX", false);
     global.flag[12] = ini_read_real("VISUAL", "DISABLE_SHAKES", false);
+    var _readval = 0;
+    for (var i = 0; i < 10; i += 1)
+    {
+        _readval = ini_read_real("KEYBOARD_CONTROLS", string(i), -1);
+        
+        if (_readval != -1)
+            global.input_k[i] = _readval;
+    }
+    for (var i = 0; i < 10; i += 1)
+    {
+        _readval = ini_read_real("GAMEPAD_CONTROLS", string(i), -1);
+        
+        if (_readval != -1)
+            global.input_g[i] = _readval;
+    }
+    global.screen_border_id = ini_read_string("BORDER", "TYPE", "Dynamic");
+    var _disable_border = global.screen_border_id == "None" || global.screen_border_id == "なし";
+    scr_enable_screen_border(!_disable_border);
     ini_close();
     audio_group_set_gain(audio_sfx, global.flag[15], 0);
     audio_set_master_gain(0, global.flag[17]);
