@@ -12,11 +12,8 @@ if (!trap)
     image_yscale = 2;
     x = room_width / 2;
     y = room_height / 2;
-    var pitch = 0.9 + random(0.1);
-    SONG_THAT_EMERGES_FROM_A_DOG[0] = snd_init("dogcheck.ogg", false);
-    SONG_THAT_EMERGES_FROM_A_DOG[1] = mus_loop_ext(SONG_THAT_EMERGES_FROM_A_DOG[0], 0, pitch);
-    SONG_THAT_EMERGES_FROM_A_DOG_2[0] = snd_init("dogcheck.ogg");
-    SONG_THAT_EMERGES_FROM_A_DOG_2[1] = mus_loop_ext(SONG_THAT_EMERGES_FROM_A_DOG_2[0], 1, pitch);
+    SONG_THAT_EMERGES_FROM_A_SLEEPING_DOG = snd_init("dogcheck.ogg");
+    mus_loop_ext(SONG_THAT_EMERGES_FROM_A_SLEEPING_DOG, 1, 0.9 + random(0.1));
     window_set_caption(scr_84_get_lang_string("PROCESS_DOG_slash_Create_0_gml_12_0"));
 }
 
@@ -35,5 +32,6 @@ the_dog_is_asleep = function()
     if ((global.AP_ost_shuffle || audio_sound_length(SONG_THAT_EMERGES_FROM_A_DOG[0]) > 30) && variable_global_exists("dogcheck_mus_pos"))
         audio_sound_set_track_position(SONG_THAT_EMERGES_FROM_A_DOG_2[1], global.dogcheck_mus_pos);
     
+    window_set_caption(scr_84_get_lang_string("PROCESS_DOG_slash_Create_0_gml_12_0"));
     con = 0;
 };

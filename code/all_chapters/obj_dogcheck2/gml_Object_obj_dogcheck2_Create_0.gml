@@ -3,22 +3,22 @@ if (!trap)
 {
     snd_free_all();
 #if CHAPTER_2
-    SONG_THAT_EMERGES_FROM_A_DOG[0] = snd_init("alarm_titlescreen.ogg", false);
+    global.currentsong[0] = snd_init("alarm_titlescreen.ogg", false);
 #elsif CHAPTER_3
-    SONG_THAT_EMERGES_FROM_A_DOG[0] = snd_init("ch3_board3.ogg", false);
+    global.currentsong[0] = snd_init("ch3_board3.ogg");
 #elsif CHAPTER_4
-    SONG_THAT_EMERGES_FROM_A_DOG[0] = snd_init("annoying_prophecy.ogg", false);
+    global.currentsong[0] = snd_init("annoying_prophecy.ogg");
 #endif
-    SONG_THAT_EMERGES_FROM_A_DOG[1] = mus_loop(SONG_THAT_EMERGES_FROM_A_DOG[0]);
-    mus_volume(SONG_THAT_EMERGES_FROM_A_DOG[1], 0, 0);
+    global.currentsong[1] = mus_loop(global.currentsong[0]);
 #if CHAPTER_2
-    SONG_THAT_EMERGES_FROM_A_DOG_2[0] = snd_init("alarm_titlescreen.ogg");
-#elsif CHAPTER_3
-    SONG_THAT_EMERGES_FROM_A_DOG_2[0] = snd_init("ch3_board3.ogg");
-#elsif CHAPTER_4
-    SONG_THAT_EMERGES_FROM_A_DOG_2[0] = snd_init("annoying_prophecy.ogg");
+    
+    if (global.AP_ost_shuffle)
+    {
+        mus_volume(global.currentsong[1], 0, 0);
+        global.AP_music[0] = snd_init("alarm_titlescreen.ogg");
+        global.AP_music[1] = mus_loop(global.AP_music[0]);
+    }
 #endif
-    SONG_THAT_EMERGES_FROM_A_DOG_2[1] = mus_loop(SONG_THAT_EMERGES_FROM_A_DOG_2[0]);
 }
 
 #if CHAPTER_2

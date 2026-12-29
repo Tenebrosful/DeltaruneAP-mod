@@ -10,6 +10,9 @@ if (trap)
     if (con < 0)
         exit;
     
+    if (con == 12)
+        scr_windowcaption("DELTARUNE");
+    
     event_inherited();
 }
 else
