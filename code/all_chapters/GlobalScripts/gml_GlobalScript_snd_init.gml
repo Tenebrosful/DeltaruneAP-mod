@@ -27,6 +27,10 @@ function snd_init(arg0, arg1 = true)
                     if (variable_struct_exists(global.AP_ost_mapping, arg0))
                         _new_song = variable_struct_get(global.AP_ost_mapping, arg0);
                 }
+                else
+                {
+                    _new_song = arg0;
+                }
                 
                 global.AP_debug_last_shuffled_ost_result = _new_song;
                 arg1 = false;
