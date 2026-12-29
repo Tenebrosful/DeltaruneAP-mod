@@ -47,22 +47,16 @@
         if (difficulty > 0)
             global.turntimer += 80;
         
-        with (obj_pink_curtains)
-        {
-            if v_ex("debug_turntimer")
-                global.turntimer = 999999;
-        }
+        if (variable_global_exists("debug_turntimer"))
+            global.turntimer = 9999999;
     }
     
     if (difficulty == 0)
     {
         var turn_timer_val = 408;
-
-        with (obj_pink_curtains)
-        {
-            if v_ex("debug_turntimer")
-                other.turn_timer_val = 999999;
-        }
+        
+        if (variable_global_exists("debug_turntimer"))
+            turn_timer_val = 9999982;
 
         if (global.turntimer == turn_timer_val)
         {
@@ -75,11 +69,8 @@
     {
         var turn_timer_val = 488;
 
-        with (obj_pink_curtains)
-        {
-            if v_ex("debug_turntimer")
-                other.turn_timer_val = 999999;
-        }
+        if (variable_global_exists("debug_turntimer"))
+            turn_timer_val = 9999982;
 
         if (global.turntimer == turn_timer_val)
         {
