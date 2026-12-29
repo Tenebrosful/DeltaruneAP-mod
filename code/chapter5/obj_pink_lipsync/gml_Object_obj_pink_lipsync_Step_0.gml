@@ -50,7 +50,7 @@ else if (trackpos < last_trackpos && safety_timer == 0)
 while (noteindex < maxnote && !singing && trackpos > noteend[noteindex])
     noteindex++;
 
-while (findex < fcount && trackpos > fend[findex])
+while ((findex + 1) < fcount && trackpos > fend[findex])
     findex++;
 
 if (fcount > 0)
@@ -65,9 +65,6 @@ if (fcount > 0)
         lipsync = true;
         singing = false;
     }
-
-    if (trackpos > fend[findex])
-        findex++;
 }
 else
 {
