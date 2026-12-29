@@ -9,7 +9,7 @@
         track1_id = "carol_appeared.ogg";
         track2_id = "carol_appeared.ogg";
         scr_debug_print("Loading carol_appeared.ogg");
-        bpm = 100;
+        bpm = 200;
         notespeed = 120;
         oneAtATime = true;
         track_length = 41.6;
@@ -61,7 +61,7 @@
         track1_id = "THE_HOLY.ogg";
         track2_id = "THE_HOLY.ogg";
         scr_debug_print("Loading THE_HOLY.ogg");
-        bpm = 70;
+        bpm = 140;
         notespeed = 120;
         oneAtATime = true;
         track_length = 48;
@@ -178,7 +178,7 @@
         track1_id = "ch2_credits.ogg";
         track2_id = "ch2_credits.ogg";
         scr_debug_print("Loading ch2_credits.ogg");
-        bpm = 71.5;
+        bpm = 143;
         notespeed = 120;
         oneAtATime = true;
         track_length = 61.128;
@@ -204,7 +204,7 @@
         track1_id = "church_hymn.ogg";
         track2_id = "church_hymn.ogg";
         scr_debug_print("Loading church_hymn.ogg");
-        bpm = 67.5;
+        bpm = 135;
         notespeed = 120;
         oneAtATime = true;
         track_length = 33.778;
