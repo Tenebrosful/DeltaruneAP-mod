@@ -147,6 +147,13 @@ function AP_receive_trap(item_id)
           trap: true
         });
       }
+      else if (global.chapter == 2)
+      {
+        dog = instance_create_depth(0, 0, -1000, choose(PROCESS_DOG, obj_dogcheck2),
+        {
+          trap: true
+        });
+      }
       else if (global.chapter == 5)
       {
         dog = instance_create_depth(0, 0, -1000, obj_dogcheck_ch5,
