@@ -173,6 +173,9 @@ function AP_game_start()
           obj_archipelago_client.AP_connect();
   }
 
+  global.AP_debug_last_shuffled_ost = undefined;
+  global.AP_debug_last_shuffled_ost_result = undefined;
+  global.AP_debug_last_shuffled_ost_from_file = undefined;
   global.AP_item_got_in_current_chapter = [];
   global.customflags = [];
   global.AP_items_waiting_to_receive = undefined;

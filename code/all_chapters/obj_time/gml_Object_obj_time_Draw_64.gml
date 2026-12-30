@@ -28,14 +28,19 @@ if (scr_debug() && room != room_rhythmgame_editor)
         draw_text(5, 45, "Received items: " + string(global.AP_item_got_in_current_chapter));
 
     draw_text(5, 55, "Current Route: " + AP_resolve_route_name(global.AP_current_route));
-    draw_text(5, 65, "global.currentsong Track Pos: " + (snd_is_playing(global.currentsong[1]) ? string(audio_sound_get_track_position(global.currentsong[1])) : "Not Playing"));
-    draw_text(5, 75, "global.AP_music Track Pos: " + (snd_is_playing(global.AP_music[1]) ? string(audio_sound_get_track_position(global.AP_music[1])) : "Not Playing"));
-    draw_text(5, 85, "global.batmusic Track Pos: " + (snd_is_playing(global.batmusic[1]) ? string(audio_sound_get_track_position(global.batmusic[1])) : "Not Playing"));
+    draw_text(5, 65, "global.currentsong Track Pos: " + (snd_is_playing(global.currentsong[1]) ? string_format(audio_sound_get_track_position(global.currentsong[1]), string_length(floor(audio_sound_get_track_position(global.currentsong[1]))), 2) : "Not Playing"));
+    draw_text(5, 75, "global.AP_music Track Pos: " + (snd_is_playing(global.AP_music[1]) ? string_format(audio_sound_get_track_position(global.AP_music[1]), string_length(floor(audio_sound_get_track_position(global.AP_music[1]))), 2) : "Not Playing"));
+    draw_text(5, 85, "global.batmusic Track Pos: " + (snd_is_playing(global.batmusic[1]) ? string_format(audio_sound_get_track_position(global.batmusic[1]), string_length(floor(audio_sound_get_track_position(global.batmusic[1]))), 2) : "Not Playing"));
 
-    if (variable_global_exists("AP_debug_last_shuffled_ost"))
-        draw_text(5, 95, "OST Shuffle: " + global.AP_debug_last_shuffled_ost + " -> " + global.AP_debug_last_shuffled_ost_result);
-
-    // draw_text(5, 105, "AP_music_playing: " + (global.AP_music_playing ? "true" : "false"));
+    if (!is_undefined(global.AP_debug_last_shuffled_ost) && !is_undefined(global.AP_debug_last_shuffled_ost_result))
+    {
+        var _from_debug_file = "";
+        
+        if (!is_undefined(global.AP_debug_last_shuffled_ost_from_file))
+            _from_debug_file = global.AP_debug_last_shuffled_ost_from_file + " -> ";
+        
+        draw_text(5, 95, "OST Shuffle: " + global.AP_debug_last_shuffled_ost + " -> " + _from_debug_file + global.AP_debug_last_shuffled_ost_result);
+    }
 }
 
 display_set_gui_size(640, 480);
@@ -118,6 +123,7 @@ if (!global.AP_sync)
 
         draw_text(ww - 10, 20, text);
     }
+    draw_set_color(c_white);
     draw_set_halign(fa_left);
 
     if (!global.AP_sync_output_done)
