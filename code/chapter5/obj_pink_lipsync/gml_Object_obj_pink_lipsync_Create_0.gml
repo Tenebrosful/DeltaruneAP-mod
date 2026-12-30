@@ -42,6 +42,18 @@ switch (songname)
         fend = [75.41, 162.97];
         break;
     
+    case "4rd_sanctuary.ogg":
+    case "4rd_sanctuary_noguit.ogg":
+        ftime = [29.25, 40.50];
+        fend = [33.15, 61.65];
+        break;
+    
+    case "rhythm_3rd_sanctuary_guit.ogg":
+    case "rhythm_3rd_sanctuary_noguit.ogg":
+        ftime = [28.24, 96.18];
+        fend = [73.24, 129.53];
+        break;
+    
     case "dontforget.ogg":
         ftime = [0];
         fend = [51.42];
@@ -158,12 +170,6 @@ switch (songname)
         fend = [];
         break;
     
-    case "4rd_sanctuary.ogg":
-    case "4rd_sanctuary_noguit.ogg":
-        ftime = [29.25, 40.50];
-        fend = [33.15, 61.65];
-        break;
-    
     case "catti_confession.ogg":
         ftime = [];
         fend = [];
@@ -227,12 +233,6 @@ switch (songname)
     case "jitterbug_muffled.ogg":
         ftime = [];
         fend = [];
-        break;
-    
-    case "rhythm_3rd_sanctuary_guit.ogg":
-    case "rhythm_3rd_sanctuary_noguit.ogg":
-        ftime = [28.24, 96.18];
-        fend = [73.24, 129.53];
         break;
 }
 

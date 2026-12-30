@@ -56,12 +56,11 @@ load_song_data = function()
         song_length = audio_sound_length(global.AP_music[0]);
     }
     
-    AP_load_song(songname);
-    lyric_add(0, "");
-    
     switch (songname)
     {
         case "Flowerman_Arrangement.ogg":
+            AP_load_song(songname);
+            lyric_add(0, "");
             lyric_add(23.98, stringsetloc("Ten feet twen-ty the Flow-er Man", "obj_flowery_lyrics_slash_Create_0_gml_53_0"));
             lyric_add(27.36, stringsetloc("Is wai-ting for the touch of his hand", "obj_flowery_lyrics_slash_Create_0_gml_54_0"));
             lyric_add(30.73, stringsetloc("Straight-en-ing pe-tals out with-out a plan", "obj_flowery_lyrics_slash_Create_0_gml_55_0"));
@@ -107,6 +106,8 @@ load_song_data = function()
         case "ch3_karaoke_no_guitar.ogg":
             randomise();
             var random = irandom(4);
+            AP_load_song(songname);
+            lyric_add(0, "");
             lyric_add(15.92, random == 4 ? stringset("WHEN THE HAP-PY HEART IS SMIL-ING") : stringset("WHEN THE DE-MON HEART IS CRY-ING"));
             lyric_add(18.26, random == 4 ? stringset("AND THE SUN IS SHIN-ING BRIGHT") : stringset("AND THE BLOOD IS GUSH-ING BRIGHT"));
             lyric_add(20.87, random == 4 ? stringset("RAISE UP YOUR HAT FOR A FU-NNY SIGHT") : stringset("RAISE UP YOUR BAT FOR THE BUR-NING FIGHT"));
@@ -143,6 +144,8 @@ load_song_data = function()
             break;
         
         case "dontforget.ogg":
+            AP_load_song(songname);
+            lyric_add(0, "");
             lyric_add(1.92, stringset("When the"));
             lyric_add(3.56, stringset("light is run-ning low"));
             lyric_add(5.87, stringset("And the sha-dows start to grow"));
