@@ -3,14 +3,13 @@
 if (global.savedata_async_id >= 0)
     exit;
 
-if (global.is_console)
-{
-    if (!variable_global_exists("init_prefetch"))
-    {
-        global.init_prefetch = true;
-        scr_prefetch_textures();
-    }
-}
+if (!textures_loaded)
+    textures_loaded = loadtex.loaded;
+
+if (textures_loaded)
+    show_debug_message_concat("TEXTURES LOADED");
+else
+    exit;
 
 if (audio_group_is_loaded(audio_sfx))
 {

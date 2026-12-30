@@ -21,14 +21,16 @@ global.damagefontgold = font_add_sprite_ext(spr_numbersfontbig_gold, "0123456789
 /// END
 #endif
 
-#if CHAPTER_2
+#if CHAPTER_1 || CHAPTER_2
 /// REPLACE
     scr_prefetch_textures();
     scr_load_audio();
 /// CODE
     scr_load_audio();
 /// END
+#endif
 
+#if CHAPTER_2
 /// REPLACE
 global.screen_border_id = "";
 /// CODE
@@ -36,7 +38,13 @@ global.screen_border_id = stringset("Dynamic");
 /// END
 #endif
 
-#if !CHAPTER_1
+#if CHAPTER_1
+/// APPEND
+loadtex = -4;
+loadtex = instance_create(0, 0, obj_prefetchtex);
+textures_loaded = false;
+/// END
+#else
 /// REPLACE
 if (global.is_console)
     loadtex = instance_create(0, 0, obj_prefetchtex);
