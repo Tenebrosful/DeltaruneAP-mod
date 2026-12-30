@@ -21,6 +21,7 @@
 #load "room_dw_church_pianopiece_rightprophecy.csx"
 #load "room_dw_church_shadowgerson.csx"
 #load "room_dw_church_stairspreview.csx"
+#load "room_dw_churchb_prophecyencounter.csx"
 #load "room_dw_churchb_rotatingtower.csx"
 #load "room_dw_churchc_finalclimb.csx"
 #load "room_dw_churchc_savepoint.csx"
@@ -50,6 +51,7 @@ void Load_chapter4_rooms(string scriptPath)
   Load_room_dw_church_pianopiece_rightprophecy();
   Load_room_dw_church_shadowgerson();
   Load_room_dw_church_stairspreview();
+  Load_room_dw_churchb_prophecyencounter();
   Load_room_dw_churchb_rotatingtower();
   Load_room_dw_churchc_finalclimb();
   Load_room_dw_churchc_savepoint();
