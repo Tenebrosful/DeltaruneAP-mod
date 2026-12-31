@@ -47,34 +47,36 @@
         if (difficulty > 0)
             global.turntimer += 80;
         
-        if (variable_global_exists("debug_turntimer"))
+        if (!variable_global_exists("debug_turntimer"))
+            global.debug_turntimer = false;
+        
+        if (global.debug_turntimer)
+        {
             global.turntimer = 9999999;
+            
+            with (obj_pink_curtains)
+                ammo = 0;
+        }
     }
     
     if (difficulty == 0)
     {
-        var turn_timer_val = 408;
-        
-        if (variable_global_exists("debug_turntimer"))
-            turn_timer_val = 9999982;
+        var turn_timer_val = global.debug_turntimer ? 9999982 : 408;
 
         if (global.turntimer == turn_timer_val)
         {
-            if (!instance_exists(obj_moveheart))
+            if (!instance_exists(obj_moveheart) && !instance_exists(obj_heart))
                 scr_moveheart();
         }
     }
     
     if (difficulty > 0)
     {
-        var turn_timer_val = 488;
-
-        if (variable_global_exists("debug_turntimer"))
-            turn_timer_val = 9999982;
+        var turn_timer_val = global.debug_turntimer ? 9999982 : 488;
 
         if (global.turntimer == turn_timer_val)
         {
-            if (!instance_exists(obj_moveheart))
+            if (!instance_exists(obj_moveheart) && !instance_exists(obj_heart))
                 scr_moveheart();
         }
     }
