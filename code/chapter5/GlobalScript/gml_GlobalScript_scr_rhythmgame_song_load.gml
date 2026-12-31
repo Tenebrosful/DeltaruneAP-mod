@@ -113,7 +113,7 @@
         track1_id = "spamton_battle.ogg";
         track2_id = "spamton_battle.ogg";
         scr_debug_print("Loading spamton_battle.ogg");
-        bpm = 132;
+        bpm = 264;
         notespeed = 120;
         oneAtATime = true;
         track_length = 65.455;
