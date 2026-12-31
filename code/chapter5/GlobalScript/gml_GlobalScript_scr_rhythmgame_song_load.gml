@@ -100,7 +100,7 @@
         track1_id = "spamton_meeting.ogg";
         track2_id = "spamton_meeting.ogg";
         scr_debug_print("Loading spamton_meeting.ogg");
-        bpm = 95;
+        bpm = 190;
         notespeed = 120;
         oneAtATime = true;
         track_length = 40.421;
