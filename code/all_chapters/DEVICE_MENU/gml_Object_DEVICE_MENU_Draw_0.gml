@@ -69,6 +69,21 @@ if (global.AP_route_from_settings == global.AP_ENUM_CHOSEN_ROUTE.BOTH_ROUTES && 
         if (MENU_NO == 10)
             draw_set_color(c_white);
 /// END
+
+/// AFTER
+            draw_text_shadow(BOX_X1 + 180, BOX_Y1 + 5, NOWTIME);
+            draw_set_halign(fa_left);
+/// CODE
+            var NOWROUTE = ROUTE[i];
+            
+            if (NOWROUTE == global.AP_ENUM_CHOSEN_ROUTE.SIDE_B)
+            {
+                var current_color = draw_get_color();
+                draw_set_color(c_red);
+                draw_text_shadow(BOX_X1 + 185, BOX_Y1 + 5, "B");
+                draw_set_color(current_color);
+            }
+/// END
 #endif
 
 #if CHAPTER_2
