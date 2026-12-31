@@ -234,6 +234,9 @@ switch (songname)
         ftime = [];
         fend = [];
         break;
+    
+    default:
+        break;
 }
 
 findex = 0;

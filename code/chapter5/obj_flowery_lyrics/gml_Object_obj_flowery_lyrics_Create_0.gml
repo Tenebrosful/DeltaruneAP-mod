@@ -164,9 +164,6 @@ load_song_data = function()
             break;
         
         default:
-            notetime = [];
-            noteend = [];
-            maxnote = 0;
             break;
     }
     
