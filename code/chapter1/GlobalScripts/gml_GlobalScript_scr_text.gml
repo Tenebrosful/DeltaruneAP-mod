@@ -1833,7 +1833,7 @@ function scr_text(arg0)
         
         case 305:
             global.choicemsg[0] = stringsetloc(" #Yes", "scr_text_slash_scr_text_gml_1750_0");
-            global.choicemsg[1] = stringsetloc(" #No", "scr_text_slash_scr_text_gml_1751_0");
+            global.choicemsg[1] = stringsetloc(" Meh,#not really#bro", "scr_text_slash_scr_text_gml_1751_0");
             global.choicemsg[2] = stringsetloc(" ", "scr_text_slash_scr_text_gml_1754_0_b");
             global.choicemsg[3] = stringsetloc(" ", "scr_text_slash_scr_text_gml_1755_0_b");
             global.msg[0] = stringsetloc("\\E6* ... thanks for helping her^1, Kris^1. She appreciates it./", "scr_text_slash_scr_text_gml_1754_0");

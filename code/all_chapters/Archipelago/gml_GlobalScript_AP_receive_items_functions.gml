@@ -84,7 +84,7 @@ function AP_should_skip_item_reception(item_id)
 function AP_is_trap_item(item_id)
 {
   // S.POISON, BROMIDE
-  var trap_ids = [32, 10024, 10033, 11111]
+  var trap_ids = [32, 10024, 10033, 11111, 120000]
 
   for (var i = 0; i < array_length(trap_ids); i++)
   {
@@ -135,6 +135,19 @@ function AP_receive_trap(item_id)
         trap: true
       });
       bromide.queue(item_id - global.AP_item_offset.keyitem);
+      break;
+    
+    case 120000:
+      for (i = 0; i < 3; i++)
+      {
+          if (global.char[i] != 0 && global.hp[global.char[i]] > 0)
+          {
+              var character = global.char[i];
+              global.hp[character] = ceil(global.hp[character] * 0.25);
+          }
+      }
+
+      snd_play(snd_hurt1);
       break;
     
     case 11111:
