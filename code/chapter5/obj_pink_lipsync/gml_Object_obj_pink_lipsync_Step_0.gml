@@ -68,8 +68,16 @@ if (fcount > 0)
 }
 else
 {
-    lipsync = false;
-    singing = true;
+    if (always_lipsync && !lipsync)
+    {
+        lipsync = true;
+        singing = false;
+    }
+    else if (!always_lipsync && lipsync)
+    {
+        lipsync = false;
+        singing = true;
+    }
 }
 /// END
 

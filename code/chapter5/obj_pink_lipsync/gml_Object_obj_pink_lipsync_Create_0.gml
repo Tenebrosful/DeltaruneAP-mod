@@ -10,6 +10,7 @@ maxnote = 0;
 bpm = 180;
 ftime = [];
 fend = [];
+always_lipsync = false;
 
 if (global.AP_ost_shuffle)
 {
@@ -54,11 +55,6 @@ switch (songname)
         fend = [73.24, 129.53];
         break;
     
-    case "dontforget.ogg":
-        ftime = [0];
-        fend = [51.42];
-        break;
-    
     case "THE_HOLY.ogg":
         ftime = [];
         fend = [];
@@ -89,11 +85,6 @@ switch (songname)
         fend = [];
         break;
     
-    case "acid_tunnel.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "rouxls_battle.ogg":
         ftime = [];
         fend = [];
@@ -110,11 +101,6 @@ switch (songname)
         break;
     
     case "knight.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
-    case "church_hymn.ogg":
         ftime = [];
         fend = [];
         break;
@@ -145,16 +131,6 @@ switch (songname)
         fend = [];
         break;
     
-    case "dark_place.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
-    case "the_dark_truth.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "titan_spawn.ogg":
         ftime = [];
         fend = [];
@@ -170,27 +146,7 @@ switch (songname)
         fend = [];
         break;
     
-    case "catti_confession.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
-    case "bratty_confession.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "flowery_iog_extended.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
-    case "flowery_iog.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
-    case "kikky_upgrade.ogg":
         ftime = [];
         fend = [];
         break;
@@ -200,39 +156,23 @@ switch (songname)
         fend = [];
         break;
     
+    case "dontforget.ogg":
+    case "acid_tunnel.ogg":
+    case "church_hymn.ogg":
+    case "dark_place.ogg":
+    case "the_dark_truth.ogg":
+    case "catti_confession.ogg":
+    case "bratty_confession.ogg":
+    case "flowery_iog.ogg":
+    case "kikky_upgrade.ogg":
     case "flashback_excerpt.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "ch5_weird_monologue_deep.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "ch5_weird_monologue.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "dogroom.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "inukuma_wip.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "jitterbug.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "jitterbug_muffled.ogg":
-        ftime = [];
-        fend = [];
+        always_lipsync = true;
         break;
     
     default:
