@@ -55,19 +55,14 @@ switch (songname)
         fend = [73.24, 129.53];
         break;
     
-    case "THE_HOLY.ogg":
-        ftime = [];
-        fend = [];
-        break;
-    
     case "cybercity.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [36.12, 49.14];
+        fend = [37.89, 75.79];
         break;
     
     case "cybercity_old.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [34.31, 46.69];
+        fend = [36, 72];
         break;
     
     case "spamton_meeting.ogg":
@@ -157,6 +152,7 @@ switch (songname)
         break;
     
     case "dontforget.ogg":
+    case "THE_HOLY.ogg":
     case "ch3_tvtime.ogg":
     case "ch3_tvtime_guitar.ogg":
     case "acid_tunnel.ogg":
