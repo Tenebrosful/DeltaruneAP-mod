@@ -719,6 +719,8 @@ function AP_handle_retreived_completed_chapters(completed_chapters)
 {
     is_all_chapters_completed = true;
 
+    global.AP_completed_chapters = completed_chapters;
+
     keys = variable_struct_get_names(completed_chapters)
 
     for (var i = 0; i < array_length(keys); i++)

@@ -19,7 +19,7 @@
 #endif
 
 /// APPEND
-if (global.AP_route_from_settings == global.AP_ENUM_CHOSEN_ROUTE.BOTH_ROUTES && (global.chapter == 2 || global.chapter == 5))
+if (global.AP_route_from_settings == global.AP_ENUM_CHOSEN_ROUTE.BOTH_ROUTES && (global.chapter == 5))
 {
     if (keyboard_check_pressed(ord("K")))
     {
