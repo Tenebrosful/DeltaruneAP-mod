@@ -66,18 +66,18 @@ switch (songname)
         break;
     
     case "spamton_meeting.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [18.95];
+        fend = [40.34];
         break;
     
     case "spamton_battle.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [28.18];
+        fend = [65.43];
         break;
     
     case "mansion.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [18];
+        fend = [20.40];
         break;
     
     case "rouxls_battle.ogg":
