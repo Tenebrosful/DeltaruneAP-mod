@@ -126,6 +126,7 @@ global.AP_item_offset =
     chapter_unlock: 90000,
     other_unlock: 100000, // Currently fun gang actions unlock
     flowery_dollar: 110000,
+    trap: 200000,
 };
 global.AP_other_games = ["<archipelago>", "DELTARUNE"]
 global.AP_progressive_area_unlocks = 0

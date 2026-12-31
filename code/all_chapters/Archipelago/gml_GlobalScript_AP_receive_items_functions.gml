@@ -8,7 +8,7 @@ function AP_handle_receive_item(item_id)
     array_push(global.AP_special_textboxes_waiting, item_id)
   }
 
-  if (AP_is_trap_item(item_id))
+  if (item_id >= global.AP_item_offset.trap)
   {
     if (!global.AP_is_first_sync)
     {
@@ -81,22 +81,6 @@ function AP_should_skip_item_reception(item_id)
   return false;
 }
 
-function AP_is_trap_item(item_id)
-{
-  // S.POISON, BROMIDE
-  var trap_ids = [32, 10024, 10033, 11111, 120000]
-
-  for (var i = 0; i < array_length(trap_ids); i++)
-  {
-    if (item_id == trap_ids[i])
-    {
-      return true;
-    }
-  }
-
-  return false;
-}
-
 function AP_is_special_textbox_item(item_id)
 {
   var special_textbox_ids = [11005, 11006, 11007, 11016, 11017, 11020]
@@ -114,7 +98,9 @@ function AP_is_special_textbox_item(item_id)
 
 function AP_receive_trap(item_id)
 {
-  switch(item_id)
+  var trap_id = item_id - global.AP_item_offset.trap;
+  
+  switch(trap_id)
   {
     case 32: // S.POISON
       if (instance_exists(obj_battlecontroller))
@@ -127,17 +113,51 @@ function AP_receive_trap(item_id)
           scr_itemuse(32);
       }
       break;
-
-    case 10024:
-    case 10033:
+    
+    case 10024: // Bromide R
+    case 10033: // Bromide F
       var bromide = instance_create_depth(0, 0, -1000, obj_dw_bromide,
       {
         trap: true
       });
-      bromide.queue(item_id - global.AP_item_offset.keyitem);
+      bromide.queue(trap_id - global.AP_item_offset.keyitem);
       break;
     
-    case 120000:
+    case 50011: // Dogcheck
+      var _failsafe_mode = false;
+      var _failsafe_missing_obj = -4;
+      var _dogcheck = -4;
+      
+      switch (global.chapter)
+      {
+        case 1:
+            _dogcheck = PROCESS_DOG;
+            break;
+        case 2:
+            randomise();
+            _dogcheck = choose(PROCESS_DOG, obj_dogcheck2);
+            break;
+        case 3:
+        case 4:
+            _dogcheck = obj_dogcheck2;
+            break;
+        case 5:
+            _dogcheck = obj_dogcheck_ch5;
+            break;
+        default:
+            snd_play(snd_error);
+            exit;
+            break;
+      }
+      
+      var dog = instance_create_depth(0, 0, -1000, _dogcheck,
+      {
+        trap: true
+      });
+      dog.queue(0);
+      break;
+    
+    case 50075: // -75% Health Trap
       for (i = 0; i < 3; i++)
       {
           if (global.char[i] != 0 && global.hp[global.char[i]] > 0)
@@ -146,43 +166,8 @@ function AP_receive_trap(item_id)
               global.hp[character] = ceil(global.hp[character] * 0.25);
           }
       }
-
+      
       snd_play(snd_hurt1);
-      break;
-    
-    case 11111:
-      var dog = -4;
-      
-      if (global.chapter == 1)
-      {
-        dog = instance_create_depth(0, 0, -1000, PROCESS_DOG,
-        {
-          trap: true
-        });
-      }
-      else if (global.chapter == 2)
-      {
-        dog = instance_create_depth(0, 0, -1000, choose(PROCESS_DOG, obj_dogcheck2),
-        {
-          trap: true
-        });
-      }
-      else if (global.chapter == 5)
-      {
-        dog = instance_create_depth(0, 0, -1000, obj_dogcheck_ch5,
-        {
-          trap: true
-        });
-      }
-      else
-      {
-        dog = instance_create_depth(0, 0, -1000, obj_dogcheck2,
-        {
-          trap: true
-        });
-      }
-      
-      dog.queue(0);
       break;
     
     default:
@@ -573,7 +558,9 @@ function AP_display_special_textbox(item_id)
             global.msg[0] = "\\s0* You got the \\cG[Moss]\\cW^8!/%";
             snd_play(snd_moss_fanfare);
             snd_pause(global.currentsong[1]);
+            snd_pause(global.AP_music[1]);
             scr_script_delayed(snd_resume, 100, global.currentsong[1]);
+            scr_script_delayed(snd_resume, 100, global.AP_music[1]);
             d_make();
             break;
 
@@ -596,7 +583,9 @@ function AP_display_special_textbox(item_id)
             snd_play(snd_moss_fanfare);
             d_make();
             snd_pause(global.currentsong[1]);
+            snd_pause(global.AP_music[1]);
             scr_script_delayed(snd_resume, 100, global.currentsong[1]);
+            scr_script_delayed(snd_resume, 100, global.AP_music[1]);
             break;
 
         default:
