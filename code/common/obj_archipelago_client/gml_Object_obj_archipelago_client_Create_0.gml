@@ -85,8 +85,7 @@ global.AP_include_unused_items = 0;
 global.AP_unlock_characters = false;
 global.AP_unlock_kris = false;
 global.AP_macguffin_required = [];
-global.AP_completed_chapters_keys = [];
-global.AP_completed_chapters = [];
+global.AP_completed_chapters = {};
 global.AP_include_chapters = [];
 global.AP_balancing = false;
 global.AP_multiworld = 0;
@@ -176,7 +175,6 @@ global.custom_flags_indexes = {
 for (var chapter = 1; chapter <= global.AP_max_chapter; chapter++)
 {
     global.AP_chapter_unlocked[chapter - 1] = false;
-    global.AP_completed_chapters[chapter - 1] = false;
     global.AP_include_chapters[chapter - 1] = false;
     global.AP_macguffin_required[chapter - 1] = 0;
 }
