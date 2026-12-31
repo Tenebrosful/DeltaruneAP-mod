@@ -275,7 +275,7 @@ function scr_weaponinfo(arg0)
             weaponabilityicontemp = 6;
             weaponabilitytemp = stringsetloc("Trance", "scr_weaponinfo_slash_scr_weaponinfo_gml_277_0");
             value = 1;
-            chapter = 2;
+            chapter = 6;
             break;
         
         case 12:
@@ -809,7 +809,7 @@ function scr_weaponinfo(arg0)
             weaponchar4temp = 0;
             weaponicontemp = 3;
             value = 0;
-            chapter = 5;
+            chapter = 6;
             break;
         
         case 36:
