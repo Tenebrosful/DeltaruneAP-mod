@@ -157,6 +157,9 @@ switch (songname)
         break;
     
     case "dontforget.ogg":
+    case "ch3_tvtime.ogg":
+    case "ch3_tvtime_guitar.ogg":
+    case "carol_appeared.ogg":
     case "acid_tunnel.ogg":
     case "church_hymn.ogg":
     case "dark_place.ogg":
