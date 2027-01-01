@@ -85,6 +85,17 @@ if (ossafe_file_exists("filech" + CH + "_2"))
 /// CODE
 if (ossafe_file_exists(AP_get_save_folder_prefix() + "filech" + CH + "_2"))
 /// END
+
+/// AFTER
+    INITLANG[i] = 0;
+/// CODE
+    ROUTE[i] = -1;
+/// END
+/// AFTER
+            INITLANG[i] = ini_read_real(scr_ini_chapter(global.chapter, i), "InitLang", 0);
+/// CODE
+            ROUTE[i] = ini_read_real(scr_ini_chapter(global.chapter, i), "Route", 0);
+/// END
 #endif
 
 #if !CHAPTER_1
