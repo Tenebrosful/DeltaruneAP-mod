@@ -51,8 +51,18 @@ switch (songname)
     
     case "rhythm_3rd_sanctuary_guit.ogg":
     case "rhythm_3rd_sanctuary_noguit.ogg":
-        ftime = [28.24, 96.18];
-        fend = [73.24, 129.53];
+        for (var i = 0; i < 2; i++)
+        {
+            if (global.AP_custom_looppoint_data[i][0] == songname)
+            {
+                if (global.AP_custom_looppoint_data[i][2])
+                {
+                    ftime = [28.24, 96.18];
+                    fend = [73.24, 129.53];
+                }
+                break;
+            }
+        }
         break;
     
     case "cybercity.ogg":

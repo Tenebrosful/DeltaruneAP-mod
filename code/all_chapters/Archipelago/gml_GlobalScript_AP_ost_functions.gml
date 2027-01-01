@@ -457,7 +457,6 @@ function AP_load_song(songname)
                     bpm = 170;
                 }
             }
-            
             break;
         }
     }
