@@ -174,9 +174,9 @@ function AP_load_song(songname)
             bpm = 148;
             break;
 
-        case "flashback_excerpt.ogg":
+        case "flashback_excerpt.ogg": // the raw data for this one is so cool
             song_length = 32;
-            notetime = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]; // well that's very satisfying
+            notetime = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30];
             noteend = [0.50, 2.50, 4.50, 6.50, 8.50, 10.50, 12.50, 14.50, 16.50, 18.50, 20.50, 22.50, 24.50, 26.50, 28.50, 30.50];
             bpm = 120;
             break;
