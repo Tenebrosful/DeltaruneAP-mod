@@ -640,11 +640,12 @@ function scr_weaponinfo(arg0)
         
         case 30:
             weaponnametemp = stringsetloc("WoodBlade2", "scr_weaponinfo_slash_scr_weaponinfo_gml_629_0_b");
-            if global.chapter == 5
+            
+            if (global.chapter == 5)
                 weapondesctemp = stringsetloc("A sword that is arbitrarily stronger#because it fits the setting of Chapter 5.", "scr_weaponinfo_slash_scr_weaponinfo_gml_630_0_b");
             else
                 weapondesctemp = stringsetloc("A sword that is arbitrarily stronger#because it'd fit the setting of Chapter 5.", "scr_weaponinfo_slash_scr_weaponinfo_gml_630_0_b");
-
+            
             wmessage2temp = stringsetloc("No, you geek.", "scr_weaponinfo_slash_scr_weaponinfo_gml_631_0_b");
             wmessage3temp = stringsetloc("Cool poses, Kris!", "scr_weaponinfo_slash_scr_weaponinfo_gml_632_0_b");
             wmessage4temp = stringsetloc("Go, Kris! \"1000 Moon Crescent Slash!\" Faha!", "scr_weaponinfo_slash_scr_weaponinfo_gml_633_0_b");
@@ -763,17 +764,6 @@ function scr_weaponinfo(arg0)
             break;
         
         case 35:
-            if (global.chapter == 5 && global.plot < 540)
-            {
-                weaponnametemp = stringsetloc("FloweryScarf", "scr_weaponinfo_slash_scr_weaponinfo_gml_721_0_b");
-                weapondesctemp = stringsetloc("A scarf which says \"I <3 Flowery\" on it.#It's the perfect size for Ralsei.", "scr_weaponinfo_slash_scr_weaponinfo_gml_722_0_b");
-                wmessage2temp = stringsetloc("Nah, that's for Ralsei.", "scr_weaponinfo_slash_scr_weaponinfo_gml_723_0_b");
-                wmessage3temp = stringsetloc("... Do I have to wear this?", "scr_weaponinfo_slash_scr_weaponinfo_gml_724_0_b");
-                wmessage4temp = stringsetloc("Who the heck is Flowery?", "scr_weaponinfo_slash_scr_weaponinfo_gml_725_0_b");
-                weaponabilityicontemp = 21;
-                weaponabilitytemp = stringsetloc("TheBest", "scr_weaponinfo_slash_scr_weaponinfo_gml_739_0");
-            }
-            
             if (global.chapter < 5 || (global.chapter == 5 && global.plot < 200))
             {
                 weaponnametemp = stringsetloc("BrokenScarf", "scr_weaponinfo_slash_scr_weaponinfo_gml_744_0");
@@ -784,8 +774,17 @@ function scr_weaponinfo(arg0)
                 weaponabilityicontemp = 0;
                 weaponabilitytemp = " ";
             }
-            
-            if (global.chapter > 5 || (global.chapter == 5 && global.plot >= 540))
+            else if (global.chapter == 5 && global.plot < 540)
+            {
+                weaponnametemp = stringsetloc("FloweryScarf", "scr_weaponinfo_slash_scr_weaponinfo_gml_721_0_b");
+                weapondesctemp = stringsetloc("A scarf which says \"I <3 Flowery\" on it.#It's the perfect size for Ralsei.", "scr_weaponinfo_slash_scr_weaponinfo_gml_722_0_b");
+                wmessage2temp = stringsetloc("Nah, that's for Ralsei.", "scr_weaponinfo_slash_scr_weaponinfo_gml_723_0_b");
+                wmessage3temp = stringsetloc("... Do I have to wear this?", "scr_weaponinfo_slash_scr_weaponinfo_gml_724_0_b");
+                wmessage4temp = stringsetloc("Who the heck is Flowery?", "scr_weaponinfo_slash_scr_weaponinfo_gml_725_0_b");
+                weaponabilityicontemp = 21;
+                weaponabilitytemp = stringsetloc("TheBest", "scr_weaponinfo_slash_scr_weaponinfo_gml_739_0");
+            }
+            else if (global.chapter > 5 || (global.chapter == 5 && global.plot >= 540))
             {
                 weaponnametemp = stringsetloc("BrokenScarf", "scr_weaponinfo_slash_scr_weaponinfo_gml_744_0");
                 weapondesctemp = stringsetloc("A scarf that was torn to pieces in the#battle, revealing it was all for show.", "scr_weaponinfo_slash_scr_weaponinfo_gml_745_0");
@@ -909,54 +908,41 @@ function scr_weaponinfo(arg0)
             break;
         
         case 52:
+            weaponnametemp = stringsetloc("JusticeAxe", "scr_weaponinfo_slash_scr_weaponinfo_gml_675_0");
+            
             if (global.flag[852] > 0 || global.chapter > 4)
             {
-                weaponnametemp = stringsetloc("JusticeAxe", "scr_weaponinfo_slash_scr_weaponinfo_gml_675_0");
                 weapondesctemp = stringsetloc("It has no special powers. However, in order to#attain this item, you became much stronger!", "scr_weaponinfo_slash_scr_weaponinfo_gml_676_0");
                 wmessage2temp = stringsetloc("Watch this, old man!", "scr_weaponinfo_slash_scr_weaponinfo_gml_677_0");
                 wmessage3temp = stringsetloc("... isn't Susie amazing?", "scr_weaponinfo_slash_scr_weaponinfo_gml_678_0");
                 wmessage4temp = stringsetloc("... Susie beat up an old man!?", "scr_weaponinfo_slash_scr_weaponinfo_gml_679_0");
-                weaponattemp = 12;
-                weapondftemp = 0;
-                weaponmagtemp = 0;
-                weaponboltstemp = 1;
-                weaponstyletemp = "?";
-                weapongrazeamttemp = 0;
-                weapongrazesizetemp = 0;
-                weaponchar1temp = 0;
-                weaponchar2temp = 1;
-                weaponchar3temp = 0;
-                weaponchar4temp = 0;
-                weaponicontemp = 2;
                 weaponabilityicontemp = 5;
                 weaponabilitytemp = "???";
-                value = 0;
             }
             else
             {
-                weaponnametemp = stringsetloc("JusticeAxe", "scr_weaponinfo_slash_scr_weaponinfo_gml_675_0");
                 weapondesctemp = stringsetloc("An axe carved by a hammer.#Doesn't have any special abilities.", "scr_weaponinfo_slash_scr_weaponinfo_gml_676_0");
                 wmessage2temp = stringsetloc("Nice, got some weight to it.", "scr_weaponinfo_slash_scr_weaponinfo_gml_677_0");
                 wmessage3temp = stringsetloc("... Too heavy...!", "scr_weaponinfo_slash_scr_weaponinfo_gml_678_0");
                 wmessage4temp = stringsetloc("Reminds me of the hammer bros.", "scr_weaponinfo_slash_scr_weaponinfo_gml_679_0");
-                weaponattemp = 12;
-                weapondftemp = 0;
-                weaponmagtemp = 0;
-                weaponboltstemp = 1;
-                weaponstyletemp = "?";
-                weapongrazeamttemp = 0;
-                weapongrazesizetemp = 0;
-                weaponchar1temp = 0;
-                weaponchar2temp = 1;
-                weaponchar3temp = 0;
-                weaponchar4temp = 0;
-                weaponicontemp = 2;
-                weaponabilityicontemp = 5;
+                weaponabilityicontemp = 0;
                 weaponabilitytemp = " ";
-                value = 0;
-                chapter = 4;
             }
             
+            weaponattemp = 12;
+            weapondftemp = 0;
+            weaponmagtemp = 0;
+            weaponboltstemp = 1;
+            weaponstyletemp = "?";
+            weapongrazeamttemp = 0;
+            weapongrazesizetemp = 0;
+            weaponchar1temp = 0;
+            weaponchar2temp = 1;
+            weaponchar3temp = 0;
+            weaponchar4temp = 0;
+            weaponicontemp = 2;
+            value = 0;
+            chapter = 4;
             break;
         
         case 53:
