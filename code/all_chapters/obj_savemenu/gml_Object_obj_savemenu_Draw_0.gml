@@ -1,4 +1,4 @@
-/// PATCH .ignore if CHAPTER_1
+/// PATCH .ignore if CHAPTER_1 || !CHAPTER_2
 
 /// AFTER
     draw_text_width((160 * d) + xx, (85 * d) + yy, string_hash_to_newline(scr_roomname(room)), 360);
