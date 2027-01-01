@@ -25,8 +25,8 @@ the_dog_is_asleep = function()
     SONG_THAT_EMERGES_FROM_A_DOG_2[0] = snd_init("dogcheck.ogg");
     SONG_THAT_EMERGES_FROM_A_DOG_2[1] = mus_loop_ext(SONG_THAT_EMERGES_FROM_A_DOG_2[0], 1, pitch);
     
-    if ((global.AP_ost_shuffle || audio_sound_length(SONG_THAT_EMERGES_FROM_A_DOG[0]) > 30) && variable_global_exists("dogcheck_mus_pos"))
-        audio_sound_set_track_position(SONG_THAT_EMERGES_FROM_A_DOG_2[1], global.dogcheck_mus_pos);
+    if ((global.AP_ost_shuffle || audio_sound_length(SONG_THAT_EMERGES_FROM_A_DOG[0]) > 17.50))
+        audio_sound_set_track_position(SONG_THAT_EMERGES_FROM_A_DOG_2[1], variable_global_get(mus_pos_var));
     
     window_set_caption("DOGTARUNE");
     con = 0;
