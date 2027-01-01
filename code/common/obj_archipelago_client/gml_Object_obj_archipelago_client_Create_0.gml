@@ -80,9 +80,20 @@ global.AP_ost_shuffle_nongerson = true;
 global.AP_ost_mapping_main = {};
 global.AP_ost_mapping_nongerson = {};
 global.AP_ost_mapping = global.AP_ost_mapping_main;
-global.AP_custom_looppoint_data[0] = ["rhythm_3rd_sanctuary_guit.ogg", "rhythm_3rd_sanctuary_noguit.ogg", "kris_piano_lancer_waltz.ogg", "kris_piano_last_prophecy.ogg", "kris_piano_lower.ogg", "kris_piano_prophecy.ogg", "kris_piano_quiz.ogg", "kris_piano_rouxls.ogg", "kris_piano_sevenfour.ogg", "kris_piano_shop.ogg", "kris_piano_waitingroom.ogg"]; // songnames
-global.AP_custom_looppoint_data[1] = [131, 131, 75.5, 54, 41, 32.5, 13, 47, 66, 49, 89]; // looptimes
-global.AP_custom_looppoint_data[2] = [true, true, true, true, true, true, true, true, true, true, true]; // toggles
+global.AP_custom_looppoint_data = [
+    // [song_filename, looptime, toggle],
+    ["rhythm_3rd_sanctuary_guit.ogg", 131, true],
+    ["rhythm_3rd_sanctuary_noguit.ogg", 131, true],
+    ["kris_piano_lancer_waltz.ogg", 75.5, true],
+    ["kris_piano_last_prophecy.ogg", 54, true],
+    ["kris_piano_lower.ogg", 41, true],
+    ["kris_piano_prophecy.ogg", 32.5, true],
+    ["kris_piano_quiz.ogg", 13, true],
+    ["kris_piano_rouxls.ogg", 47, true],
+    ["kris_piano_sevenfour.ogg", 66, true],
+    ["kris_piano_shop.ogg", 49, true],
+    ["kris_piano_waitingroom.ogg", 89, true]
+];
 global.AP_secret_bosses_mandatory = false;
 global.AP_unlock_fun_gang_actions = true;
 global.AP_remove_starting_equipment = true;

@@ -98,9 +98,9 @@ function AP_read_settings_override_file()
     // these should be in AP_load_config() but they dont need to loaded everytime a save file is loaded so im putting them here
     ini_open("true_config.ini");
     global.AP_ost_shuffle_nongerson = ini_read_real("OST_SHUFFLE", "NONGERSON", true);
-    for (var i = 0; i < array_length(global.AP_custom_looppoint_data[2]); i++)
+    for (var i = 0; i < array_length(global.AP_custom_looppoint_data); i++)
     {
-        global.AP_custom_looppoint_data[2][i] = ini_read_real("OST_SHUFFLE", "LOOPPOINT_" + string(i), true);
+        global.AP_custom_looppoint_data[i][2] = ini_read_real("OST_SHUFFLE", "LOOPPOINT_" + string(i), true);
     }
     ini_close();
 }

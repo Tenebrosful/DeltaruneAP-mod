@@ -1951,9 +1951,9 @@
                 {
                     if (global.submenucoord[45] == i)
                     {
-                        global.AP_custom_looppoint_data[2][i] = !global.AP_custom_looppoint_data[2][i];
+                        global.AP_custom_looppoint_data[i][2] = !global.AP_custom_looppoint_data[i][2];
                         ini_open("true_config.ini");
-                        ini_write_real("OST_SHUFFLE", "LOOPPOINT_" + string(i), global.AP_custom_looppoint_data[2][i]);
+                        ini_write_real("OST_SHUFFLE", "LOOPPOINT_" + string(i), global.AP_custom_looppoint_data[i][2]);
                         ini_close();
                     }
                 }
@@ -1992,13 +1992,13 @@
                         threebuffer = 17;
                         alarm[5] = 15;
                         sndplay = true;
-                        snd_volume(global.currentsong[1], 0, 15);
-                        snd_volume(global.AP_music[1], 0, 15);
-                        preview_song[0] = snd_init(global.AP_custom_looppoint_data[0][i], false);
+                        preview_song[0] = snd_init(global.AP_custom_looppoint_data[i][0], false);
                         preview_song[1] = mus_loop(preview_song[0]);
                         mus_volume(preview_song[1], 0, 0);
                         mus_volume(preview_song[1], 1, 15);
-                        audio_sound_set_track_position(preview_song[1], global.AP_custom_looppoint_data[1][i] - 5);
+                        snd_volume(global.currentsong[1], 0, 15);
+                        snd_volume(global.AP_music[1], 0, 15);
+                        audio_sound_set_track_position(preview_song[1], global.AP_custom_looppoint_data[i][1] - 5);
                     }
                 }
             }

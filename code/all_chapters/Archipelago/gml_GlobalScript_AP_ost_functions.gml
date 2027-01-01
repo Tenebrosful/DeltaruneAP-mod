@@ -19,14 +19,19 @@ function AP_set_custom_looptarget(_astream, _xsndinstance, _loop)
     {
         if (mystream == _astream)
         {
-            if (AP_array_contains(global.AP_custom_looppoint_data[0], songname))
+            for (var i = 0; i < array_length(global.AP_custom_looppoint_data); i++)
             {
-                looptarget = _xsndinstance;
-                
-                if (_loop == true)
-                    loop = true;
-                else
-                    loop = false;
+                if (global.AP_custom_looppoint_data[i][0] == songname)
+                {
+                    looptarget = _xsndinstance;
+                    
+                    if (_loop == true)
+                        loop = true;
+                    else
+                        loop = false;
+                    
+                    break;
+                }
             }
         }
     }
