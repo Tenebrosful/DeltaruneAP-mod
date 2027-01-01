@@ -1,4 +1,4 @@
-/// PATCH .ignore if CHAPTER_1
+/// PATCH .ignore if !CHAPTER_2
 
 /// AFTER
     draw_text_width((160 * d) + xx, (85 * d) + yy, string_hash_to_newline(scr_roomname(room)), 360);
@@ -29,6 +29,12 @@
 /// END
 
 /// AFTER
+        if (mpos == i)
+            draw_set_color(c_yellow);
+        
+        if (level_file[i] != 0)
+        {
+            draw_set_halign(fa_left);
             draw_text(camerax() + mx + 40 + 24, cameray() + my + 20 + (i * mspace), string_hash_to_newline(stringsetsubloc("LV ~1", global.chapter, "obj_savemenu_slash_Draw_0_gml_34_0")));
 /// CODE
             if (global.AP_current_route == global.AP_ENUM_CHOSEN_ROUTE.SIDE_B)
