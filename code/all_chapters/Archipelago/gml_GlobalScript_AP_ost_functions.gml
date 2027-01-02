@@ -230,17 +230,10 @@ function AP_load_song(songname)
             bpm = 200;
             break;
 
-        case "acid_tunnel.ogg":
-            song_length = 88.558;
-            notetime = [];
-            noteend = [];
-            bpm = 144.5;
-            break;
-
         case "rouxls_battle.ogg":
             song_length = 58.759;
-            notetime = [];
-            noteend = [];
+            notetime = [26.79, 27.03, 27.10, 27.52, 27.83, 28.34, 55.45, 56.07, 56.28, 56.90, 57.10, 57.31, 57.52, 57.72, 57.93, 58.34];
+            noteend = [27.03, 27.10, 27.52, 27.83, 28.34, 28.86, 55.86, 56.17, 56.69, 57, 57.21, 57.41, 57.62, 57.83, 58.14, 58.45];
             bpm = 145;
             break;
 

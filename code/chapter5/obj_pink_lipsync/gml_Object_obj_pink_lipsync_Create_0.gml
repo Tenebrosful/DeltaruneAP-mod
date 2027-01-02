@@ -91,8 +91,8 @@ switch (songname)
         break;
     
     case "rouxls_battle.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [26.48, 55.34];
+        fend = [28.97, 58.66];
         break;
     
     case "spamton_neo_mix_ex_wip.ogg":
@@ -165,7 +165,6 @@ switch (songname)
     case "THE_HOLY.ogg":
     case "ch3_tvtime.ogg":
     case "ch3_tvtime_guitar.ogg":
-    case "acid_tunnel.ogg":
     case "church_hymn.ogg":
     case "dark_place.ogg":
     case "the_dark_truth.ogg":

@@ -13,7 +13,7 @@
         _trackname[17] = stringset("spamton_meeting");
         _trackname[18] = stringset("spamton_battle");
         _trackname[19] = stringset("mansion");
-        _trackname[20] = stringset("acid_tunnel");
+        _trackname[20] = stringset("ignore");
         _trackname[21] = stringset("rouxls_battle");
         _trackname[22] = stringset("spamton_neo_mix_ex_wip");
         _trackname[23] = stringset("ch2_credits");
