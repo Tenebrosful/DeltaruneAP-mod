@@ -21,7 +21,7 @@ function AP_set_custom_looptarget(_astream, _xsndinstance, _loop)
         {
             for (var i = 0; i < array_length(global.AP_custom_looppoint_data); i++)
             {
-                if (global.AP_custom_looppoint_data[i][0] == songname)
+                if (global.AP_custom_looppoint_data[i].songname == songname)
                 {
                     looptarget = _xsndinstance;
                     
@@ -444,11 +444,11 @@ function AP_load_song(songname)
 
     for (var i = 0; i < array_length(global.AP_custom_looppoint_data); i++)
     {
-        if (global.AP_custom_looppoint_data[i][0] == songname)
+        if (global.AP_custom_looppoint_data[i].songname == songname)
         {
-            if (global.AP_custom_looppoint_data[i][2])
+            if (global.AP_custom_looppoint_data[i].enabled)
             {
-                song_length = global.AP_custom_looppoint_data[i][1];
+                song_length = global.AP_custom_looppoint_data[i].looppoint;
                 
                 if (i < 2) // "rhythm_3rd_sanctuary_guit.ogg" and "rhythm_3rd_sanctuary_noguit.ogg"
                 {

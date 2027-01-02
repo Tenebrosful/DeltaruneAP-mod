@@ -53,9 +53,9 @@ switch (songname)
     case "rhythm_3rd_sanctuary_noguit.ogg":
         for (var i = 0; i < 2; i++)
         {
-            if (global.AP_custom_looppoint_data[i][0] == songname)
+            if (global.AP_custom_looppoint_data[i].songname == songname)
             {
-                if (global.AP_custom_looppoint_data[i][2])
+                if (global.AP_custom_looppoint_data[i].enabled)
                 {
                     ftime = [28.24, 96.18];
                     fend = [73.24, 129.53];

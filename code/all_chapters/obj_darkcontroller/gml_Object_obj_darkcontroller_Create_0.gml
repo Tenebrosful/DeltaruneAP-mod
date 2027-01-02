@@ -19,10 +19,10 @@ var length;
 
 for (var i = 0; i < done_index; i++)
 {
-    tempsong = snd_init(global.AP_custom_looppoint_data[i][0], false);
+    tempsong = snd_init(global.AP_custom_looppoint_data[i].songname, false);
     length = audio_sound_length(tempsong);
     snd_free(tempsong);
-    looptext_true[i] = stringset("(" + string_format(global.AP_custom_looppoint_data[i][1], string_length(floor(global.AP_custom_looppoint_data[i][1])), 2) + "/" + string_format(length, string_length(floor(length)), 2) + " seconds)");
+    looptext_true[i] = stringset("(" + string_format(global.AP_custom_looppoint_data[i].looppoint, string_length(floor(global.AP_custom_looppoint_data[i].looppoint)), 2) + "/" + string_format(length, string_length(floor(length)), 2) + " seconds)");
     looptext_false[i] = stringset("(" + string_format(length, string_length(floor(length)), 2) + "/" + string_format(length, string_length(floor(length)), 2) + " seconds)");
 }
 /// END

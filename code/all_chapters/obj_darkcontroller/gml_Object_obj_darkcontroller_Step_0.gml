@@ -1884,6 +1884,7 @@
                     threebuffer = 17;
                     sndplay = false;
                     alarm[6] = 15;
+                    global.AP_custom_looppoint_preview = false;
                     mus_volume(preview_song[1], 0, 15);
                     snd_resume(global.currentsong[1]);
                     snd_resume(global.AP_music[1]);
@@ -1947,13 +1948,13 @@
                     ini_close();
                 }
                 
-                for (i = 0; i < done_index; i++)
+                for (var i = 0; i < done_index; i++)
                 {
                     if (global.submenucoord[45] == i)
                     {
-                        global.AP_custom_looppoint_data[i][2] = !global.AP_custom_looppoint_data[i][2];
+                        global.AP_custom_looppoint_data[i].enabled = !global.AP_custom_looppoint_data[i].enabled;
                         ini_open("true_config.ini");
-                        ini_write_real("OST_SHUFFLE", "LOOPPOINT_" + string(i), global.AP_custom_looppoint_data[i][2]);
+                        ini_write_real("OST_SHUFFLE", "LOOPPOINT_" + string_upper(string_trim_end(global.AP_custom_looppoint_data[i].songname, [".ogg"])), global.AP_custom_looppoint_data[i].enabled);
                         ini_close();
                     }
                 }
@@ -1981,7 +1982,7 @@
             
             if (button3_p() && threebuffer < 0)
             {
-                for (i = 0; i < done_index; i++)
+                for (var i = 0; i < done_index; i++)
                 {
                     if (global.submenucoord[45] == i)
                     {
@@ -1992,13 +1993,14 @@
                         threebuffer = 17;
                         alarm[5] = 15;
                         sndplay = true;
-                        preview_song[0] = snd_init(global.AP_custom_looppoint_data[i][0], false);
+                        preview_song[0] = snd_init(global.AP_custom_looppoint_data[i].songname, false);
                         preview_song[1] = mus_loop(preview_song[0]);
+                        global.AP_custom_looppoint_preview = true;
                         mus_volume(preview_song[1], 0, 0);
                         mus_volume(preview_song[1], 1, 15);
                         snd_volume(global.currentsong[1], 0, 15);
                         snd_volume(global.AP_music[1], 0, 15);
-                        audio_sound_set_track_position(preview_song[1], global.AP_custom_looppoint_data[i][1] - 5);
+                        audio_sound_set_track_position(preview_song[1], global.AP_custom_looppoint_data[i].looppoint - 5);
                     }
                 }
             }

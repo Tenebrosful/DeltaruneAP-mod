@@ -75,25 +75,35 @@ global.AP_damagelink = false;
 global.AP_damagelink_protected = false;
 global.AP_damagelink_infos = {source: undefined, uuid: undefined, damage_points: undefined, time: undefined};
 global.AP_damagelink_group = "";
-global.AP_ost_shuffle = false;
-global.AP_ost_shuffle_nongerson = true;
 global.AP_ost_mapping_main = {};
 global.AP_ost_mapping_nongerson = {};
 global.AP_ost_mapping = global.AP_ost_mapping_main;
+global.AP_ost_shuffle = false;
+
+custom_looppoint = function(arg0, arg1) constructor
+{
+    songname = arg0;
+    looppoint = arg1;
+    enabled = ini_read_real("OST_SHUFFLE", "LOOPPOINT_" + string_upper(string_trim_end(arg0, [".ogg"])), true);
+};
+
+ini_open("true_config.ini");
+global.AP_ost_shuffle_nongerson = ini_read_real("OST_SHUFFLE", "NONGERSON", true);
 global.AP_custom_looppoint_data = [
-    // [song_filename, looptime, toggle],
-    ["rhythm_3rd_sanctuary_guit.ogg", 131, true],
-    ["rhythm_3rd_sanctuary_noguit.ogg", 131, true],
-    ["kris_piano_lancer_waltz.ogg", 75.5, true],
-    ["kris_piano_last_prophecy.ogg", 54, true],
-    ["kris_piano_lower.ogg", 41, true],
-    ["kris_piano_prophecy.ogg", 32.5, true],
-    ["kris_piano_quiz.ogg", 13, true],
-    ["kris_piano_rouxls.ogg", 47, true],
-    ["kris_piano_sevenfour.ogg", 66, true],
-    ["kris_piano_shop.ogg", 49, true],
-    ["kris_piano_waitingroom.ogg", 89, true]
+    new custom_looppoint("rhythm_3rd_sanctuary_guit.ogg", 131),
+    new custom_looppoint("rhythm_3rd_sanctuary_noguit.ogg", 131),
+    new custom_looppoint("kris_piano_lancer_waltz.ogg", 75.5),
+    new custom_looppoint("kris_piano_last_prophecy.ogg", 54),
+    new custom_looppoint("kris_piano_lower.ogg", 41),
+    new custom_looppoint("kris_piano_prophecy.ogg", 32.5),
+    new custom_looppoint("kris_piano_quiz.ogg", 13),
+    new custom_looppoint("kris_piano_rouxls.ogg", 47),
+    new custom_looppoint("kris_piano_sevenfour.ogg", 66),
+    new custom_looppoint("kris_piano_shop.ogg", 49),
+    new custom_looppoint("kris_piano_waitingroom.ogg", 89)
 ];
+ini_close();
+
 global.AP_secret_bosses_mandatory = false;
 global.AP_unlock_fun_gang_actions = true;
 global.AP_remove_starting_equipment = true;

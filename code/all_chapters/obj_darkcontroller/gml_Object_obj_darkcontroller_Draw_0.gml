@@ -809,9 +809,9 @@ if (global.menuno == 4)
         
         for (i = 0; i < done_index; i++)
         {
-            option[i] = stringset("\"" + global.AP_custom_looppoint_data[i][0] + "\"");
-            looptext[i] = global.AP_custom_looppoint_data[i][2] ? looptext_true[i] : looptext_false[i];
-            option_selection[i] = global.AP_custom_looppoint_data[i][2] ? string_hash_to_newline(stringset("ON")) : string_hash_to_newline(stringset("OFF"));
+            option[i] = stringset("\"" + global.AP_custom_looppoint_data[i].songname + "\"");
+            looptext[i] = global.AP_custom_looppoint_data[i].enabled ? looptext_true[i] : looptext_false[i];
+            option_selection[i] = global.AP_custom_looppoint_data[i].enabled ? string_hash_to_newline(stringset("ON")) : string_hash_to_newline(stringset("OFF"));
         }
         
         option[done_index] = stringset("Done");
