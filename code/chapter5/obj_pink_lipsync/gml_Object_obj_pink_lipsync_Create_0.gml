@@ -96,8 +96,8 @@ switch (songname)
         break;
     
     case "spamton_neo_mix_ex_wip.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [13.71, 67.71, 135.43];
+        fend = [54.86, 123.43, 140.46];
         break;
     
     case "ch2_credits.ogg":
