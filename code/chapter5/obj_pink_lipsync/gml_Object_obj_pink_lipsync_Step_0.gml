@@ -73,7 +73,7 @@ else
         lipsync = true;
         singing = false;
     }
-    else if (!always_lipsync && lipsync)
+    else if (!always_lipsync)
     {
         lipsync = false;
         singing = true;
