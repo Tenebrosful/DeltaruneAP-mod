@@ -33,19 +33,26 @@ if (up_p())
     {
         if (selection > 0)
         {
-            selection--;
-            
-            if (selection < low_index)
+            if (keyboard_check(vk_lshift))
             {
-                low_index = max(selection, 0);
-                high_index = min(low_index + 9, array_length(tracklist) - 1);
+                selection = max(selection - 10, 0);
+                low_index = max(low_index - 10, 0);
             }
+            else
+            {
+                selection--;
+                
+                if (selection < low_index)
+                    low_index = max(selection, 0);
+            }
+            
+            high_index = min(low_index + 9, array_length(tracklist) - 1);
         }
         else
         {
-            selection = array_length(tracklist) - 1;
             high_index = array_length(tracklist) - 1;
             low_index = max(high_index - 9, 0);
+            selection = high_index;
         }
         
         snd_play(snd_menumove);
@@ -55,19 +62,26 @@ if (up_p())
     {
         if (selection < array_length(tracklist) - 1)
         {
-            selection++;
-            
-            if (selection > high_index)
+            if (keyboard_check(vk_lshift))
             {
-                high_index = min(selection, array_length(tracklist) - 1);
-                low_index = max(high_index - 9, 0);
+                selection = min(selection + 10, array_length(tracklist) - 1);
+                high_index = min(high_index + 10, array_length(tracklist) - 1);
             }
+            else
+            {
+                selection++;
+                
+                if (selection > high_index)
+                    high_index = min(selection, array_length(tracklist) - 1);
+            }
+            
+            low_index = max(high_index - 9, 0);
         }
         else
         {
-            selection = 0;
             low_index = 0;
             high_index = min(low_index + 9, array_length(tracklist) - 1);
+            selection = low_index;
         }
         
         snd_play(snd_menumove);
