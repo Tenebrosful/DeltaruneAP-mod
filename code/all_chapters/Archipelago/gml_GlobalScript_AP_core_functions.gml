@@ -127,7 +127,7 @@ function AP_load()
     AP_sync_item_from_server();
 }
 
-function AP_load_config();
+function AP_load_config()
 {
     ini_open("true_config.ini");
     global.flag[17] = ini_read_real("AUDIO", "MASTER_VOLUME", 0.6);
@@ -136,11 +136,29 @@ function AP_load_config();
     if (global.chapter == 5)
     {
         global.flag[1391] = ini_read_real("AUDIO", "VOICE_CLIPS", 2);
-        global.flag[25] = ini_read_real("CONTROL", "FEATHER", 0);
+        global.flag[25] = ini_read_real("CONTROL", "FEATHER", false);
     }
-    global.flag[11] = ini_read_real("CONTROL", "AUTO_RUN", 0);
-    global.flag[8] = ini_read_real("VISUAL", "SIMPLIFY_VFX", 0);
-    global.flag[12] = ini_read_real("VISUAL", "DISABLE_SHAKES", 0);
+    global.flag[11] = ini_read_real("CONTROL", "AUTO_RUN", false);
+    global.flag[8] = ini_read_real("VISUAL", "SIMPLIFY_VFX", false);
+    global.flag[12] = ini_read_real("VISUAL", "DISABLE_SHAKES", false);
+    var _readval = 0;
+    for (var i = 0; i < 10; i += 1)
+    {
+        _readval = ini_read_real("KEYBOARD_CONTROLS", string(i), -1);
+        
+        if (_readval != -1)
+            global.input_k[i] = _readval;
+    }
+    for (var i = 0; i < 10; i += 1)
+    {
+        _readval = ini_read_real("GAMEPAD_CONTROLS", string(i), -1);
+        
+        if (_readval != -1)
+            global.input_g[i] = _readval;
+    }
+    global.screen_border_id = ini_read_string("BORDER", "TYPE", "Dynamic");
+    var _disable_border = global.screen_border_id == "None" || global.screen_border_id == "なし";
+    scr_enable_screen_border(!_disable_border);
     ini_close();
     audio_group_set_gain(audio_sfx, global.flag[15], 0);
     audio_set_master_gain(0, global.flag[17]);
@@ -155,6 +173,9 @@ function AP_game_start()
           obj_archipelago_client.AP_connect();
   }
 
+  global.AP_debug_last_shuffled_ost = undefined;
+  global.AP_debug_last_shuffled_ost_result = undefined;
+  global.AP_debug_last_shuffled_ost_from_file = undefined;
   global.AP_item_got_in_current_chapter = [];
   global.customflags = [];
   global.AP_items_waiting_to_receive = undefined;

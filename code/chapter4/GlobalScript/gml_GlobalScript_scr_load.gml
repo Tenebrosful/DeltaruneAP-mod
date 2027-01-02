@@ -348,29 +348,13 @@ function scr_load()
         global.currentroom = room_id;
     }
     
-    if (global.chapter == 4)
-    {
-        if (global.filechoice != 9)
-        {
-            if (scr_completed_chapter_any_slot(4) && global.plot >= 243)
-            {
-                global.flag[1658] = 1;
-                
-                if (global.flag[1659] == 0)
-                    global.currentroom = scr_get_id_by_room_index(261);
-            }
-        }
-    }
-    
     __loadedroom = scr_get_room_by_id(global.currentroom);
     
     if (scr_dogcheck())
         __loadedroom = 92;
     
     scr_tempsave();
-    
-    if (global.is_console)
-        global.tempflag[95] = 1;
+    global.tempflag[95] = 1;
     
     with (obj_gamecontroller)
         enable_loading();

@@ -642,7 +642,7 @@ if (global.menuno == 5)
         var base_x = xx + line_offset + left_padding;
         var base_y = yy + top_padding + top_offset + darkbox_offset;
         var _heartXPos = xx + left_offset + left_padding + darkbox_offset + heart_offset + (selected_col * (line_width + between_col_gap));
-        var _heartYPos = yy + top_offset + top_padding + darkbox_offset + (line_height / 5) + (selected_line * (line_height + between_row_gap));
+        var _heartYPos = yy + top_offset + top_padding + darkbox_offset + (selected_line * (line_height + between_row_gap)) + 1;
         
         if (coord_index == 20)
             draw_sprite(spr_heart, 0, (xx + left_offset + (width / 2)) - 50, base_y + (line_height / 2) + 2 + ((max_line + 1) * (line_height + between_row_gap)));
@@ -651,14 +651,23 @@ if (global.menuno == 5)
         
         var current_line = 0;
         var current_col = 0;
+        if (global.submenu == 33)
+            draw_set_color(c_yellow);
         draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Master Volume");
         draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), string(round(global.flag[17] * 100)) + "%");
+        draw_set_color(c_white);
         current_line++;
+        if (global.submenu == 32)
+            draw_set_color(c_yellow);
         draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Music Volume");
         draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), string(round(global.flag[16] * 100)) + "%");
+        draw_set_color(c_white);
         current_line++;
+        if (global.submenu == 31)
+            draw_set_color(c_yellow);
         draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "SFX Volume");
         draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), string(round(global.flag[15] * 100)) + "%");
+        draw_set_color(c_white);
         current_line++;
         draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Controls");
         current_line++;
@@ -680,21 +689,38 @@ if (global.menuno == 5)
             draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), global.flag[1391] == 2 ? "ON" : "OFF");
             current_line++;
             draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Feather");
-            draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 1.5), base_y + (current_line * (line_height + between_row_gap)), !global.flag[25] ? "Jump X / Atk. Z" : "Jump Z / Atk. X");
+            if (obj_gamecontroller.gamepad_active)
+            {
+                draw_sprite_ext(scr_getbuttonsprite(!global.flag[25] ? global.input_g[5] : global.input_g[4], false), 0, (base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 2) + 34, base_y + (current_line * (line_height + between_row_gap)) + 2, 1, 1, 0, c_white, 1);
+                draw_sprite_ext(scr_getbuttonsprite(!global.flag[25] ? global.input_g[4] : global.input_g[5], false), 0, (base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 2) + 87, base_y + (current_line * (line_height + between_row_gap)) + 2, 1, 1, 0, c_white, 1);
+                draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 2), base_y + (current_line * (line_height + between_row_gap)), "Jump       / Atk.      ");
+
+            }
+            else
+            {
+                draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - (value_width * 2), base_y + (current_line * (line_height + between_row_gap)), !global.flag[25] ? stringsetsub("Jump ~1 / Atk. ~2", scr_get_input_name(5), scr_get_input_name(4)) : stringsetsub("Jump ~1 / Atk. ~2", scr_get_input_name(4), scr_get_input_name(5)));
+            }
         }
         current_line = 0;
         current_col = 1;
+        if (global.submenu == 36)
+            draw_set_color(c_yellow);
+        else if (global.disable_border || !window_get_fullscreen())
+            draw_set_color(c_gray);
+        draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Border");
+        draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), window_get_fullscreen() ? global.screen_border_id : "Windowed");
+        draw_set_color(c_white);
+        current_line++;
+        draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Item Balancing");
+        draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), global.AP_balancing ? "ON" : "OFF");
+        current_line++;
         draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Deathlink");
         draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), global.AP_deathlink ? "ON" : "OFF");
         current_line++;
         draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Damagelink");
         draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), global.AP_damagelink ? "ON" : "OFF");
         current_line++;
-        draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "Item Balancing");
-        draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), global.AP_balancing ? "ON" : "OFF");
-        current_line++;
-        draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "OST Shuffle");
-        draw_text((base_x + (current_col * (line_width + between_col_gap)) + line_width) - value_width, base_y + (current_line * (line_height + between_row_gap)), global.AP_ost_shuffle ? "ON" : "OFF");
+        draw_text(base_x + (current_col * (line_width + between_col_gap)), base_y + (current_line * (line_height + between_row_gap)), "OST Shuffle Options");
         if (global.chapter == 5 && global.tempflag[52] == 1)
         {
             current_line = max_line - 3;
@@ -720,5 +746,116 @@ if (global.menuno == 5)
         draw_set_color(c_black);
         ossafe_fill_rectangle(xx + 60, yy + lang_off[0], xx + 580, yy + lang_off[1], false);
         scr_darkbox(xx + 50, (yy + lang_off[0]) - 10, xx + 590, yy + lang_off[2]);
+    }
+/// END
+
+/// BEFORE
+if (global.menuno == 4)
+/// CODE
+    if (global.submenu == 45)
+    {
+        var trimove = round((sin(siner / 6) * 2) / 2) * 2;
+        var option = [];
+        var option_selected = [];
+        var looptext = [];
+        draw_set_color(c_white);
+        draw_set_font(fnt_mainbig);
+        draw_set_halign(fa_center);
+        draw_text(xx + 320, yy + 100, string_hash_to_newline(stringset("OST Shuffle Options")));
+        draw_set_halign(fa_left);
+        draw_set_font(fnt_main);
+        
+        if (global.submenucoord[45] == -2)
+            draw_set_color(c_yellow);
+        
+        draw_text(xx + 105, yy + 140, string_hash_to_newline(stringset("OST Shuffle")));
+        draw_text(xx + 525, yy + 140, global.AP_ost_shuffle ? string_hash_to_newline(stringset("ON")) : string_hash_to_newline(stringset("OFF")));
+        draw_set_color(c_white);
+        
+        if (global.submenucoord[45] == -1)
+            draw_set_color(c_yellow);
+        
+        if (!global.AP_ost_shuffle)
+            draw_set_color(c_gray);
+        
+        draw_text(xx + 105, yy + 160, string_hash_to_newline(stringset("Sound of Justice Audio Randomization")));
+        draw_text(xx + 525, yy + 160, global.AP_ost_shuffle_nongerson ? string_hash_to_newline(stringset("ON")) : string_hash_to_newline(stringset("OFF")));
+        draw_set_color(c_gray);
+        draw_set_halign(fa_center);
+        draw_text(xx + 320, yy + 193, string_hash_to_newline(stringset("This mod adds custom loop points to songs ending in silence.")));
+        draw_set_color(c_gray);
+        draw_text(xx + 320, yy + 207, string_hash_to_newline(stringset("If you replaced the files for any of them, you may disable them below.")));
+        draw_set_color(c_red);
+        draw_set_halign(fa_left);
+        var text = stringset("If you aren't sure, leave these on.");
+        draw_text(xx + 115, yy + 222, string_hash_to_newline(text));
+        draw_set_color(c_gray);
+        
+        if (obj_gamecontroller.gamepad_active)
+        {
+            draw_sprite_ext(scr_getbuttonsprite(global.input_g[6], false), 0, xx + 191 + string_width(text), yy + 224, 1, 1, 0, c_white, 1);
+            draw_text(xx + 118 + string_width(text), yy + 222, string_hash_to_newline(stringset("Also, press       to preview them.")));
+        }
+        else
+        {
+            draw_text(xx + 118 + string_width(text), yy + 222, string_hash_to_newline(stringsetsub("Also, press ~1 to preview them.", scr_get_input_name(6))));
+        }
+        
+        for (i = 0; i < done_index; i++)
+        {
+            option[i] = stringset("\"" + global.AP_custom_looppoint_data[i].songname + "\"");
+            looptext[i] = global.AP_custom_looppoint_data[i].enabled ? looptext_true[i] : looptext_false[i];
+            option_selection[i] = global.AP_custom_looppoint_data[i].enabled ? string_hash_to_newline(stringset("ON")) : string_hash_to_newline(stringset("OFF"));
+        }
+        
+        option[done_index] = stringset("Done");
+        
+        if (global.submenucoord[45] == -2)
+            draw_sprite(spr_heart, 0, xx + 80, yy + 141);
+        else if (global.submenucoord[45] == -1)
+            draw_sprite(spr_heart, 0, xx + 80, yy + 161);
+        else
+            draw_sprite(spr_heart, 0, xx + 80, yy + 265 + ((global.submenucoord[45] - low_index) * 20));
+        
+        for (var i = low_index; i <= high_index; i++)
+        {
+            draw_set_color(c_white);
+            
+            if (global.submenucoord[45] == i)
+            {
+                draw_set_color(c_yellow);
+                
+                if (sndplay == true)
+                    draw_set_color(c_aqua);
+            }
+            
+            if (!global.AP_ost_shuffle)
+                draw_set_color(c_gray);
+            
+            draw_text(xx + 105, yy + 264 + ((i - low_index) * 20), string_hash_to_newline(option[i]));
+            
+            if (i < done_index)
+            {
+                draw_text(xx + 355, yy + 264 + ((i - low_index) * 20), looptext[i]);
+                draw_text(xx + 525, yy + 264 + ((i - low_index) * 20), option_selection[i]);
+            }
+        }
+        
+        var _xoffset = 0;
+        var _yoffset = 0;
+        
+        if (global.chapter == 1)
+        {
+            _xoffset = -12;
+            _yoffset = -8;
+        }
+        
+        if (low_index > 0)
+            draw_sprite_ext(spr_custommenu_arrow, 0, xx + 320 + _xoffset, yy + 252 - _yoffset - trimove, 2, -2, 0, c_white, 1); // up arrow
+        
+        if (high_index < done_index)
+            draw_sprite_ext(spr_custommenu_arrow, 0, xx + 320 + _xoffset, yy + 392 + _yoffset + trimove, 2, 2, 0, c_white, 1); // down arrow
+        
+        siner++;
     }
 /// END

@@ -23,7 +23,7 @@
             }
 /// END
 
-/// AFTER     
+/// AFTER
             textstring[0] = stringsetloc("THEY'LL HEAR THE RING OF HEAVEN'S CALL.", "scr_prophecytext_slash_scr_prophecytext_gml_63_0");
 /// CODE
             if (ap_prophecy_text != "default")
@@ -33,7 +33,7 @@
             }
 /// END
 
-/// AFTER     
+/// AFTER
             textstring[0] = stringsetloc("THEY'LL SEE THE TAIL OF HELL TAKE CRAWL.", "scr_prophecytext_slash_scr_prophecytext_gml_66_0");
 /// CODE
             if (ap_prophecy_text != "default")

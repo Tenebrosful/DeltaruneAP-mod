@@ -67,6 +67,8 @@ if (menuno == 0)
             
             if (!haverecruited)
                 draw_set_color(c_gray);
+            
+            draw_text(xx + (175 * d), yy + (130 * d), stringsetloc("Recruits", "obj_savemenu_slash_Draw_0_gml_54_0"));
         }
     }
     else

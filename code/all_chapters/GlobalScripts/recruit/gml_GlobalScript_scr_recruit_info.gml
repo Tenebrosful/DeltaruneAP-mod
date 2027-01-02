@@ -15,6 +15,7 @@ function scr_recruit_info(arg0)
     _attack = 0;
     _defense = 0;
     _element = " ";
+    _wish = " ";
     _dialogueboxes = 1;
     _dialogue[0] = stringsetloc("%%", "scr_recruit_info_slash_scr_recruit_info_gml_22_0");
     _placeable = 1;

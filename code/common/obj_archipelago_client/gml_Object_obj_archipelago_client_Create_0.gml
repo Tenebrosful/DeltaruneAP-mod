@@ -70,13 +70,40 @@ global.AP_chapter_1_recruit = false;
 global.AP_deathlink = false;
 global.AP_deathlink_protected = false;
 global.AP_deathlink_infos = {source: undefined, cause: undefined, time: undefined, uuid: undefined};
-global.AP_deathlink_group = ""
+global.AP_deathlink_group = "";
 global.AP_damagelink = false;
 global.AP_damagelink_protected = false;
 global.AP_damagelink_infos = {source: undefined, uuid: undefined, damage_points: undefined, time: undefined};
-global.AP_damagelink_group = ""
+global.AP_damagelink_group = "";
+global.AP_ost_mapping_main = {};
+global.AP_ost_mapping_nongerson = {};
+global.AP_ost_mapping = global.AP_ost_mapping_main;
 global.AP_ost_shuffle = false;
-global.AP_ost_mapping = {}
+
+custom_looppoint = function(arg0, arg1) constructor
+{
+    songname = arg0;
+    looppoint = arg1;
+    enabled = ini_read_real("OST_SHUFFLE", "LOOPPOINT_" + string_upper(string_trim_end(arg0, [".ogg"])), true);
+};
+
+ini_open("true_config.ini");
+global.AP_ost_shuffle_nongerson = ini_read_real("OST_SHUFFLE", "NONGERSON", true);
+global.AP_custom_looppoint_data = [
+    new custom_looppoint("rhythm_3rd_sanctuary_guit.ogg", 131),
+    new custom_looppoint("rhythm_3rd_sanctuary_noguit.ogg", 131),
+    new custom_looppoint("kris_piano_lancer_waltz.ogg", 75.5),
+    new custom_looppoint("kris_piano_last_prophecy.ogg", 54),
+    new custom_looppoint("kris_piano_lower.ogg", 41),
+    new custom_looppoint("kris_piano_prophecy.ogg", 32.5),
+    new custom_looppoint("kris_piano_quiz.ogg", 13),
+    new custom_looppoint("kris_piano_rouxls.ogg", 47),
+    new custom_looppoint("kris_piano_sevenfour.ogg", 66),
+    new custom_looppoint("kris_piano_shop.ogg", 49),
+    new custom_looppoint("kris_piano_waitingroom.ogg", 89)
+];
+ini_close();
+
 global.AP_secret_bosses_mandatory = false;
 global.AP_unlock_fun_gang_actions = true;
 global.AP_remove_starting_equipment = true;
@@ -88,7 +115,7 @@ global.AP_macguffin_required = [];
 global.AP_completed_chapters = {};
 global.AP_include_chapters = [];
 global.AP_balancing = false;
-global.AP_multiworld = 0;
+global.AP_multiworld = "";
 global.AP_all_locations_ids = [];
 global.AP_remaining_locations = [];
 global.AP_connection_errors = undefined;
@@ -119,6 +146,7 @@ global.AP_item_offset =
     chapter_unlock: 90000,
     other_unlock: 100000, // Currently fun gang actions unlock
     flowery_dollar: 110000,
+    trap: 200000,
 };
 global.AP_other_games = ["<archipelago>", "DELTARUNE"]
 global.AP_progressive_area_unlocks = 0
@@ -170,6 +198,7 @@ global.custom_flags_indexes = {
     ch5_opened_first_chest: 49, // Yeah i don't like this one either
     light_world_reminder: 50,
     gimme_noelle: 51,
+    ch5_hospital_pillar_return_room: 52,
 }
 
 for (var chapter = 1; chapter <= global.AP_max_chapter; chapter++)
