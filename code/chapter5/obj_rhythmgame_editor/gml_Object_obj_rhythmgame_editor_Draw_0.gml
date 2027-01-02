@@ -17,3 +17,9 @@ draw_set_font(fnt_main);
         draw_text(_xalign, _yalign + ((i - low_index) * 16), tracklist[i]);
     }
 /// END
+
+/// REPLACE
+    if (mousefade > 0)
+        draw_sprite(spr_rhythmgame_editor_mouse, 0, mouse_x, mouse_y);
+/// CODE
+/// END
