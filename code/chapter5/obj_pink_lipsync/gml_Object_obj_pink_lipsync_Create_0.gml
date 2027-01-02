@@ -101,13 +101,13 @@ switch (songname)
         break;
     
     case "ch2_credits.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [12.59];
+        fend = [58.74];
         break;
     
     case "knight.ogg":
-        ftime = [];
-        fend = [];
+        ftime = [6.10, 19.12];
+        fend = [13.02, 116.75];
         break;
     
     case "church_wip.ogg":
