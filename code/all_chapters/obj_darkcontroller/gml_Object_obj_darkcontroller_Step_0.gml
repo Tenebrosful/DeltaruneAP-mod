@@ -1904,7 +1904,16 @@
                     global.submenucoord[45] -= 1;
                     
                     if (global.submenucoord[45] < -2)
+                    {
                         global.submenucoord[45] = done_index;
+                        high_index = done_index;
+                        low_index = max(high_index - option_count + 1, 0);
+                    }
+                    else if (global.submenucoord[45] < low_index)
+                    {
+                        low_index = max(global.submenucoord[45], 0);
+                        high_index = min(low_index + option_count - 1, done_index);
+                    }
                 }
                 
                 if (down_p() && downbuffer < 0)
@@ -1913,12 +1922,23 @@
                     global.submenucoord[45] += 1;
                     
                     if (global.submenucoord[45] > done_index)
+                    {
                         global.submenucoord[45] = -2;
+                        low_index = 0;
+                        high_index = min(low_index + option_count - 1, done_index);
+                    }
+                    else if (global.submenucoord[45] > high_index)
+                    {
+                        high_index = min(global.submenucoord[45], done_index);
+                        low_index = max(high_index - option_count + 1, 0);
+                    }
                 }
             }
             else
             {
                 global.submenucoord[45] = -2;
+                low_index = 0;
+                high_index = min(low_index + option_count - 1, done_index);
                 
                 if ((up_p() && upbuffer < 0) || (down_p() && downbuffer < 0))
                     snd_play(snd_cantselect);
@@ -1976,6 +1996,8 @@
             {
                 onebuffer = 2;
                 twobuffer = 2;
+                low_index = 0;
+                high_index = min(low_index + option_count - 1, done_index);
                 global.submenucoord[45] = -2;
                 global.submenu = 30;
             }

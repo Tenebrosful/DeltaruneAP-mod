@@ -8,6 +8,9 @@ for (var i = 0; i < 45; i += 1)
     global.submenucoord[i] = 0;
 
 done_index = array_length(global.AP_custom_looppoint_data);
+option_count = 6;
+low_index = 0;
+high_index = min(low_index + option_count - 1, done_index);
 looptext_true = [];
 looptext_false = [];
 preview_song[0] = -1;

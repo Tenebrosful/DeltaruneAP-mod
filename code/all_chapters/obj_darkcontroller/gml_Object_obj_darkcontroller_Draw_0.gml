@@ -754,12 +754,6 @@ if (global.menuno == 4)
 /// CODE
     if (global.submenu == 45)
     {
-        var page_option_count = 6;
-        var page_num = global.submenucoord[45] div page_option_count;
-        var page_yoffset = (20 * page_option_count) * page_num;
-        var max_page = done_index div page_option_count;
-        var page_low_index = max(0, (page_num * page_option_count));
-        var page_high_index = min(page_low_index + page_option_count - 1, done_index);
         var trimove = round((sin(siner / 6) * 2) / 2) * 2;
         var option = [];
         var option_selected = [];
@@ -767,7 +761,7 @@ if (global.menuno == 4)
         draw_set_color(c_white);
         draw_set_font(fnt_mainbig);
         draw_set_halign(fa_center);
-        draw_text(xx + 325, yy + 100, string_hash_to_newline(stringset("OST Shuffle Options")));
+        draw_text(xx + 320, yy + 100, string_hash_to_newline(stringset("OST Shuffle Options")));
         draw_set_halign(fa_left);
         draw_set_font(fnt_main);
         
@@ -821,9 +815,9 @@ if (global.menuno == 4)
         else if (global.submenucoord[45] == -1)
             draw_sprite(spr_heart, 0, xx + 80, yy + 161);
         else
-            draw_sprite(spr_heart, 0, xx + 80, (yy + 265 + (global.submenucoord[45] * 20)) - page_yoffset);
+            draw_sprite(spr_heart, 0, xx + 80, yy + 265 + ((global.submenucoord[45] - low_index) * 20));
         
-        for (var i = page_low_index; i <= page_high_index; i++)
+        for (var i = low_index; i <= high_index; i++)
         {
             draw_set_color(c_white);
             
@@ -838,20 +832,29 @@ if (global.menuno == 4)
             if (!global.AP_ost_shuffle)
                 draw_set_color(c_gray);
             
-            draw_text(xx + 105, yy + 264 + (i * 20) - page_yoffset, string_hash_to_newline(option[i]));
+            draw_text(xx + 105, yy + 264 + ((i - low_index) * 20), string_hash_to_newline(option[i]));
             
             if (i < done_index)
             {
-                draw_text(xx + 355, yy + 264 + (i * 20) - page_yoffset, looptext[i]);
-                draw_text(xx + 525, yy + 264 + (i * 20) - page_yoffset, option_selection[i]);
+                draw_text(xx + 355, yy + 264 + ((i - low_index) * 20), looptext[i]);
+                draw_text(xx + 525, yy + 264 + ((i - low_index) * 20), option_selection[i]);
             }
         }
         
-        if (page_num > 0)
-            draw_sprite_ext(spr_custommenu_arrow, 0, xx + 310, yy + 258 - trimove, 2, -2, 0, c_white, 1); // up arrow
+        var _xoffset = 0;
+        var _yoffset = 0;
         
-        if (page_num < max_page)
-            draw_sprite_ext(spr_custommenu_arrow, 0, xx + 310, yy + 388 + trimove, 2, 2, 0, c_white, 1); // down arrow
+        if (global.chapter == 1)
+        {
+            _xoffset = -12;
+            _yoffset = -8;
+        }
+        
+        if (low_index > 0)
+            draw_sprite_ext(spr_custommenu_arrow, 0, xx + 320 + _xoffset, yy + 252 - _yoffset - trimove, 2, -2, 0, c_white, 1); // up arrow
+        
+        if (high_index < done_index)
+            draw_sprite_ext(spr_custommenu_arrow, 0, xx + 320 + _xoffset, yy + 392 + _yoffset + trimove, 2, 2, 0, c_white, 1); // down arrow
         
         siner++;
     }
